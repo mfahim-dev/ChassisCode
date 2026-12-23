@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowLeftRight,
   Check,
   Cog,
   Database,
@@ -95,23 +96,35 @@ export default function CarPage() {
           <span>All vehicles</span>
         </Link>
 
-        <button
-          type="button"
-          onClick={handleShare}
-          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#F3F4F6] text-xs font-mono-telemetry text-[#F3F4F6] cursor-pointer"
-        >
-          {copied ? (
-            <>
-              <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
-              <span>Link copied</span>
-            </>
-          ) : (
-            <>
-              <Share2 className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
-              <span>Copy share link</span>
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={`/compare?cars=${encodeURIComponent(car.slug)},${encodeURIComponent(
+              car.slug === 'toyota-corolla-e210' ? 'nissan-skyline-r34' : 'toyota-corolla-e210'
+            )}`}
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#E11D2E] text-xs font-mono-telemetry text-[#F3F4F6]"
+          >
+            <ArrowLeftRight className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+            <span>Compare</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#F3F4F6] text-xs font-mono-telemetry text-[#F3F4F6] cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                <span>Link copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+                <span>Copy share link</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Signature Name + Chassis Code Plate */}

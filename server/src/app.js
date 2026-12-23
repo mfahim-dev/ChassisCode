@@ -6,6 +6,7 @@ import { env } from './config/env.js';
 import { getDbMode } from './config/db.js';
 import carRoutes from './routes/carRoutes.js';
 import engineRoutes from './routes/engineRoutes.js';
+import compareRoutes from './routes/compareRoutes.js';
 import { resolveChassisCode } from './controllers/carController.js';
 import { validate } from './middleware/validate.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
@@ -34,6 +35,7 @@ export function createApp() {
   app.use('/api/cars', carRoutes);
   app.get('/api/c/:code', validate({ params: z.object({ code: z.string().min(1) }) }), resolveChassisCode);
   app.use('/api/engines', engineRoutes);
+  app.use('/api/compare', compareRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

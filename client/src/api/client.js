@@ -31,3 +31,8 @@ export function resolveChassisCode(code) {
 export function getEngineByCode(code) {
   return fetchJson(`/api/engines/${encodeURIComponent(code)}`);
 }
+
+export function compareCars(slugA, slugB) {
+  const pair = `${encodeURIComponent(slugA)},${encodeURIComponent(slugB)}`;
+  return fetchJson(`/api/compare?cars=${pair}`);
+}

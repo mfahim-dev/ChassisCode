@@ -32,6 +32,12 @@ export default function Navbar() {
             >
               Vehicles
             </Link>
+            <Link
+              to="/compare"
+              className="text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors py-2 min-h-[44px] inline-flex items-center"
+            >
+              Compare
+            </Link>
           </nav>
         </div>
 

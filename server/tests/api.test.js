@@ -261,3 +261,84 @@ describe('ChassisCode v2 API — Phase 2 (Bulk Import, Search & Pagination)', ()
     expect(passengerCars.body.items.every((c) => c.bodyType === 'Passenger Car')).toBe(true);
   });
 });
+
+describe('ChassisCode v2 API — Phase 3 (Comparison)', () => {
+  it('compares two verified cars with exact deltas, unit-mismatch safety, and missing-data handling', async () => {
+    const res = await request(app).get('/api/compare?cars=toyota-corolla-e210,nissan-skyline-r34');
+    expect(res.status).toBe(200);
+    expect(res.body.cars).toHaveLength(2);
+    expect(res.body.cars[0].slug).toBe('toyota-corolla-e210');
+    expect(res.body.cars[1].slug).toBe('nissan-skyline-r34');
+    expect(res.body.engines[0].code).toBe('M20A-FKS');
+    expect(res.body.engines[1].code).toBe('RB26DETT');
+
+    // Curb Weight: 1411 kg vs 1560 kg -> +149 kg
+    expect(res.body.differences.weightKg).toEqual({
+      status: 'comparable',
+      delta: 149,
+      percentDiff: 10.6,
+      direction: 'higher',
+      unit: 'kg',
+    });
+
+    // Power: 169 hp vs 280 PS -> unit_mismatch (never subtract mismatched units)
+    expect(res.body.differences.power).toEqual({
+      status: 'unit_mismatch',
+      delta: null,
+      percentDiff: null,
+      unit: null,
+      leftUnit: 'hp',
+      rightUnit: 'PS',
+    });
+
+    // 0-100 km/h: null vs null -> missing
+    expect(res.body.differences.zeroTo100Sec).toEqual({
+      status: 'missing',
+      delta: null,
+      percentDiff: null,
+      unit: null,
+    });
+
+    expect(res.body.sources.src_toyota_corolla_2024).toBeDefined();
+    expect(res.body.sources.src_nissan_r34_heritage).toBeDefined();
+  });
+
+  it('handles EV vs ICE and Verified vs Basic comparisons cleanly', async () => {
+    const evVsIce = await request(app).get('/api/compare?cars=toyota-corolla-e210,hyundai-ioniq-5-ne');
+    expect(evVsIce.status).toBe(200);
+    expect(evVsIce.body.engines[0].code).toBe('M20A-FKS');
+    expect(evVsIce.body.engines[1]).toBeNull();
+    expect(evVsIce.body.differences.batteryKwh.status).toBe('missing');
+    expect(evVsIce.body.differences.power.status).toBe('comparable');
+    expect(evVsIce.body.differences.power.delta).toBe(56);
+
+    const basicList = await request(app).get('/api/cars?level=basic&limit=1');
+    const basicSlug = basicList.body.items[0].slug;
+    const verifiedVsBasic = await request(app).get(
+      `/api/compare?cars=toyota-corolla-e210,${encodeURIComponent(basicSlug)}`
+    );
+    expect(verifiedVsBasic.status).toBe(200);
+    expect(verifiedVsBasic.body.cars[1].level).toBe('basic');
+    expect(verifiedVsBasic.body.sources.src_nhtsa_vpic).toBeDefined();
+    expect(verifiedVsBasic.body.differences.power.status).toBe('missing');
+    expect(verifiedVsBasic.body.differences.weightKg.status).toBe('missing');
+  });
+
+  it('rejects invalid, duplicate, or unknown slugs cleanly', async () => {
+    const oneCar = await request(app).get('/api/compare?cars=toyota-corolla-e210');
+    expect(oneCar.status).toBe(400);
+
+    const threeCars = await request(app).get(
+      '/api/compare?cars=toyota-corolla-e210,nissan-skyline-r34,hyundai-ioniq-5-ne'
+    );
+    expect(threeCars.status).toBe(400);
+
+    const duplicate = await request(app).get(
+      '/api/compare?cars=toyota-corolla-e210,toyota-corolla-e210'
+    );
+    expect(duplicate.status).toBe(400);
+
+    const missing = await request(app).get('/api/compare?cars=toyota-corolla-e210,does-not-exist');
+    expect(missing.status).toBe(404);
+  });
+});
