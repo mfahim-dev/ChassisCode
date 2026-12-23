@@ -9,7 +9,7 @@ const listCarsQuery = z.object({
   q: z.string().max(120).optional(),
   level: z.enum(['basic', 'verified']).optional(),
   bodyType: z.string().max(60).optional(),
-  powertrainType: z.enum(['ICE', 'Hybrid', 'EV']).optional(),
+  powertrainType: z.enum(['ICE', 'Hybrid', 'EV', 'Unknown']).optional(),
   make: z.string().max(60).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(24),

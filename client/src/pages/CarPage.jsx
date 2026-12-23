@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Check,
   Cog,
+  Database,
   Info,
   Share2,
   ShieldCheck,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { getCarByPath } from '../api/client.js';
 import SpecRow from '../components/SpecRow.jsx';
+import SourceBadge from '../components/SourceBadge.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 
 export default function CarPage() {
@@ -71,8 +73,16 @@ export default function CarPage() {
   }
 
   const { car, engine, sources } = payload;
-  const yearLabel = `${car.years.start}–${car.years.end || 'Present'}`;
+  const yearLabel =
+    car.years.end && car.years.end === car.years.start
+      ? `${car.years.start}`
+      : `${car.years.start}–${car.years.end || 'Present'}`;
   const isEv = car.powertrainType === 'EV';
+  const isVerified = car.level === 'verified';
+  const importSourceId = car.importSource?.sourceId || '';
+  const importSourceDoc = importSourceId ? sources?.[importSourceId] : null;
+  const powertrainDisplay =
+    car.powertrainType === 'Unknown' ? 'Powertrain not verified' : car.powertrainType;
 
   return (
     <div className="space-y-8">
@@ -112,15 +122,22 @@ export default function CarPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-telemetry">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]">
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                {car.level === 'verified' ? 'Verified entry' : 'Basic entry'}
-              </span>
+              {isVerified ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]">
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  Verified entry
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
+                  <Database className="w-3.5 h-3.5" aria-hidden="true" />
+                  Basic entry
+                </span>
+              )}
               <span className="text-[#9CA3AF]">{yearLabel}</span>
               <span className="text-[#252A34]" aria-hidden="true">|</span>
               <span className="text-[#9CA3AF]">{car.bodyType}</span>
               <span className="text-[#252A34]" aria-hidden="true">|</span>
-              <span className="text-[#9CA3AF]">{car.powertrainType}</span>
+              <span className="text-[#9CA3AF]">{powertrainDisplay}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-bold text-[#F3F4F6] leading-tight">
@@ -150,6 +167,46 @@ export default function CarPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
           <LicensedPhoto photo={car.photos?.[0]} priority />
+
+          {!isVerified && (
+            <section
+              aria-label="Basic catalog provenance"
+              className="bg-[#111318] border border-[#252A34] rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <h2 className="text-sm font-semibold text-[#F3F4F6] inline-flex items-center gap-2">
+                  <Database className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                  <span>Basic Catalog Entry</span>
+                </h2>
+                <p className="text-xs text-[#9CA3AF]">
+                  Imported from open catalog data ({car.importSource?.provider || 'external catalog'}). Individual
+                  specifications remain marked as <span className="font-mono-telemetry text-[#F3F4F6]">Not verified</span> until
+                  sourced.
+                </p>
+                {car.importSource?.externalId && (
+                  <p className="text-[11px] font-mono-telemetry text-[#9CA3AF]">
+                    Record ID: {car.importSource.externalId}
+                  </p>
+                )}
+              </div>
+
+              {importSourceDoc && (
+                <div className="shrink-0">
+                  <SourceBadge
+                    field={{
+                      value: car.importSource?.provider,
+                      sourceId: importSourceId,
+                      confidence: importSourceDoc.type || 'official',
+                      market: car.region,
+                      notes: importSourceDoc.notes,
+                    }}
+                    source={importSourceDoc}
+                    fieldLabel="Catalog import record"
+                  />
+                </div>
+              )}
+            </section>
+          )}
 
           {car.marketNotes?.length > 0 && (
             <section className="bg-[#111318] border border-[#252A34] rounded-md p-4 space-y-2">
@@ -195,11 +252,15 @@ export default function CarPage() {
             ) : (
               <div className="p-4 rounded bg-[#08090B] border border-[#252A34] space-y-1.5">
                 <div className="flex items-center gap-2 text-sm font-medium text-[#F3F4F6]">
-                  <Zap className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                  {isEv ? (
+                    <Zap className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                  ) : (
+                    <Cog className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+                  )}
                   <span>
                     {isEv
                       ? 'No internal combustion engine (Battery Electric Vehicle)'
-                      : 'Engine code not verified yet'}
+                      : 'Engine not verified yet'}
                   </span>
                 </div>
                 <p className="text-xs text-[#9CA3AF]">

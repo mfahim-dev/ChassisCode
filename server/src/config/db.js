@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { env } from './env.js';
 import { seedAll } from '../seed/index.js';
+import { importBasicFromSnapshot } from '../importers/basicImporter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,7 +16,11 @@ export function getDbMode() {
   return dbMode;
 }
 
-export async function connectDB({ autoSeed = true, forceMemory = false } = {}) {
+export async function connectDB({
+  autoSeed = true,
+  includeBasic = env.nodeEnv !== 'test',
+  forceMemory = false,
+} = {}) {
   if (mongoose.connection.readyState === 1) {
     return { mode: dbMode, uri: mongoose.connection.host };
   }
@@ -30,6 +35,9 @@ export async function connectDB({ autoSeed = true, forceMemory = false } = {}) {
     dbMode = 'external';
     if (autoSeed) {
       await seedAll();
+      if (includeBasic) {
+        await importBasicFromSnapshot();
+      }
     }
     return { mode: dbMode, uri: env.mongodbUri };
   }
@@ -47,6 +55,9 @@ export async function connectDB({ autoSeed = true, forceMemory = false } = {}) {
 
   if (autoSeed) {
     await seedAll();
+    if (includeBasic) {
+      await importBasicFromSnapshot();
+    }
   }
 
   return { mode: dbMode, uri };

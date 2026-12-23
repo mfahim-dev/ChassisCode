@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { connectDB, disconnectDB } from '../src/config/db.js';
 import { seedAll } from '../src/seed/index.js';
+import { importBasicFromSnapshot, importBasicRecords } from '../src/importers/basicImporter.js';
 import { createApp } from '../src/app.js';
 
 let app;
@@ -126,5 +127,123 @@ describe('ChassisCode v2 API — Phase 1 (Three Cars End-to-End)', () => {
     expect(m20a.status).toBe(200);
     expect(m20a.body.engine.displacementCc.value).toBe(1987);
     expect(m20a.body.cars.some((c) => c.slug === 'toyota-corolla-e210')).toBe(true);
+  });
+});
+
+describe('ChassisCode v2 API — Phase 2 (Bulk Import, Search & Pagination)', () => {
+  let importedCount = 0;
+
+  it('imports bulk basic entries from NHTSA vPIC snapshot without duplicates on rerun', async () => {
+    const firstRun = await importBasicFromSnapshot();
+    expect(firstRun.processed).toBeGreaterThan(50);
+    expect(firstRun.inserted).toBeGreaterThan(50);
+    expect(firstRun.skippedInvalid).toBe(0);
+    importedCount = firstRun.totalCars;
+
+    const secondRun = await importBasicFromSnapshot();
+    expect(secondRun.inserted).toBe(0);
+    expect(secondRun.updated).toBe(firstRun.inserted);
+    expect(secondRun.totalCars).toBe(importedCount);
+  });
+
+  it('never overwrites verified cars when a basic record has a colliding slug', async () => {
+    const collision = await importBasicRecords([
+      {
+        make: 'Toyota',
+        model: 'Corolla',
+        generation: 'E210',
+        years: { start: 2024, end: 2024 },
+        bodyType: 'Passenger Car',
+        region: 'US (NHTSA vPIC)',
+        externalId: 'nhtsa-vpic:collision-test',
+      },
+    ]);
+
+    expect(collision.skippedVerified).toBe(1);
+    expect(collision.inserted).toBe(0);
+    expect(collision.updated).toBe(0);
+
+    const res = await request(app).get('/api/cars/toyota/corolla/e210');
+    expect(res.status).toBe(200);
+    expect(res.body.car.level).toBe('verified');
+    expect(res.body.car.engineCode).toBe('M20A-FKS');
+    expect(res.body.car.specs.power.value).toBe(169);
+    expect(res.body.car.photos.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('resolves basic car detail with NHTSA vPIC source provenance and null specs', async () => {
+    const listRes = await request(app).get('/api/cars?level=basic&limit=1');
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.items).toHaveLength(1);
+
+    const basicCar = listRes.body.items[0];
+    expect(basicCar.level).toBe('basic');
+    expect(basicCar.importSource.provider).toBe('nhtsa-vpic');
+    expect(basicCar.importSource.sourceId).toBe('src_nhtsa_vpic');
+
+    const detailRes = await request(app).get(
+      `/api/cars/${basicCar.makeSlug}/${basicCar.modelSlug}/${basicCar.generationSlug}`
+    );
+    expect(detailRes.status).toBe(200);
+    expect(detailRes.body.car.level).toBe('basic');
+    expect(detailRes.body.car.powertrainType).toBe('Unknown');
+    expect(detailRes.body.engine).toBeNull();
+    expect(detailRes.body.car.specs.power.value).toBeNull();
+    expect(detailRes.body.sources.src_nhtsa_vpic).toBeDefined();
+    expect(detailRes.body.sources.src_nhtsa_vpic.url).toMatch(/^https:\/\//);
+  });
+
+  it('paginates cleanly across pages with no overlapping slugs and accurate facets', async () => {
+    const page1 = await request(app).get('/api/cars?page=1&limit=10');
+    const page2 = await request(app).get('/api/cars?page=2&limit=10');
+
+    expect(page1.status).toBe(200);
+    expect(page2.status).toBe(200);
+    expect(page1.body.items).toHaveLength(10);
+    expect(page2.body.items).toHaveLength(10);
+    expect(page1.body.pagination.total).toBe(importedCount);
+    expect(page1.body.pagination.totalPages).toBe(Math.ceil(importedCount / 10));
+
+    const slugs1 = new Set(page1.body.items.map((c) => c.slug));
+    for (const car of page2.body.items) {
+      expect(slugs1.has(car.slug)).toBe(false);
+    }
+
+    expect(page1.body.facets.counts.verified).toBe(3);
+    expect(page1.body.facets.counts.basic).toBe(importedCount - 3);
+    expect(page1.body.facets.counts.total).toBe(importedCount);
+    expect(page1.body.facets.makes.length).toBeGreaterThan(10);
+    expect(page1.body.facets.bodyTypes.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('ranks exact normalized codes and multi-word searches before pagination', async () => {
+    const codeSearch = await request(app).get('/api/cars?q=bnr-34&limit=5');
+    expect(codeSearch.status).toBe(200);
+    expect(codeSearch.body.items.length).toBeGreaterThanOrEqual(1);
+    expect(codeSearch.body.items[0].slug).toBe('nissan-skyline-r34');
+
+    const multiWord = await request(app).get('/api/cars?q=toyota+corolla&limit=5');
+    expect(multiWord.status).toBe(200);
+    expect(multiWord.body.items.length).toBeGreaterThanOrEqual(1);
+    expect(multiWord.body.items[0].slug).toBe('toyota-corolla-e210');
+    expect(multiWord.body.items[0].level).toBe('verified');
+  });
+
+  it('supports filtering by level, make, and bodyType', async () => {
+    const verifiedOnly = await request(app).get('/api/cars?level=verified');
+    expect(verifiedOnly.status).toBe(200);
+    expect(verifiedOnly.body.items).toHaveLength(3);
+    expect(verifiedOnly.body.items.every((c) => c.level === 'verified')).toBe(true);
+
+    const toyotaOnly = await request(app).get('/api/cars?make=Toyota&limit=50');
+    expect(toyotaOnly.status).toBe(200);
+    expect(toyotaOnly.body.items.length).toBeGreaterThan(5);
+    expect(toyotaOnly.body.items.every((c) => c.make === 'Toyota')).toBe(true);
+    expect(toyotaOnly.body.items[0].level).toBe('verified');
+
+    const passengerCars = await request(app).get('/api/cars?bodyType=Passenger+Car&limit=20');
+    expect(passengerCars.status).toBe(200);
+    expect(passengerCars.body.items.length).toBeGreaterThan(5);
+    expect(passengerCars.body.items.every((c) => c.bodyType === 'Passenger Car')).toBe(true);
   });
 });

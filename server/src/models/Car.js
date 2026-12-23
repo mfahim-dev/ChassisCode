@@ -44,13 +44,14 @@ const carSchema = new mongoose.Schema(
     importSource: {
       provider: { type: String, default: 'manual-verified' },
       externalId: { type: String, default: '' },
+      sourceId: { type: String, default: '' },
       importedAt: { type: Date, default: Date.now },
     },
 
     powertrainType: {
       type: String,
-      enum: ['ICE', 'Hybrid', 'EV'],
-      default: 'ICE',
+      enum: ['ICE', 'Hybrid', 'EV', 'Unknown'],
+      default: 'Unknown',
     },
     engineCode: { type: String, default: null, trim: true },
     engineRef: {
@@ -86,5 +87,8 @@ carSchema.index({ makeSlug: 1, modelSlug: 1, generationSlug: 1 }, { unique: true
 carSchema.index({ normalizedCodes: 1 });
 carSchema.index({ level: 1 });
 carSchema.index({ make: 1, model: 1 });
+carSchema.index({ bodyType: 1 });
+carSchema.index({ powertrainType: 1 });
+carSchema.index({ makeSlug: 1, level: -1 });
 
 export const Car = mongoose.model('Car', carSchema);

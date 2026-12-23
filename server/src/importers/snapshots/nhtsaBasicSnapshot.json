@@ -1,0 +1,3657 @@
+{
+  "provider": "nhtsa-vpic",
+  "year": 2024,
+  "fetchedAt": "2026-12-23T18:03:14.353Z",
+  "source": {
+    "sourceId": "src_nhtsa_vpic",
+    "title": "NHTSA vPIC — Vehicle Product Information Catalog API",
+    "publisher": "National Highway Traffic Safety Administration (U.S. DOT)",
+    "url": "https://vpic.nhtsa.dot.gov/api/",
+    "dateAccessed": "2026-12-23",
+    "type": "official",
+    "notes": "U.S. federal public-domain make, model, model year, and vehicle type catalog. Basic entries carry catalog identity only; technical specs remain Not verified until individually sourced."
+  },
+  "count": 260,
+  "records": [
+    {
+      "make": "Audi",
+      "model": "A3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3676:2024",
+      "makeId": 582,
+      "modelId": 3676
+    },
+    {
+      "make": "Audi",
+      "model": "A4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3146:2024",
+      "makeId": 582,
+      "modelId": 3146
+    },
+    {
+      "make": "Audi",
+      "model": "A4 allroad",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:13759:2024",
+      "makeId": 582,
+      "modelId": 13759
+    },
+    {
+      "make": "Audi",
+      "model": "A5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3787:2024",
+      "makeId": 582,
+      "modelId": 3787
+    },
+    {
+      "make": "Audi",
+      "model": "A6",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3148:2024",
+      "makeId": 582,
+      "modelId": 3148
+    },
+    {
+      "make": "Audi",
+      "model": "A6 allroad",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:27028:2024",
+      "makeId": 582,
+      "modelId": 27028
+    },
+    {
+      "make": "Audi",
+      "model": "A7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:4015:2024",
+      "makeId": 582,
+      "modelId": 4015
+    },
+    {
+      "make": "Audi",
+      "model": "A8 L",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:29708:2024",
+      "makeId": 582,
+      "modelId": 29708
+    },
+    {
+      "make": "Audi",
+      "model": "e-tron GT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:29994:2024",
+      "makeId": 582,
+      "modelId": 29994
+    },
+    {
+      "make": "Audi",
+      "model": "Q3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:4051:2024",
+      "makeId": 582,
+      "modelId": 4051
+    },
+    {
+      "make": "Audi",
+      "model": "Q4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:29351:2024",
+      "makeId": 582,
+      "modelId": 29351
+    },
+    {
+      "make": "Audi",
+      "model": "Q5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3862:2024",
+      "makeId": 582,
+      "modelId": 3862
+    },
+    {
+      "make": "Audi",
+      "model": "Q5 e",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:27029:2024",
+      "makeId": 582,
+      "modelId": 27029
+    },
+    {
+      "make": "Audi",
+      "model": "Q7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3679:2024",
+      "makeId": 582,
+      "modelId": 3679
+    },
+    {
+      "make": "Audi",
+      "model": "Q8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:25317:2024",
+      "makeId": 582,
+      "modelId": 25317
+    },
+    {
+      "make": "Audi",
+      "model": "RS 3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:16783:2024",
+      "makeId": 582,
+      "modelId": 16783
+    },
+    {
+      "make": "Audi",
+      "model": "RS 5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:4014:2024",
+      "makeId": 582,
+      "modelId": 4014
+    },
+    {
+      "make": "Audi",
+      "model": "RS 6 Avant",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:35165:2024",
+      "makeId": 582,
+      "modelId": 35165
+    },
+    {
+      "make": "Audi",
+      "model": "RS 7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:8685:2024",
+      "makeId": 582,
+      "modelId": 8685
+    },
+    {
+      "make": "Audi",
+      "model": "RS e-tron GT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:28998:2024",
+      "makeId": 582,
+      "modelId": 28998
+    },
+    {
+      "make": "Audi",
+      "model": "RS Q8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:27403:2024",
+      "makeId": 582,
+      "modelId": 27403
+    },
+    {
+      "make": "Audi",
+      "model": "S3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:8173:2024",
+      "makeId": 582,
+      "modelId": 8173
+    },
+    {
+      "make": "Audi",
+      "model": "S4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3147:2024",
+      "makeId": 582,
+      "modelId": 3147
+    },
+    {
+      "make": "Audi",
+      "model": "S5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3788:2024",
+      "makeId": 582,
+      "modelId": 3788
+    },
+    {
+      "make": "Audi",
+      "model": "S6",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3677:2024",
+      "makeId": 582,
+      "modelId": 3677
+    },
+    {
+      "make": "Audi",
+      "model": "S7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:8258:2024",
+      "makeId": 582,
+      "modelId": 8258
+    },
+    {
+      "make": "Audi",
+      "model": "S8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:3678:2024",
+      "makeId": 582,
+      "modelId": 3678
+    },
+    {
+      "make": "Audi",
+      "model": "SQ5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:4052:2024",
+      "makeId": 582,
+      "modelId": 4052
+    },
+    {
+      "make": "Audi",
+      "model": "SQ7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:27401:2024",
+      "makeId": 582,
+      "modelId": 27401
+    },
+    {
+      "make": "Audi",
+      "model": "SQ8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:582:27402:2024",
+      "makeId": 582,
+      "modelId": 27402
+    },
+    {
+      "make": "BMW",
+      "model": "228i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2170:2024",
+      "makeId": 452,
+      "modelId": 2170
+    },
+    {
+      "make": "BMW",
+      "model": "230i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:13825:2024",
+      "makeId": 452,
+      "modelId": 13825
+    },
+    {
+      "make": "BMW",
+      "model": "330e",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:9569:2024",
+      "makeId": 452,
+      "modelId": 9569
+    },
+    {
+      "make": "BMW",
+      "model": "330i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2777:2024",
+      "makeId": 452,
+      "modelId": 2777
+    },
+    {
+      "make": "BMW",
+      "model": "340i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:9568:2024",
+      "makeId": 452,
+      "modelId": 9568
+    },
+    {
+      "make": "BMW",
+      "model": "430i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:13827:2024",
+      "makeId": 452,
+      "modelId": 13827
+    },
+    {
+      "make": "BMW",
+      "model": "530i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2585:2024",
+      "makeId": 452,
+      "modelId": 2585
+    },
+    {
+      "make": "BMW",
+      "model": "540i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:5195:2024",
+      "makeId": 452,
+      "modelId": 5195
+    },
+    {
+      "make": "BMW",
+      "model": "740i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1720:2024",
+      "makeId": 452,
+      "modelId": 1720
+    },
+    {
+      "make": "BMW",
+      "model": "750e",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:32327:2024",
+      "makeId": 452,
+      "modelId": 32327
+    },
+    {
+      "make": "BMW",
+      "model": "760i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2804:2024",
+      "makeId": 452,
+      "modelId": 2804
+    },
+    {
+      "make": "BMW",
+      "model": "840i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:26483:2024",
+      "makeId": 452,
+      "modelId": 26483
+    },
+    {
+      "make": "BMW",
+      "model": "Alpina B8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:31653:2024",
+      "makeId": 452,
+      "modelId": 31653
+    },
+    {
+      "make": "BMW",
+      "model": "i4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:29579:2024",
+      "makeId": 452,
+      "modelId": 29579
+    },
+    {
+      "make": "BMW",
+      "model": "i5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:32328:2024",
+      "makeId": 452,
+      "modelId": 32328
+    },
+    {
+      "make": "BMW",
+      "model": "i7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:30512:2024",
+      "makeId": 452,
+      "modelId": 30512
+    },
+    {
+      "make": "BMW",
+      "model": "iX",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:29578:2024",
+      "makeId": 452,
+      "modelId": 29578
+    },
+    {
+      "make": "BMW",
+      "model": "M2",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:9567:2024",
+      "makeId": 452,
+      "modelId": 9567
+    },
+    {
+      "make": "BMW",
+      "model": "M235i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2171:2024",
+      "makeId": 452,
+      "modelId": 2171
+    },
+    {
+      "make": "BMW",
+      "model": "M240i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:13826:2024",
+      "makeId": 452,
+      "modelId": 13826
+    },
+    {
+      "make": "BMW",
+      "model": "M3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1710:2024",
+      "makeId": 452,
+      "modelId": 1710
+    },
+    {
+      "make": "BMW",
+      "model": "M340i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:26481:2024",
+      "makeId": 452,
+      "modelId": 26481
+    },
+    {
+      "make": "BMW",
+      "model": "M4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:9570:2024",
+      "makeId": 452,
+      "modelId": 9570
+    },
+    {
+      "make": "BMW",
+      "model": "M440i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:28100:2024",
+      "makeId": 452,
+      "modelId": 28100
+    },
+    {
+      "make": "BMW",
+      "model": "M8",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:26485:2024",
+      "makeId": 452,
+      "modelId": 26485
+    },
+    {
+      "make": "BMW",
+      "model": "M850i",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:26484:2024",
+      "makeId": 452,
+      "modelId": 26484
+    },
+    {
+      "make": "BMW",
+      "model": "X1",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:2300:2024",
+      "makeId": 452,
+      "modelId": 2300
+    },
+    {
+      "make": "BMW",
+      "model": "X2",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:24940:2024",
+      "makeId": 452,
+      "modelId": 24940
+    },
+    {
+      "make": "BMW",
+      "model": "X3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1719:2024",
+      "makeId": 452,
+      "modelId": 1719
+    },
+    {
+      "make": "BMW",
+      "model": "X4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:5992:2024",
+      "makeId": 452,
+      "modelId": 5992
+    },
+    {
+      "make": "BMW",
+      "model": "X5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1717:2024",
+      "makeId": 452,
+      "modelId": 1717
+    },
+    {
+      "make": "BMW",
+      "model": "X6",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1714:2024",
+      "makeId": 452,
+      "modelId": 1714
+    },
+    {
+      "make": "BMW",
+      "model": "X7",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:25884:2024",
+      "makeId": 452,
+      "modelId": 25884
+    },
+    {
+      "make": "BMW",
+      "model": "XM",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:30516:2024",
+      "makeId": 452,
+      "modelId": 30516
+    },
+    {
+      "make": "BMW",
+      "model": "Z4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:452:1725:2024",
+      "makeId": 452,
+      "modelId": 1725
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Blazer",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:11502:2024",
+      "makeId": 467,
+      "modelId": 11502
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Camaro",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1829:2024",
+      "makeId": 467,
+      "modelId": 1829
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Colorado",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:4086:2024",
+      "makeId": 467,
+      "modelId": 4086
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1831:2024",
+      "makeId": 467,
+      "modelId": 1831
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Equinox",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1847:2024",
+      "makeId": 467,
+      "modelId": 1847
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Express",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1848:2024",
+      "makeId": 467,
+      "modelId": 1848
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Malibu",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1834:2024",
+      "makeId": 467,
+      "modelId": 1834
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Onix",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:27445:2024",
+      "makeId": 467,
+      "modelId": 27445
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Silverado",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1850:2024",
+      "makeId": 467,
+      "modelId": 1850
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Silverado HD",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:24906:2024",
+      "makeId": 467,
+      "modelId": 24906
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Suburban",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1851:2024",
+      "makeId": 467,
+      "modelId": 1851
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Suburban HD",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:35053:2024",
+      "makeId": 467,
+      "modelId": 35053
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Tahoe",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1852:2024",
+      "makeId": 467,
+      "modelId": 1852
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Trailblazer",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:4548:2024",
+      "makeId": 467,
+      "modelId": 4548
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:1853:2024",
+      "makeId": 467,
+      "modelId": 1853
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Traverse Limited",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:33684:2024",
+      "makeId": 467,
+      "modelId": 33684
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Trax",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:467:10988:2024",
+      "makeId": 467,
+      "modelId": 10988
+    },
+    {
+      "make": "Ford",
+      "model": "'34",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:14930:2024",
+      "makeId": 460,
+      "modelId": 14930
+    },
+    {
+      "make": "Ford",
+      "model": "Bronco",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:6825:2024",
+      "makeId": 460,
+      "modelId": 6825
+    },
+    {
+      "make": "Ford",
+      "model": "Bronco Sport",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:27411:2024",
+      "makeId": 460,
+      "modelId": 27411
+    },
+    {
+      "make": "Ford",
+      "model": "Edge",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1797:2024",
+      "makeId": 460,
+      "modelId": 1797
+    },
+    {
+      "make": "Ford",
+      "model": "Escape",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1798:2024",
+      "makeId": 460,
+      "modelId": 1798
+    },
+    {
+      "make": "Ford",
+      "model": "Expedition",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1799:2024",
+      "makeId": 460,
+      "modelId": 1799
+    },
+    {
+      "make": "Ford",
+      "model": "Expedition MAX",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1820:2024",
+      "makeId": 460,
+      "modelId": 1820
+    },
+    {
+      "make": "Ford",
+      "model": "Explorer",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1800:2024",
+      "makeId": 460,
+      "modelId": 1800
+    },
+    {
+      "make": "Ford",
+      "model": "F-150",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1801:2024",
+      "makeId": 460,
+      "modelId": 1801
+    },
+    {
+      "make": "Ford",
+      "model": "F-250",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1805:2024",
+      "makeId": 460,
+      "modelId": 1805
+    },
+    {
+      "make": "Ford",
+      "model": "F-350",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1806:2024",
+      "makeId": 460,
+      "modelId": 1806
+    },
+    {
+      "make": "Ford",
+      "model": "F-450",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1807:2024",
+      "makeId": 460,
+      "modelId": 1807
+    },
+    {
+      "make": "Ford",
+      "model": "F-550",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1808:2024",
+      "makeId": 460,
+      "modelId": 1808
+    },
+    {
+      "make": "Ford",
+      "model": "F-600",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:13979:2024",
+      "makeId": 460,
+      "modelId": 13979
+    },
+    {
+      "make": "Ford",
+      "model": "GT MKII",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:31551:2024",
+      "makeId": 460,
+      "modelId": 31551
+    },
+    {
+      "make": "Ford",
+      "model": "Maverick",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:28967:2024",
+      "makeId": 460,
+      "modelId": 28967
+    },
+    {
+      "make": "Ford",
+      "model": "Mustang",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1781:2024",
+      "makeId": 460,
+      "modelId": 1781
+    },
+    {
+      "make": "Ford",
+      "model": "Mustang Mach-E",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:27440:2024",
+      "makeId": 460,
+      "modelId": 27440
+    },
+    {
+      "make": "Ford",
+      "model": "Ranger",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:1803:2024",
+      "makeId": 460,
+      "modelId": 1803
+    },
+    {
+      "make": "Ford",
+      "model": "Transit",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:460:3608:2024",
+      "makeId": 460,
+      "modelId": 3608
+    },
+    {
+      "make": "Honda",
+      "model": "Accord",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1861:2024",
+      "makeId": 474,
+      "modelId": 1861
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1863:2024",
+      "makeId": 474,
+      "modelId": 1863
+    },
+    {
+      "make": "Honda",
+      "model": "Civic Si",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:29417:2024",
+      "makeId": 474,
+      "modelId": 29417
+    },
+    {
+      "make": "Honda",
+      "model": "Civic Type R",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:31535:2024",
+      "makeId": 474,
+      "modelId": 31535
+    },
+    {
+      "make": "Honda",
+      "model": "CR-V",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1865:2024",
+      "makeId": 474,
+      "modelId": 1865
+    },
+    {
+      "make": "Honda",
+      "model": "HR-V",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:9212:2024",
+      "makeId": 474,
+      "modelId": 9212
+    },
+    {
+      "make": "Honda",
+      "model": "Odyssey",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1869:2024",
+      "makeId": 474,
+      "modelId": 1869
+    },
+    {
+      "make": "Honda",
+      "model": "Passport",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:5959:2024",
+      "makeId": 474,
+      "modelId": 5959
+    },
+    {
+      "make": "Honda",
+      "model": "Pilot",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1864:2024",
+      "makeId": 474,
+      "modelId": 1864
+    },
+    {
+      "make": "Honda",
+      "model": "Prologue",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:33174:2024",
+      "makeId": 474,
+      "modelId": 33174
+    },
+    {
+      "make": "Honda",
+      "model": "Ridgeline",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:474:1866:2024",
+      "makeId": 474,
+      "modelId": 1866
+    },
+    {
+      "make": "Hyundai",
+      "model": "Elantra",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:2735:2024",
+      "makeId": 498,
+      "modelId": 2735
+    },
+    {
+      "make": "Hyundai",
+      "model": "Elantra N",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:29258:2024",
+      "makeId": 498,
+      "modelId": 29258
+    },
+    {
+      "make": "Hyundai",
+      "model": "Ioniq 5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:28983:2024",
+      "makeId": 498,
+      "modelId": 28983
+    },
+    {
+      "make": "Hyundai",
+      "model": "Ioniq 6",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:31360:2024",
+      "makeId": 498,
+      "modelId": 31360
+    },
+    {
+      "make": "Hyundai",
+      "model": "Kona",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:22249:2024",
+      "makeId": 498,
+      "modelId": 22249
+    },
+    {
+      "make": "Hyundai",
+      "model": "Nexo",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:25183:2024",
+      "makeId": 498,
+      "modelId": 25183
+    },
+    {
+      "make": "Hyundai",
+      "model": "Palisade",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:25847:2024",
+      "makeId": 498,
+      "modelId": 25847
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santa Cruz",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:28816:2024",
+      "makeId": 498,
+      "modelId": 28816
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:2057:2024",
+      "makeId": 498,
+      "modelId": 2057
+    },
+    {
+      "make": "Hyundai",
+      "model": "Sonata",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:2459:2024",
+      "makeId": 498,
+      "modelId": 2459
+    },
+    {
+      "make": "Hyundai",
+      "model": "Tucson",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:2058:2024",
+      "makeId": 498,
+      "modelId": 2058
+    },
+    {
+      "make": "Hyundai",
+      "model": "Venue",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:26441:2024",
+      "makeId": 498,
+      "modelId": 26441
+    },
+    {
+      "make": "Hyundai",
+      "model": "Xcient",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:498:30756:2024",
+      "makeId": 498,
+      "modelId": 30756
+    },
+    {
+      "make": "Jeep",
+      "model": "Compass",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:1946:2024",
+      "makeId": 483,
+      "modelId": 1946
+    },
+    {
+      "make": "Jeep",
+      "model": "Gladiator",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:25919:2024",
+      "makeId": 483,
+      "modelId": 25919
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Cherokee",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:1949:2024",
+      "makeId": 483,
+      "modelId": 1949
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Cherokee L",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:32375:2024",
+      "makeId": 483,
+      "modelId": 32375
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Wagoneer",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:14871:2024",
+      "makeId": 483,
+      "modelId": 14871
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Wagoneer L",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:32378:2024",
+      "makeId": 483,
+      "modelId": 32378
+    },
+    {
+      "make": "Jeep",
+      "model": "Wagoneer",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:14927:2024",
+      "makeId": 483,
+      "modelId": 14927
+    },
+    {
+      "make": "Jeep",
+      "model": "Wagoneer L",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:32377:2024",
+      "makeId": 483,
+      "modelId": 32377
+    },
+    {
+      "make": "Jeep",
+      "model": "Wagoneer S",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:34270:2024",
+      "makeId": 483,
+      "modelId": 34270
+    },
+    {
+      "make": "Jeep",
+      "model": "Wrangler",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:483:1943:2024",
+      "makeId": 483,
+      "modelId": 1943
+    },
+    {
+      "make": "Kia",
+      "model": "Carnival",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:28294:2024",
+      "makeId": 499,
+      "modelId": 28294
+    },
+    {
+      "make": "Kia",
+      "model": "EV6",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:29462:2024",
+      "makeId": 499,
+      "modelId": 29462
+    },
+    {
+      "make": "Kia",
+      "model": "EV9",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:32587:2024",
+      "makeId": 499,
+      "modelId": 32587
+    },
+    {
+      "make": "Kia",
+      "model": "Forte",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:2462:2024",
+      "makeId": 499,
+      "modelId": 2462
+    },
+    {
+      "make": "Kia",
+      "model": "K5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:27527:2024",
+      "makeId": 499,
+      "modelId": 27527
+    },
+    {
+      "make": "Kia",
+      "model": "Niro",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:15705:2024",
+      "makeId": 499,
+      "modelId": 15705
+    },
+    {
+      "make": "Kia",
+      "model": "Seltos",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:26900:2024",
+      "makeId": 499,
+      "modelId": 26900
+    },
+    {
+      "make": "Kia",
+      "model": "Sorento",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:2769:2024",
+      "makeId": 499,
+      "modelId": 2769
+    },
+    {
+      "make": "Kia",
+      "model": "Soul",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:2460:2024",
+      "makeId": 499,
+      "modelId": 2460
+    },
+    {
+      "make": "Kia",
+      "model": "Sportage",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:2770:2024",
+      "makeId": 499,
+      "modelId": 2770
+    },
+    {
+      "make": "Kia",
+      "model": "Telluride",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:499:25756:2024",
+      "makeId": 499,
+      "modelId": 25756
+    },
+    {
+      "make": "Mazda",
+      "model": "CX-30",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:26914:2024",
+      "makeId": 473,
+      "modelId": 26914
+    },
+    {
+      "make": "Mazda",
+      "model": "CX-5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:2369:2024",
+      "makeId": 473,
+      "modelId": 2369
+    },
+    {
+      "make": "Mazda",
+      "model": "CX-50",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:30046:2024",
+      "makeId": 473,
+      "modelId": 30046
+    },
+    {
+      "make": "Mazda",
+      "model": "CX-90",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:31832:2024",
+      "makeId": 473,
+      "modelId": 31832
+    },
+    {
+      "make": "Mazda",
+      "model": "Mazda3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:2074:2024",
+      "makeId": 473,
+      "modelId": 2074
+    },
+    {
+      "make": "Mazda",
+      "model": "MX-5",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:473:2072:2024",
+      "makeId": 473,
+      "modelId": 2072
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "AMG GT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:5881:2024",
+      "makeId": 449,
+      "modelId": 5881
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "C-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2085:2024",
+      "makeId": 449,
+      "modelId": 2085
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "CLA-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2083:2024",
+      "makeId": 449,
+      "modelId": 2083
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "CLE",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:33769:2024",
+      "makeId": 449,
+      "modelId": 33769
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "E-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2081:2024",
+      "makeId": 449,
+      "modelId": 2081
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQB-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:30230:2024",
+      "makeId": 449,
+      "modelId": 30230
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQE-Class Sedan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:30229:2024",
+      "makeId": 449,
+      "modelId": 30229
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQE-Class SUV",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:31097:2024",
+      "makeId": 449,
+      "modelId": 31097
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQS-Class Sedan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:29045:2024",
+      "makeId": 449,
+      "modelId": 29045
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQS-Class SUV",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:30265:2024",
+      "makeId": 449,
+      "modelId": 30265
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "eSprinter",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:33099:2024",
+      "makeId": 449,
+      "modelId": 33099
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "G-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2131:2024",
+      "makeId": 449,
+      "modelId": 2131
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLA-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2084:2024",
+      "makeId": 449,
+      "modelId": 2084
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLB-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:26498:2024",
+      "makeId": 449,
+      "modelId": 26498
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLC-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:5885:2024",
+      "makeId": 449,
+      "modelId": 5885
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLE-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:5886:2024",
+      "makeId": 449,
+      "modelId": 5886
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLS-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:14005:2024",
+      "makeId": 449,
+      "modelId": 14005
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2086:2024",
+      "makeId": 449,
+      "modelId": 2086
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "SL-Class",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:2079:2024",
+      "makeId": 449,
+      "modelId": 2079
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "Sprinter",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:449:1703:2024",
+      "makeId": 449,
+      "modelId": 1703
+    },
+    {
+      "make": "Mgs Grand Sport (mardikian)",
+      "model": "Miami",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:5848:15271:2024",
+      "makeId": 5848,
+      "modelId": 15271
+    },
+    {
+      "make": "Nissan",
+      "model": "Altima",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1904:2024",
+      "makeId": 478,
+      "modelId": 1904
+    },
+    {
+      "make": "Nissan",
+      "model": "Ariya Hatchback",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:30884:2024",
+      "makeId": 478,
+      "modelId": 30884
+    },
+    {
+      "make": "Nissan",
+      "model": "Armada",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1915:2024",
+      "makeId": 478,
+      "modelId": 1915
+    },
+    {
+      "make": "Nissan",
+      "model": "Frontier",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1919:2024",
+      "makeId": 478,
+      "modelId": 1919
+    },
+    {
+      "make": "Nissan",
+      "model": "GT-R",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1890:2024",
+      "makeId": 478,
+      "modelId": 1890
+    },
+    {
+      "make": "Nissan",
+      "model": "Kicks",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:22791:2024",
+      "makeId": 478,
+      "modelId": 22791
+    },
+    {
+      "make": "Nissan",
+      "model": "Leaf",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1905:2024",
+      "makeId": 478,
+      "modelId": 1905
+    },
+    {
+      "make": "Nissan",
+      "model": "Murano",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1914:2024",
+      "makeId": 478,
+      "modelId": 1914
+    },
+    {
+      "make": "Nissan",
+      "model": "Nissan Z",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:30039:2024",
+      "makeId": 478,
+      "modelId": 30039
+    },
+    {
+      "make": "Nissan",
+      "model": "NV200",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1918:2024",
+      "makeId": 478,
+      "modelId": 1918
+    },
+    {
+      "make": "Nissan",
+      "model": "Pathfinder",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1911:2024",
+      "makeId": 478,
+      "modelId": 1911
+    },
+    {
+      "make": "Nissan",
+      "model": "Rogue",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1913:2024",
+      "makeId": 478,
+      "modelId": 1913
+    },
+    {
+      "make": "Nissan",
+      "model": "Sentra",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1907:2024",
+      "makeId": 478,
+      "modelId": 1907
+    },
+    {
+      "make": "Nissan",
+      "model": "Titan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1920:2024",
+      "makeId": 478,
+      "modelId": 1920
+    },
+    {
+      "make": "Nissan",
+      "model": "Versa",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:478:1894:2024",
+      "makeId": 478,
+      "modelId": 1894
+    },
+    {
+      "make": "Stanford Customs",
+      "model": "Classic Sedan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:6792:18237:2024",
+      "makeId": 6792,
+      "modelId": 18237
+    },
+    {
+      "make": "Stanford Customs",
+      "model": "Cordova Sedan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:6792:18236:2024",
+      "makeId": 6792,
+      "modelId": 18236
+    },
+    {
+      "make": "Stanford Customs",
+      "model": "Malibu Sedan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:6792:18235:2024",
+      "makeId": 6792,
+      "modelId": 18235
+    },
+    {
+      "make": "Subaru",
+      "model": "Ascent",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:24836:2024",
+      "makeId": 523,
+      "modelId": 24836
+    },
+    {
+      "make": "Subaru",
+      "model": "BRZ",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2238:2024",
+      "makeId": 523,
+      "modelId": 2238
+    },
+    {
+      "make": "Subaru",
+      "model": "Crosstrek",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:13580:2024",
+      "makeId": 523,
+      "modelId": 13580
+    },
+    {
+      "make": "Subaru",
+      "model": "Forester",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2234:2024",
+      "makeId": 523,
+      "modelId": 2234
+    },
+    {
+      "make": "Subaru",
+      "model": "Impreza",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2235:2024",
+      "makeId": 523,
+      "modelId": 2235
+    },
+    {
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2232:2024",
+      "makeId": 523,
+      "modelId": 2232
+    },
+    {
+      "make": "Subaru",
+      "model": "Outback",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2233:2024",
+      "makeId": 523,
+      "modelId": 2233
+    },
+    {
+      "make": "Subaru",
+      "model": "Solterra",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:30191:2024",
+      "makeId": 523,
+      "modelId": 30191
+    },
+    {
+      "make": "Subaru",
+      "model": "WRX",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:523:2237:2024",
+      "makeId": 523,
+      "modelId": 2237
+    },
+    {
+      "make": "Tesla",
+      "model": "Cybertruck",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:33135:2024",
+      "makeId": 441,
+      "modelId": 33135
+    },
+    {
+      "make": "Tesla",
+      "model": "Model 3",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:17834:2024",
+      "makeId": 441,
+      "modelId": 17834
+    },
+    {
+      "make": "Tesla",
+      "model": "Model S",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:1685:2024",
+      "makeId": 441,
+      "modelId": 1685
+    },
+    {
+      "make": "Tesla",
+      "model": "Model X",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:10199:2024",
+      "makeId": 441,
+      "modelId": 10199
+    },
+    {
+      "make": "Tesla",
+      "model": "Model Y",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:27027:2024",
+      "makeId": 441,
+      "modelId": 27027
+    },
+    {
+      "make": "Tesla",
+      "model": "Semi",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:441:30834:2024",
+      "makeId": 441,
+      "modelId": 30834
+    },
+    {
+      "make": "Toyota",
+      "model": "4Runner",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2216:2024",
+      "makeId": 448,
+      "modelId": 2216
+    },
+    {
+      "make": "Toyota",
+      "model": "bZ4X",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:30041:2024",
+      "makeId": 448,
+      "modelId": 30041
+    },
+    {
+      "make": "Toyota",
+      "model": "Camry",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2469:2024",
+      "makeId": 448,
+      "modelId": 2469
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2208:2024",
+      "makeId": 448,
+      "modelId": 2208
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla Cross",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:29274:2024",
+      "makeId": 448,
+      "modelId": 29274
+    },
+    {
+      "make": "Toyota",
+      "model": "Crown",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:31077:2024",
+      "makeId": 448,
+      "modelId": 31077
+    },
+    {
+      "make": "Toyota",
+      "model": "GR Corolla",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:31079:2024",
+      "makeId": 448,
+      "modelId": 31079
+    },
+    {
+      "make": "Toyota",
+      "model": "GR86",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:29364:2024",
+      "makeId": 448,
+      "modelId": 29364
+    },
+    {
+      "make": "Toyota",
+      "model": "Grand Highlander",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:32304:2024",
+      "makeId": 448,
+      "modelId": 32304
+    },
+    {
+      "make": "Toyota",
+      "model": "Highlander",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2213:2024",
+      "makeId": 448,
+      "modelId": 2213
+    },
+    {
+      "make": "Toyota",
+      "model": "Land Cruiser",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2211:2024",
+      "makeId": 448,
+      "modelId": 2211
+    },
+    {
+      "make": "Toyota",
+      "model": "Mirai",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:10198:2024",
+      "makeId": 448,
+      "modelId": 10198
+    },
+    {
+      "make": "Toyota",
+      "model": "Prius",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2209:2024",
+      "makeId": 448,
+      "modelId": 2209
+    },
+    {
+      "make": "Toyota",
+      "model": "Prius Prime (PHEV)",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:21950:2024",
+      "makeId": 448,
+      "modelId": 21950
+    },
+    {
+      "make": "Toyota",
+      "model": "RAV4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2217:2024",
+      "makeId": 448,
+      "modelId": 2217
+    },
+    {
+      "make": "Toyota",
+      "model": "RAV4 Prime (PHEV)",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:28070:2024",
+      "makeId": 448,
+      "modelId": 28070
+    },
+    {
+      "make": "Toyota",
+      "model": "Sequoia",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2827:2024",
+      "makeId": 448,
+      "modelId": 2827
+    },
+    {
+      "make": "Toyota",
+      "model": "Sienna",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2468:2024",
+      "makeId": 448,
+      "modelId": 2468
+    },
+    {
+      "make": "Toyota",
+      "model": "Supra",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:3647:2024",
+      "makeId": 448,
+      "modelId": 3647
+    },
+    {
+      "make": "Toyota",
+      "model": "Tacoma",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2223:2024",
+      "makeId": 448,
+      "modelId": 2223
+    },
+    {
+      "make": "Toyota",
+      "model": "Tundra",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:2467:2024",
+      "makeId": 448,
+      "modelId": 2467
+    },
+    {
+      "make": "Toyota",
+      "model": "Venza",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:448:3005:2024",
+      "makeId": 448,
+      "modelId": 3005
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Atlas",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:17618:2024",
+      "makeId": 482,
+      "modelId": 17618
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Atlas Cross Sport",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:27124:2024",
+      "makeId": 482,
+      "modelId": 27124
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Golf GTI",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:13670:2024",
+      "makeId": 482,
+      "modelId": 13670
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Golf R",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:13844:2024",
+      "makeId": 482,
+      "modelId": 13844
+    },
+    {
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:28219:2024",
+      "makeId": 482,
+      "modelId": 28219
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Jetta",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:3137:2024",
+      "makeId": 482,
+      "modelId": 3137
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Jetta GLI",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:29681:2024",
+      "makeId": 482,
+      "modelId": 29681
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Taos",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:28652:2024",
+      "makeId": 482,
+      "modelId": 28652
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Tiguan",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:482:8151:2024",
+      "makeId": 482,
+      "modelId": 8151
+    },
+    {
+      "make": "Volvo",
+      "model": "C40",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:28818:2024",
+      "makeId": 485,
+      "modelId": 28818
+    },
+    {
+      "make": "Volvo",
+      "model": "Cab Behind Engine",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:14135:2024",
+      "makeId": 485,
+      "modelId": 14135
+    },
+    {
+      "make": "Volvo",
+      "model": "Cab Over Engine HT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:14126:2024",
+      "makeId": 485,
+      "modelId": 14126
+    },
+    {
+      "make": "Volvo",
+      "model": "Cab Over Engine LT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:14127:2024",
+      "makeId": 485,
+      "modelId": 14127
+    },
+    {
+      "make": "Volvo",
+      "model": "F12 w/F7 Cab",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:14130:2024",
+      "makeId": 485,
+      "modelId": 14130
+    },
+    {
+      "make": "Volvo",
+      "model": "F6 w/F7 Cab",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:14131:2024",
+      "makeId": 485,
+      "modelId": 14131
+    },
+    {
+      "make": "Volvo",
+      "model": "S60",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:1959:2024",
+      "makeId": 485,
+      "modelId": 1959
+    },
+    {
+      "make": "Volvo",
+      "model": "S90",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:13798:2024",
+      "makeId": 485,
+      "modelId": 13798
+    },
+    {
+      "make": "Volvo",
+      "model": "V60",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Passenger Car",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:1961:2024",
+      "makeId": 485,
+      "modelId": 1961
+    },
+    {
+      "make": "Volvo",
+      "model": "V60CC",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:10206:2024",
+      "makeId": 485,
+      "modelId": 10206
+    },
+    {
+      "make": "Volvo",
+      "model": "V90CC",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:13800:2024",
+      "makeId": 485,
+      "modelId": 13800
+    },
+    {
+      "make": "Volvo",
+      "model": "VS",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:27152:2024",
+      "makeId": 485,
+      "modelId": 27152
+    },
+    {
+      "make": "Volvo",
+      "model": "VT",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:27151:2024",
+      "makeId": 485,
+      "modelId": 27151
+    },
+    {
+      "make": "Volvo",
+      "model": "XC40",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:23714:2024",
+      "makeId": 485,
+      "modelId": 23714
+    },
+    {
+      "make": "Volvo",
+      "model": "XC60",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:1962:2024",
+      "makeId": 485,
+      "modelId": 1962
+    },
+    {
+      "make": "Volvo",
+      "model": "XC90",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "SUV / MPV",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:485:3132:2024",
+      "makeId": 485,
+      "modelId": 3132
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VAH",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:1968:2024",
+      "makeId": 487,
+      "modelId": 1968
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VHD",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:1965:2024",
+      "makeId": 487,
+      "modelId": 1965
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VNL",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:1967:2024",
+      "makeId": 487,
+      "modelId": 1967
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VNM",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:1966:2024",
+      "makeId": 487,
+      "modelId": 1966
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VNR",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:15808:2024",
+      "makeId": 487,
+      "modelId": 15808
+    },
+    {
+      "make": "Volvo Truck",
+      "model": "VNX",
+      "generation": "MY2024",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "bodyType": "Pickup / Truck",
+      "region": "US (NHTSA vPIC)",
+      "externalId": "nhtsa-vpic:487:1969:2024",
+      "makeId": 487,
+      "modelId": 1969
+    }
+  ]
+}

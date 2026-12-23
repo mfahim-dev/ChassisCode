@@ -35,52 +35,223 @@ async function resolveSourcesMap(sourceIdSet) {
   return map;
 }
 
+async function computeFacets() {
+  const [result] = await Car.aggregate([
+    {
+      $facet: {
+        makes: [
+          { $group: { _id: '$make' } },
+          { $sort: { _id: 1 } },
+        ],
+        bodyTypes: [
+          { $group: { _id: '$bodyType' } },
+          { $sort: { _id: 1 } },
+        ],
+        powertrainTypes: [
+          { $group: { _id: '$powertrainType' } },
+          { $sort: { _id: 1 } },
+        ],
+        levels: [
+          { $group: { _id: '$level', count: { $sum: 1 } } },
+        ],
+      },
+    },
+  ]);
+
+  const levelMap = {};
+  for (const entry of result?.levels || []) {
+    levelMap[entry._id] = entry.count;
+  }
+
+  const verified = levelMap.verified || 0;
+  const basic = levelMap.basic || 0;
+
+  return {
+    makes: (result?.makes || []).map((m) => m._id).filter(Boolean),
+    bodyTypes: (result?.bodyTypes || []).map((b) => b._id).filter(Boolean),
+    powertrainTypes: (result?.powertrainTypes || []).map((p) => p._id).filter(Boolean),
+    counts: {
+      total: verified + basic,
+      verified,
+      basic,
+    },
+  };
+}
+
 export async function listCars(req, res, next) {
   try {
     const { q, level, bodyType, powertrainType, make, page, limit } = req.validated.query;
-    const filter = {};
+    const match = {};
 
-    if (level) filter.level = level;
-    if (bodyType) filter.bodyType = new RegExp(`^${escapeRegex(bodyType)}$`, 'i');
-    if (powertrainType) filter.powertrainType = powertrainType;
-    if (make) filter.make = new RegExp(`^${escapeRegex(make)}$`, 'i');
+    if (level) match.level = level;
+    if (bodyType) match.bodyType = new RegExp(`^${escapeRegex(bodyType)}$`, 'i');
+    if (powertrainType) match.powertrainType = powertrainType;
+    if (make) match.make = new RegExp(`^${escapeRegex(make)}$`, 'i');
 
-    const normalizedQuery = q ? normalizeCode(q) : '';
-    if (q) {
-      const regex = new RegExp(escapeRegex(q.trim()), 'i');
-      const codePrefix = normalizedQuery ? new RegExp(`^${escapeRegex(normalizedQuery)}`, 'i') : null;
-      filter.$or = [
-        { make: regex },
-        { model: regex },
-        { generation: regex },
-        { variant: regex },
-        { primaryChassisCode: regex },
-        ...(codePrefix ? [{ normalizedCodes: codePrefix }] : []),
-      ];
+    const trimmedQ = q ? q.trim() : '';
+    const lowerQ = trimmedQ.toLowerCase();
+    const escapedQ = trimmedQ ? escapeRegex(trimmedQ) : '';
+    const normalizedQuery = trimmedQ ? normalizeCode(trimmedQ) : '';
+
+    if (trimmedQ) {
+      const tokens = trimmedQ.split(/\s+/).filter(Boolean).slice(0, 5);
+      const tokenClauses = tokens.map((token) => {
+        const tokenRegex = new RegExp(escapeRegex(token), 'i');
+        const tokenCode = normalizeCode(token);
+        const tokenCodePrefix = tokenCode ? new RegExp(`^${escapeRegex(tokenCode)}`, 'i') : null;
+        return {
+          $or: [
+            { make: tokenRegex },
+            { model: tokenRegex },
+            { generation: tokenRegex },
+            { variant: tokenRegex },
+            { primaryChassisCode: tokenRegex },
+            ...(tokenCodePrefix ? [{ normalizedCodes: tokenCodePrefix }] : []),
+          ],
+        };
+      });
+
+      if (tokenClauses.length === 1) {
+        match.$or = tokenClauses[0].$or;
+      } else if (tokenClauses.length > 1) {
+        match.$and = tokenClauses;
+      }
     }
 
     const skip = (page - 1) * limit;
-    const [rawItems, total] = await Promise.all([
-      Car.find(filter)
-        .sort({ level: -1, make: 1, model: 1 })
-        .skip(skip)
-        .limit(limit)
-        .populate('engineRef', 'code normalizedCode maker configuration'),
-      Car.countDocuments(filter),
-    ]);
+    const pipeline = [];
 
-    let items = rawItems;
-    if (normalizedQuery) {
-      const score = (car) => {
-        if (car.normalizedCodes?.includes(normalizedQuery)) return 3;
-        if (car.normalizedCodes?.some((c) => c.startsWith(normalizedQuery))) return 2;
-        if (car.make.toLowerCase().startsWith(q.trim().toLowerCase()) || car.model.toLowerCase().startsWith(q.trim().toLowerCase())) {
-          return 1;
-        }
-        return 0;
-      };
-      items = [...rawItems].sort((a, b) => score(b) - score(a));
+    if (Object.keys(match).length > 0) {
+      pipeline.push({ $match: match });
     }
+
+    const addFields = {
+      _levelRank: { $cond: [{ $eq: ['$level', 'verified'] }, 1, 0] },
+    };
+
+    if (trimmedQ) {
+      const branches = [];
+
+      if (normalizedQuery) {
+        branches.push({
+          case: { $in: [normalizedQuery, { $ifNull: ['$normalizedCodes', []] }] },
+          then: 5,
+        });
+        branches.push({
+          case: {
+            $anyElementTrue: {
+              $map: {
+                input: { $ifNull: ['$normalizedCodes', []] },
+                as: 'code',
+                in: {
+                  $regexMatch: {
+                    input: '$$code',
+                    regex: `^${escapeRegex(normalizedQuery)}`,
+                    options: 'i',
+                  },
+                },
+              },
+            },
+          },
+          then: 4,
+        });
+      }
+
+      branches.push({
+        case: {
+          $or: [
+            { $eq: [{ $toLower: '$make' }, lowerQ] },
+            { $eq: [{ $toLower: '$model' }, lowerQ] },
+            { $eq: [{ $toLower: { $concat: ['$make', ' ', '$model'] } }, lowerQ] },
+          ],
+        },
+        then: 3,
+      });
+
+      branches.push({
+        case: {
+          $or: [
+            { $regexMatch: { input: '$make', regex: `^${escapedQ}`, options: 'i' } },
+            { $regexMatch: { input: '$model', regex: `^${escapedQ}`, options: 'i' } },
+            {
+              $regexMatch: {
+                input: { $concat: ['$make', ' ', '$model'] },
+                regex: `^${escapedQ}`,
+                options: 'i',
+              },
+            },
+          ],
+        },
+        then: 2,
+      });
+
+      addFields._searchRank = {
+        $switch: {
+          branches,
+          default: 1,
+        },
+      };
+    }
+
+    pipeline.push({ $addFields: addFields });
+
+    pipeline.push({
+      $sort: trimmedQ
+        ? { _searchRank: -1, _levelRank: -1, make: 1, model: 1, generation: 1 }
+        : { _levelRank: -1, make: 1, model: 1, generation: 1 },
+    });
+
+    pipeline.push({
+      $facet: {
+        items: [
+          { $skip: skip },
+          { $limit: limit },
+          {
+            $lookup: {
+              from: 'engines',
+              localField: 'engineRef',
+              foreignField: '_id',
+              as: '_engineLookup',
+            },
+          },
+          {
+            $addFields: {
+              engineRef: {
+                $let: {
+                  vars: { eng: { $arrayElemAt: ['$_engineLookup', 0] } },
+                  in: {
+                    $cond: [
+                      { $ifNull: ['$$eng', false] },
+                      {
+                        _id: '$$eng._id',
+                        code: '$$eng.code',
+                        normalizedCode: '$$eng.normalizedCode',
+                        maker: '$$eng.maker',
+                        configuration: '$$eng.configuration',
+                      },
+                      null,
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            $project: {
+              _searchRank: 0,
+              _levelRank: 0,
+              _engineLookup: 0,
+            },
+          },
+        ],
+        totalCount: [{ $count: 'count' }],
+      },
+    });
+
+    const [[aggResult], facets] = await Promise.all([Car.aggregate(pipeline), computeFacets()]);
+
+    const items = aggResult?.items || [];
+    const total = aggResult?.totalCount?.[0]?.count || 0;
 
     return res.status(200).json({
       items,
@@ -90,6 +261,7 @@ export async function listCars(req, res, next) {
         limit,
         totalPages: Math.ceil(total / limit) || 1,
       },
+      facets,
     });
   } catch (err) {
     return next(err);
