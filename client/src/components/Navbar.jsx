@@ -5,6 +5,7 @@ import { ArrowRight, Menu, Search, X } from 'lucide-react';
 const NAV_ITEMS = [
   { to: '/', label: 'Explore' },
   { to: '/compare', label: 'Compare' },
+  { to: '/lab', label: 'Engine Bench' },
 ];
 
 export default function Navbar() {

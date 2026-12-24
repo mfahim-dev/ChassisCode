@@ -5,6 +5,7 @@ import CarPage from './pages/CarPage.jsx';
 import CodeRedirectPage from './pages/CodeRedirectPage.jsx';
 import EnginePage from './pages/EnginePage.jsx';
 import ComparePage from './pages/ComparePage.jsx';
+import LabPage from './pages/LabPage.jsx';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/c/:code" element={<CodeRedirectPage />} />
           <Route path="/engines/:code" element={<EnginePage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/lab" element={<LabPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
