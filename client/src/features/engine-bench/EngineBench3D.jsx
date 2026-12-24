@@ -84,11 +84,11 @@ export default function EngineBench3D({ onSwitchTo2D }) {
   const [cameraPresetId, setCameraPresetId] = useState('hero');
   const [cameraTrigger, setCameraTrigger] = useState(0);
   const [visibility, setVisibility] = useState({
-    block: true,
+    block: false,
     valvetrain: true,
     pistons: true,
     crankshaft: true,
-    manifolds: true,
+    manifolds: false,
   });
 
   const handleTelemetryTick = useCallback((ang) => {
@@ -158,11 +158,11 @@ export default function EngineBench3D({ onSwitchTo2D }) {
     setCameraPresetId('hero');
     setCameraTrigger((t) => t + 1);
     setVisibility({
-      block: true,
+      block: false,
       valvetrain: true,
       pistons: true,
       crankshaft: true,
-      manifolds: true,
+      manifolds: false,
     });
   }
 
@@ -344,7 +344,7 @@ export default function EngineBench3D({ onSwitchTo2D }) {
               </span>
             </div>
 
-            <div className="relative h-[430px] sm:h-[500px] w-full rounded-sm overflow-hidden border border-[#3D6A99] bg-[#061B33]">
+            <div className="relative h-[430px] sm:h-[500px] w-full rounded-sm overflow-hidden border border-[#3D6A99] bg-[#030812]">
               <WebGLErrorBoundary onFallback={onSwitchTo2D}>
                 <Canvas
                   camera={{ position: activeCameraPreset.position, fov: 40, near: 0.1, far: 80 }}
