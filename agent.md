@@ -754,7 +754,47 @@ The actual source repository must be inspected before producing a file-by-file i
 
 ---
 
-## 18. Non-negotiable project rules
+## 18. Photography and Image Quality Standards
+
+Build ChassisCode around a carefully curated automotive photography library. Images are a core part of the product's identity and must maintain the quality of a premium automotive editorial publication.
+
+### Image categories
+1. Hero photography for the homepage and featured vehicles (`hero`).
+2. Accurate vehicle identity photography for individual vehicle pages (`identity`).
+3. Exterior and interior detail photography (`exterior`, `interior`).
+4. Verified engine photography for engine detail pages (`engine`).
+5. Technical illustrations and original engineering diagrams (`diagram`).
+6. Community-submitted build photography (`community`).
+
+### Image sourcing
+- Prioritize properly licensed **Wikimedia Commons** photographs, **Unsplash**, **Pexels**, direct photographer permissions, original photography, and appropriately licensed stock.
+- Never assume an image is free to use simply because it appears in Google Images.
+- Verify the exact vehicle generation before associating an image with a vehicle record.
+- Never use manufacturer media/press photographs without verifying their usage permissions and attribution terms.
+- Do not hotlink random third-party image URLs as the permanent image system.
+- Do not use AI-generated vehicle images as factual reference photographs.
+
+### Image metadata
+Store the image source URL, source page URL, source library name, photographer/author, license and license URL, attribution requirements, vehicle/engine association, image category, focal point alignment, and verification status (`verified`, `pending`, `unverified`).
+
+### Visual standards
+- Use high-resolution photography with consistent editorial presentation (`16:10` standard frame and horizon-aligned `focalPoint`).
+- Prefer WebP/AVIF optimized derivatives when hosting local/CDN assets.
+- Use responsive image sizes, lazy loading (`decoding="async"`), and descriptive alt text.
+- Preserve image quality and avoid destructive cropping.
+- Keep image attribution accessible alongside every photograph.
+- Never display an unverified image as an official vehicle reference.
+
+### Design integration
+- **Homepage:** cinematic editorial photography for verified entries, honest catalog framing for basic entries.
+- **Vehicle pages:** accurate, consistent vehicle photography with multi-photo gallery support and a Blueprint Technical Record Plate when no verified photo exists yet.
+- **Engine pages:** real verified engine photographs alongside technical illustrations.
+- **Engine Bench:** original 3D models and precision CAD engineering visualizations.
+- **Community:** properly attributed user-submitted photographs.
+
+---
+
+## 19. Non-negotiable project rules
 
 1. ChassisCode is an automotive archive and enthusiast hub, not a marketplace.
 2. Every technical figure needs a traceable source.

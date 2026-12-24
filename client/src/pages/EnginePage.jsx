@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Sliders } from 'lucide-react';
 import { getEngineByCode } from '../api/client.js';
+import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import SpecRow from '../components/SpecRow.jsx';
 
 export default function EnginePage() {
@@ -53,13 +54,26 @@ export default function EnginePage() {
   }
 
   const { engine, cars, sources } = payload;
+  const verifiedEnginePhotos = (engine.photos || []).filter(
+    (p) => p?.url && (!p.verificationStatus || p.verificationStatus === 'verified')
+  );
 
   return (
     <div className="space-y-8">
-      <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]">
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>All vehicles</span>
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>All vehicles</span>
+        </Link>
+
+        <Link
+          to="/lab"
+          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#FFD23F] text-xs font-mono-telemetry text-[#F4F8FC]"
+        >
+          <Sliders className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+          <span>Open Engine Bench</span>
+        </Link>
+      </div>
 
       <section className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 sm:p-7 border-l-4 border-l-[#FFD23F]">
         <p className="text-xs font-mono-telemetry uppercase tracking-wider text-[#FFD23F]">
@@ -73,7 +87,17 @@ export default function EnginePage() {
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <section className="lg:col-span-7 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5">
+        <div className="lg:col-span-7 space-y-6">
+          {verifiedEnginePhotos.length > 0 && (
+            <LicensedPhoto
+              photo={verifiedEnginePhotos[0]}
+              priority
+              showCategoryBadge
+              sizes="(max-width: 1024px) 100vw, 58vw"
+            />
+          )}
+
+          <section className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5">
           <h2 className="text-xl font-bold uppercase text-[#F4F8FC] pb-3 mb-2 border-b border-[#3D6A99]">
             Engine Specifications
           </h2>
@@ -90,6 +114,7 @@ export default function EnginePage() {
             <SpecRow label="Redline" field={engine.redlineRpm} sources={sources} />
           </dl>
         </section>
+        </div>
 
         <section className="lg:col-span-5 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 space-y-4">
           <h2 className="text-xl font-bold uppercase text-[#F4F8FC]">Vehicles Using {engine.code}</h2>

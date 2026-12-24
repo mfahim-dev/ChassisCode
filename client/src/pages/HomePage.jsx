@@ -489,7 +489,18 @@ export default function HomePage() {
                     )}
                   </div>
 
-                  <LicensedPhoto photo={car.photos?.[0]} imageHref={detailPath} />
+                  <LicensedPhoto
+                    photo={car.photos?.[0]}
+                    imageHref={detailPath}
+                    record={{
+                      title: `${car.make} ${car.model}`,
+                      subtitle: car.variant || car.generation,
+                      code: car.primaryChassisCode || car.generation,
+                      yearLabel,
+                      bodyType: car.bodyType,
+                      catalogId: car.slug,
+                    }}
+                  />
 
                   <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#3D6A99] text-xs">
                     <div>

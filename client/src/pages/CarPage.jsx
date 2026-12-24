@@ -22,11 +22,13 @@ export default function CarPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');
+    setActivePhotoIndex(0);
     getCarByPath(make, model, generation)
       .then((data) => {
         if (active) setPayload(data);
@@ -84,6 +86,18 @@ export default function CarPage() {
   const importSourceDoc = importSourceId ? sources?.[importSourceId] : null;
   const powertrainDisplay =
     car.powertrainType === 'Unknown' ? 'Powertrain not verified' : car.powertrainType;
+  const verifiedPhotos = (car.photos || []).filter(
+    (p) => p?.url && (!p.verificationStatus || p.verificationStatus === 'verified')
+  );
+  const selectedPhoto = verifiedPhotos[activePhotoIndex] || verifiedPhotos[0] || null;
+  const recordPlateMeta = {
+    title: `${car.make} ${car.model}`,
+    subtitle: car.variant || car.generation,
+    code: car.primaryChassisCode || car.generation,
+    yearLabel,
+    bodyType: car.bodyType,
+    catalogId: car.importSource?.externalId || car.slug,
+  };
 
   return (
     <div className="space-y-8">
@@ -179,7 +193,43 @@ export default function CarPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
-          <LicensedPhoto photo={car.photos?.[0]} priority />
+          <div className="space-y-3">
+            <LicensedPhoto
+              photo={selectedPhoto}
+              priority
+              showCategoryBadge={Boolean(selectedPhoto)}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              record={recordPlateMeta}
+            />
+
+            {verifiedPhotos.length > 1 && (
+              <div
+                className="flex flex-wrap items-center gap-2"
+                role="tablist"
+                aria-label="Verified vehicle photographs"
+              >
+                {verifiedPhotos.map((photo, idx) => {
+                  const isActive = idx === activePhotoIndex;
+                  return (
+                    <button
+                      key={`${photo.url}-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActivePhotoIndex(idx)}
+                      className={`min-h-[44px] px-3 py-1.5 rounded-sm border text-xs font-mono-telemetry uppercase cursor-pointer transition-colors ${
+                        isActive
+                          ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
+                          : 'bg-[#0F3A66] border-[#3D6A99] text-[#B7CCE3] hover:text-[#F4F8FC] hover:border-[#F4F8FC]'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')} · {photo.category || 'Photo'}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {!isVerified && (
             <section

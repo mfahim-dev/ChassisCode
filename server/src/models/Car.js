@@ -1,19 +1,5 @@
 import mongoose from 'mongoose';
-import { sourcedFieldSchema } from './Engine.js';
-
-const licensedPhotoSchema = new mongoose.Schema(
-  {
-    url: { type: String, required: true },
-    pageUrl: { type: String, required: true },
-    alt: { type: String, required: true },
-    author: { type: String, required: true },
-    license: { type: String, required: true },
-    licenseUrl: { type: String, default: '' },
-    aspectRatio: { type: String, default: '16/9' },
-    dominantColor: { type: String, default: '#111318' },
-  },
-  { _id: false }
-);
+import { sourcedFieldSchema, licensedPhotoSchema } from './Engine.js';
 
 const carSchema = new mongoose.Schema(
   {

@@ -31,6 +31,33 @@ export const sourcedFieldSchema = new mongoose.Schema(
   { _id: false }
 );
 
+export const licensedPhotoSchema = new mongoose.Schema(
+  {
+    url: { type: String, required: true },
+    pageUrl: { type: String, required: true },
+    sourceName: { type: String, default: 'Wikimedia Commons', trim: true },
+    alt: { type: String, required: true },
+    author: { type: String, required: true },
+    license: { type: String, required: true },
+    licenseUrl: { type: String, default: '' },
+    attributionRequired: { type: Boolean, default: true },
+    category: {
+      type: String,
+      enum: ['hero', 'identity', 'exterior', 'interior', 'engine', 'diagram', 'community'],
+      default: 'identity',
+    },
+    verificationStatus: {
+      type: String,
+      enum: ['verified', 'pending', 'unverified'],
+      default: 'verified',
+    },
+    focalPoint: { type: String, default: '50% 58%' },
+    aspectRatio: { type: String, default: '16/10' },
+    dominantColor: { type: String, default: '#0B2F55' },
+  },
+  { _id: false }
+);
+
 const engineSchema = new mongoose.Schema(
   {
     code: {
@@ -91,6 +118,10 @@ const engineSchema = new mongoose.Schema(
     },
     sourceIds: {
       type: [String],
+      default: [],
+    },
+    photos: {
+      type: [licensedPhotoSchema],
       default: [],
     },
   },

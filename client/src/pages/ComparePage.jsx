@@ -235,7 +235,19 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
       </div>
 
       {isVerified ? (
-        <LicensedPhoto photo={car.photos?.[0]} imageHref={detailPath} />
+        <LicensedPhoto
+          photo={car.photos?.[0]}
+          imageHref={detailPath}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          record={{
+            title: `${car.make} ${car.model}`,
+            subtitle: car.variant || car.generation,
+            code: car.primaryChassisCode || car.generation,
+            yearLabel: formatYearRange(car.years),
+            bodyType: car.bodyType,
+            catalogId: car.slug,
+          }}
+        />
       ) : (
         <div className="p-3.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
