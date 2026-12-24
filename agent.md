@@ -1,104 +1,774 @@
-# ChassisCode: Engineering, Design & Agent Blueprint (v2)
+# ChassisCode — Complete Product & Engineering Blueprint
 
-Single source of truth. Read before changing code, adding packages or designing UI.
-Workspace: `/Users/user/Developer/ChassisCode`
+**Document purpose:** This is the expanded project source of truth for product direction, design, data integrity, architecture, feature scope, implementation order, and working rules. It expands the original `agent.md` blueprint while retaining its core principles.
 
-## 1. Vision
+**Project status:** Planning / redesign specification. This document is not evidence that every feature described below already exists in the repository. Audit the actual source code before changing implementation.
 
-**Every car in the world, and every number shows where it came from.**
+---
 
-All makes, body types, markets and eras: hatchbacks, sedans, SUVs, pickups, vans, classics, EVs and sports cars.
+## 1. Product identity
 
-What sets it apart: sourced figures, honest gaps, chassis and engine links, clear comparison and shareable pages.
+### Name
+**ChassisCode**
 
-## 2. Coverage in two levels
+### Core statement
+**Find any car, see how it connects, and meet the people who love it.**
 
-1. **Basic entry (broad):** make, model, generation, years, body type. Imported in bulk and labeled "Basic".
-2. **Verified entry (deep):** full specs, engine links, sources and photos. Added by demand: most searched and requested first.
+### Product concept
+ChassisCode is an automotive engineering archive and enthusiast hub. It helps people discover vehicles, understand chassis and engine codes, inspect sourced specifications, compare generations, explore mechanical systems, and connect vehicles through their engineering and ownership communities.
 
-Coverage grows continuously and is never claimed to be complete.
+It is **not a marketplace**. Do not add vehicle sale listings, pricing cards, dealer listings, or transactional marketplace flows.
 
-Import sources to evaluate: Wikidata (open license, patchy), NHTSA vPIC (US market focus), Wikimedia Commons (photos, check each license).
+### Product pillars
+1. **Discover:** search by manufacturer, model, generation, variant, chassis code, or engine code.
+2. **Verify:** show where every technical figure came from, its market context, and confidence category.
+3. **Compare:** make differences between vehicles and generations easy to understand.
+4. **Understand:** explain engines, components, systems, and engineering relationships interactively.
+5. **Connect:** reveal shared platforms, engines, generations, owners, clubs, and enthusiast interests.
+6. **Contribute:** let people submit corrections, missing vehicles, build notes, and community content under moderation.
 
-Version 1: import basic entries, plus 30 verified cars mixed across body types, regions and eras. Include everyday cars such as the Toyota Corolla and Suzuki Alto, not only performance cars.
+### What makes ChassisCode different
+The experience should be built around connections, visible proof, and useful interactive explanations—not a generic car catalogue. A user should be able to move from a chassis code to a vehicle record, from that vehicle to its engine, from the engine to other vehicles using it, and from there to an engineering explanation or owner community.
 
-Pages: search and filters, car page, engine page, two-car comparison, share links, submit a correction or missing car.
+---
 
-Later: user garages, roads, meets, stories, sound clips, lap leaderboards, 3D.
+## 2. Audience and product principles
 
-## 3. Data rules (mandatory)
+### Primary audiences
+- Car enthusiasts researching a particular chassis or generation.
+- Owners checking specifications, variants, and market differences.
+- Students and curious users learning automotive engineering.
+- People comparing everyday cars, classics, performance cars, EVs, and commercial vehicles.
+- Hobbyists interested in photography, scale models, sim racing, DIY, and builds.
 
-- No figure without a source. Unknown values are `null` and shown as "Not verified".
-- Agents must never generate specs, lap times, dyno curves or quotes from memory.
-- Labels: `official` (maker's document), `published` (named test or publication), `community` (reviewed submission).
-- Check each source's terms before reusing its data. Don't scrape other databases.
-- Photos need a license that allows use, with credit. No AI images of real models.
-- Note market differences (for example JDM versus export power figures).
+### Product principles
+- Accuracy before volume.
+- Clear provenance before confident-looking presentation.
+- Useful interaction before decorative animation.
+- Real content before empty feature placeholders.
+- Mobile usability from the beginning.
+- Build incrementally and validate with real enthusiasts.
+- Never imply that the database covers every vehicle or every market.
 
-## 4. Data model
+---
 
-```json
-{
-  "code": "BNR34",
-  "make": "Nissan",
-  "model": "Skyline GT-R",
-  "engineCode": "RB26DETT",
-  "specs": {
-    "hp": { "value": 280, "sourceId": "src_01", "confidence": "official", "market": "JDM" },
-    "weightKg": { "value": null }
-  }
-}
+## 3. Information architecture and navigation
+
+The main navigation should be concise and consistent. Avoid duplicate navigation bars or multiple competing navigation systems.
+
+### Main destinations
+- **Explore** — homepage, search, featured vehicles, discovery paths.
+- **Vehicles** — searchable vehicle archive and vehicle dossier pages.
+- **Engines** — engine-code index and engine detail pages.
+- **Compare** — side-by-side vehicle comparison.
+- **Engine Bench** — interactive educational engine laboratory.
+- **Family Tree** — relationships among vehicles, platforms, engines, and generations.
+- **Community** — challenges, owner discussions, journals, clubs, and hobby areas.
+- **My Garage** — saved, owned, previous, and dream vehicles.
+
+The header should provide the primary navigation. On smaller screens, use a clear accessible mobile menu rather than adding a second row of navigation links beneath the header.
+
+### URL and routing principles
+Preserve established public URLs wherever possible:
+- Vehicle pages: `/cars/:make/:model/:generation`
+- Chassis-code resolver: `/c/:code` (resolves and redirects to the canonical vehicle page)
+- Engine pages: `/engines/:code`
+- Planned pages: `/compare`, `/lab`, `/family-tree`, `/hub`, `/garage`
+
+Do not break existing shared links. Add redirects if a route must change. Vehicle and engine pages should have stable canonical URLs.
+
+---
+
+## 4. Visual direction — Engineering × Luxury
+
+### Design concept
+Use a hybrid of premium automotive editorial design and an engineering blueprint workshop. The site should feel precise, tactile, confident, and cinematic—not like a generic SaaS dashboard or an AI-generated collection of cards.
+
+### Core palette
+- Ground: `#0B2F55`
+- Panel: `#0F3A66`
+- Technical line: `#3D6A99`
+- Primary ink: `#F4F8FC`
+- Marking yellow: `#FFD23F`
+
+Use the palette consistently. Maintain readable contrast and reserve yellow for important emphasis, active states, technical markers, and calls to action. Do not add random neon accents or gradients.
+
+### Typography
+- Display/headings: **Barlow Condensed**
+- Body/UI: **IBM Plex Sans**
+- Measurements, codes, data labels: **IBM Plex Mono**
+
+Use the display face for strong editorial hierarchy, not every paragraph. Use monospaced typography where it reinforces technical precision.
+
+### Visual language
+Prefer:
+- Large, confident editorial headings.
+- High-quality licensed automotive photography.
+- Technical drawings, section diagrams, dimension lines, labels, callouts, and measured data.
+- Restrained borders and carefully composed surfaces.
+- Strong negative space and deliberate image crops.
+- Vehicle dossiers that feel like well-designed technical records.
+- Small data visualizations when they explain a real relationship.
+
+Avoid:
+- Repetitive rounded card grids.
+- Unnecessary gradients, glow, glassmorphism, or decorative blur.
+- Emoji as interface decoration.
+- Fake technical readouts that contain no useful information.
+- Generic vehicle silhouettes presented as accurate body shapes.
+- Constant background grids that compete with photography.
+- Animation that delays access to content or navigation.
+
+### Photography and visual assets
+- Use photographs only when their license permits the intended use.
+- Display photographer/creator credit and license information where required.
+- Do not use AI-generated images as if they depict a real production vehicle.
+- Do not use ripped 3D models, manufacturer badges, or copyrighted assets without permission.
+- If a licensed photo is unavailable, show an honest placeholder rather than an unlicensed image.
+
+---
+
+## 5. Motion and interaction direction
+
+### Overall motion
+The chosen motion direction is **cinematic**, but cinematic must not mean slow, excessive, or difficult to use. Motion should support hierarchy, reveal engineering relationships, and make transitions feel intentional.
+
+### Motion tools
+Use tools only when a feature needs them:
+- **Motion for React:** component transitions and interface state changes.
+- **GSAP:** carefully controlled cinematic timelines and scroll-linked sequences.
+- **React Three Fiber / Three.js:** interactive 3D engineering experiences.
+- **SVG:** crisp diagrams, technical annotations, and lightweight illustrations.
+- **CSS transitions:** simple hover, focus, and state feedback.
+
+Do not install every library at the beginning. Add a dependency only when its first concrete use is ready and after reviewing bundle/performance impact.
+
+### Suitable motion moments
+- A restrained hero reveal.
+- Technical line drawings assembling as a section enters view.
+- Vehicle dossier transitions.
+- A measured comparison overlay.
+- Engine components moving in sync with an educational explanation.
+- Family-tree relationships highlighting as the user explores them.
+
+### Motion requirements
+- Respect `prefers-reduced-motion`.
+- Never hijack scrolling.
+- Never block navigation or hide essential information behind an animation.
+- Stop or reduce expensive off-screen animation.
+- Provide a lighter mobile experience where appropriate.
+- Keep keyboard focus and screen-reader state understandable.
+- Avoid autoplaying sound.
+
+---
+
+## 6. Data integrity and research rules
+
+These rules are mandatory across the entire project.
+
+### No unsourced figures
+- Every displayed technical figure must have a source record.
+- Unknown values must be `null` and displayed as **Not verified**.
+- Never invent specifications, power figures, torque curves, lap times, quotes, or reliability claims from model memory.
+- Do not silently replace conflicting values with one preferred figure.
+- Show source disagreements and explain differences when market, year, test method, or variant may account for them.
+
+### Confidence categories
+Use these categories consistently:
+- **Official:** manufacturer documentation, official manuals, homologation documents, or equivalent primary material.
+- **Published:** a named publication, technical test, or reputable secondary source.
+- **Community:** a reviewed community submission with traceable supporting evidence.
+
+A community submission is not automatically verified. Preserve review status and provenance.
+
+### Coverage levels
+- **Basic:** broad record with manufacturer, model, generation, years, and body type.
+- **Verified:** deeper record with sourced specifications, engine links, market context, and licensed photos.
+
+Coverage should grow based on demand. Never claim the archive is complete.
+
+### Candidate data sources
+Evaluate sources such as:
+- Wikidata.
+- NHTSA vPIC (recognize its US-market focus).
+- Wikimedia Commons for images (check the individual file license and attribution requirements).
+
+Check the terms and licenses of every source before importing or reusing data. Do not scrape other databases or assume that publicly visible data is free to reuse.
+
+### Vehicle hierarchy
+Use this hierarchy: `Make → Model → Generation → Variant`
+
+Chassis codes are optional aliases, not mandatory primary identifiers. A chassis code may be absent, may cover multiple variants, or may be used differently across markets.
+
+### Market differences
+Record market context wherever relevant (for example, JDM and export-market specifications). Do not merge different market figures into one ambiguous value.
+
+### Suggested source record fields
+A source record should retain, where available:
+- Title.
+- Publisher / issuing organization.
+- URL.
+- Publication date.
+- Date accessed.
+- Source category (`official`, `published`, `community`).
+- Market or region.
+- Notes about the exact figure or claim it supports.
+
+### Importer rules
+- Imports must be safe to rerun.
+- Preserve the origin/source of imported records.
+- Do not overwrite verified data with lower-confidence imports.
+- Normalize chassis and engine codes for searching (for example, remove spaces and punctuation for matching while preserving the original display form).
+- Keep an audit trail for updates.
+
+---
+
+## 7. Core data model
+
+The implementation may use Mongoose schemas, but the conceptual model should support these entities:
+
+### Make
+Manufacturer identity and metadata.
+
+### Model
+A manufacturer's model line, linked to a make.
+
+### Generation
+A generation of a model, with production years, body type, platform information, and market context where known.
+
+### Variant
+A specific trim, engine, drivetrain, or market variant. Do not force variant details into a generation-level record when they differ.
+
+### Chassis code / alias
+A normalized searchable code linked to the appropriate generation or variant. Preserve the original code and any market-specific naming.
+
+### Engine
+Engine code, manufacturer, configuration, displacement, aspiration, and sourced specifications. Link an engine to all known vehicle applications without assuming the relationship is exclusive.
+
+### Specification
+A typed value with:
+- `value` (or `null`).
+- Unit.
+- Source reference(s).
+- Confidence category.
+- Market / region.
+- Variant applicability.
+- Notes where needed.
+
+### Source
+Publisher, title, URL, access date, publication date, category, market, and supporting context.
+
+### Correction
+Vehicle/engine reference, field, proposed value, explanation, source evidence, submitter context as permitted, review status (`pending`, `accepted`, `rejected`), and review timestamps.
+
+### Community content
+Plan separate records for build journals, owner notes, challenges, comments, clubs, and uploaded media. Include moderation status, reporting, and deletion lifecycle.
+
+---
+
+## 8. Main product pages and required experiences
+
+### 8.1 Explore / homepage
+**Purpose:** Introduce the archive and get users into a meaningful discovery path quickly.
+
+Recommended structure:
+1. Cinematic editorial hero with the ChassisCode identity.
+2. Prominent chassis-code / vehicle / engine search.
+3. A small featured-vehicle selection with licensed photography.
+4. Generation discovery or an era/body-type exploration strip.
+5. A useful two-vehicle comparison preview.
+6. Engineering or engine feature of the week.
+7. Family-tree or vehicle-connection preview.
+8. Spot It / weekly challenge preview.
+9. Community and hobby-corner entry points.
+10. Footer with archive principles and source transparency.
+
+Requirements:
+- Search must work with normalized codes and names.
+- Show meaningful empty, loading, and error states.
+- Do not remove strong photography just to make room for an illustrative graphic.
+- If a comparison uses dimensions, derive scale from sourced measurements.
+- A generic outline may be labeled illustrative, but must never be represented as the actual vehicle body profile.
+
+### 8.2 Vehicle dossier page
+**Purpose:** A reliable, detailed record for one vehicle generation or variant.
+
+Include:
+- Make, model, generation, variant, and production years.
+- Primary chassis code and aliases where applicable.
+- Body type and market context.
+- Licensed photography and visible attribution.
+- Key sourced specifications with units and source labels.
+- Engine, drivetrain, and platform relationships.
+- Dimensions and weight where sourced.
+- Related generations and related vehicles.
+- Market differences and source disagreements.
+- Confidence / coverage level.
+- Correction submission entry point.
+
+Unknown data remains visibly **Not verified**. Do not hide missing data in a way that implies it does not exist.
+
+### 8.3 Engine detail page
+**Purpose:** Explain an engine identity and its vehicle applications.
+
+Include:
+- Engine code, manufacturer, name, and configuration.
+- Displacement and aspiration where sourced.
+- Bore, stroke, cylinder count, power, and torque only when sourced.
+- Related vehicles and variants.
+- Engine-family relationships where verified.
+- Technical illustration or original 3D asset when available.
+- Source details, confidence, market, and disagreements.
+
+Do not create performance claims or dyno curves without evidence.
+
+### 8.4 Compare
+**Purpose:** Help users understand meaningful differences between two vehicles.
+
+Core interaction:
+- Select two vehicles.
+- Show dimensions and other comparable sourced measurements.
+- Compare engine, drivetrain, power-to-weight, production years, generation, and market differences where data exists.
+- Make missing values explicit.
+- Allow a shareable comparison URL or graphic.
+
+Important:
+- Do not imply a measurement is comparable if units, market, variant, or measurement method differ.
+- Proportional vehicle outlines must be based on verified geometry or explicitly labeled as illustrative.
+- A dimension overlay must use actual sourced measurements.
+- Keep the comparison usable on narrow mobile screens.
+
+### 8.5 Engine Bench / Build Lab
+**Purpose:** Teach how an engine works through a hands-on educational model.
+
+Initial scope:
+- One generic inline-four engine.
+- Original generic components: crankshaft, pistons, connecting rods, cylinder block, and valves where feasible.
+- Rotate or step through the four-stroke cycle.
+- Play, pause, and step controls.
+- Component selection with short explanations.
+- Exploded-view mode.
+- Bore and stroke controls.
+- Live displacement calculation.
+- Reset / camera controls.
+
+Displacement formula:
+
+$$V = \frac{\pi}{4} \times B^2 \times S \times N$$
+
+Where:
+- `B` = bore in millimetres.
+- `S` = stroke in millimetres.
+- `N` = number of cylinders.
+
+For cubic centimetres, convert cubic millimetres to cubic centimetres by dividing by 1000.
+
+The first version should be mechanically coherent and clearly educational. Do not call it a precise simulation of combustion, airflow, power, or reliability. Any simplified estimates must be labeled as such.
+
+Before implementing the 3D experience, validate the component motion and four-stroke sequence. A visually impressive but mechanically misleading animation is not acceptable.
+
+### 8.6 Family Tree
+**Purpose:** Reveal verified relationships across the archive.
+
+Possible connections:
+- Vehicle generation to previous and next generations.
+- Vehicle to platform.
+- Vehicle to engine.
+- Engine to other vehicle applications.
+- Manufacturer to model families.
+- Shared components or engineering relationships when supported by evidence.
+
+Use an interactive graph with clear relationship labels. Do not draw a connection merely because two vehicles look similar. Every factual relationship should be traceable to a record or source.
+
+### 8.7 Community Hub
+**Purpose:** Make ChassisCode a place enthusiasts return to, not just a lookup tool.
+
+Planned modules:
+- Spot It: identify a generation or chassis from a visual clue.
+- Weekly chassis-code challenge.
+- Owner discussions / Ask an Owner.
+- Build journals.
+- Fix-it notes and maintenance experiences.
+- Clubs and local meets.
+- Engine sound submissions.
+- Photography.
+- Scale models.
+- Sim racing.
+- DIY and hobby projects.
+- Build Lab challenges.
+- Parts-fitment discussion, with careful safety and verification boundaries.
+
+Build a small number of complete community features first. Do not ship a hub full of inactive buttons or "coming soon" placeholders.
+
+User uploads must have reporting, moderation, and deletion processes before they are publicly displayed.
+
+### 8.8 My Garage
+**Purpose:** Let users create a personal automotive collection.
+
+Planned capabilities:
+- Saved vehicles.
+- Owned, previously owned, and dream-car statuses.
+- Vehicle passport / personal record.
+- Build journals.
+- Notes about modifications and maintenance.
+- Shareable collections with privacy controls.
+
+A browser-local prototype is acceptable only when clearly labeled as local to that browser. It is not a persistent account garage. Do not imply that localStorage data is synced, backed up, or available across devices.
+
+Add accounts and server persistence only when the authentication and authorization design is ready.
+
+---
+
+## 9. Search and discovery
+
+Search should support:
+- Make and model names.
+- Generation names.
+- Chassis codes and aliases.
+- Engine codes.
+- Normalized code matching (case and punctuation insensitive).
+- Exact match before prefix match.
+- Clear suggestions and a useful no-result state.
+
+Fuzzy search can be added later if the dataset and search infrastructure justify it. Do not make search results appear verified merely because a record exists.
+
+---
+
+## 10. Technical architecture
+
+### Current intended stack
+- Frontend: React, Vite, Tailwind CSS.
+- Routing: React Router.
+- Backend: Node.js and Express.
+- Database: MongoDB with Mongoose.
+- Validation: Zod.
+- Testing: Vitest and Supertest.
+- Security / API hardening: Helmet and rate limiting where appropriate.
+- 3D: React Three Fiber / Three.js when Engine Bench work begins.
+- Motion: Motion for React and/or GSAP only when a specific interaction requires them.
+- `mongodb-memory-server`: development/testing only, not production database storage.
+
+### Suggested frontend organization
+```text
+client/src/
+  app/
+    App.jsx
+    routes/
+  components/
+    layout/
+    navigation/
+    automotive/
+    technical/
+    motion/
+    ui/
+  features/
+    search/
+    vehicles/
+    engines/
+    comparison/
+    engine-bench/
+    family-tree/
+    community/
+    garage/
+  pages/
+  api/
+  hooks/
+  styles/
+  utils/
 ```
 
-- `Car`: as above, plus trim, years, drivetrain, photos.
-- `Engine`: code, maker, configuration, displacement, aspiration, sources.
-- `Source`: title, publisher, URL, date accessed, type.
-- `Correction`: car, field, proposed value, source, status (`pending`, `accepted`, `rejected`).
+This is a target organization, not an instruction to move every file immediately. Audit the existing repository and migrate incrementally.
 
-Structure: Make, Model, Generation, Variant. Chassis codes are optional search aliases, because many cars have none that is well known and one code can cover several variants. Page addresses use names: `/cars/nissan/skyline/r34`. `/c/bnr34` redirects there.
+### Suggested backend organization
+```text
+server/
+  models/
+  routes/
+  controllers/
+  middleware/
+  services/
+  validators/
+  utils/
+```
 
-Every car has `level` (`basic` or `verified`). The importer must be safe to rerun, keep the source of each record and never overwrite verified data.
+Keep route handling, validation, business logic, and database models separated where that improves maintainability. Avoid unnecessary abstraction for a small feature.
 
-## 5. Stack
+### API surface to preserve / evaluate
+Existing or previously referenced endpoints:
+- `GET /api/cars`
+- `GET /api/cars/:make/:model/:generation`
+- `GET /api/engines/:code`
+- `GET /api/compare?cars=...`
+- `POST /api/corrections`
 
-React, Vite, Tailwind, Express, MongoDB with Mongoose, Zod, Vitest, Supertest, helmet, express-rate-limit.
+Before changing them:
+- Inspect the actual implementation and response shapes.
+- Preserve compatibility where possible.
+- Validate path/query/body input.
+- Add pagination to growing lists.
+- Rate-limit public submission endpoints.
+- Return useful error responses without leaking secrets.
+- Add tests for success, invalid input, missing records, and server errors.
 
-- Database: local MongoDB or Atlas. `mongodb-memory-server` is a dev dependency for tests only.
-- Search: normalize codes (`bnr-34` becomes `bnr34`), match names and codes, exact then prefix. Add fuzzy search later (Atlas Search if on Atlas).
-- No login in version 1. Corrections go into a rate-limited queue that you review.
-- Shared pages must be readable by search engines and link previews, so render car pages on the server or prerender them in batches.
-- Add animation libraries only when a specific interaction needs one.
+New endpoints for accounts, garage, community, uploads, or family-tree data should be designed only when those features are scheduled.
 
-API: `GET /api/cars`, `GET /api/cars/:make/:model/:generation`, `GET /api/engines/:code`, `GET /api/compare?cars=toyota-corolla-e210,nissan-skyline-r34`, `POST /api/corrections`
+---
 
-## 6. Design
+## 11. Security, privacy, and moderation
 
-- Dark instrument style: background `#08090B`, surface `#111318`, text `#F3F4F6`, red accent `#E11D2E` used sparingly.
-- Space Grotesk for headings, Inter for text, JetBrains Mono for figures.
-- Signature element: a large name and chassis code plate at the top of each car page.
-- Source labels sit beside figures and open on tap or keyboard.
-- Works at 375px, visible focus, contrast at least 4.5:1, reduced motion respected, no bounce effects, no emojis in the UI.
+- Validate all untrusted input on the server.
+- Use appropriate authentication and authorization before private garage or journal data is introduced.
+- Never expose secrets or database credentials in frontend code.
+- Rate-limit public correction and upload endpoints.
+- Restrict upload types and sizes; validate actual file content, not just file extensions.
+- Provide report, moderation, and deletion workflows for user-generated content.
+- Make privacy settings understandable.
+- Do not publish a user's garage or personal notes by default.
+- Real-world guides involving brakes, fuel systems, high voltage, lifting, or other hazardous work require clear warnings, qualified mechanic review, and a note to follow local laws and manufacturer procedures.
+- Parts-fitment and repair content must not be presented as guaranteed safe without appropriate evidence and review.
 
-## 7. Phases
+---
 
-Finish and check each phase before starting the next.
+## 12. Accessibility, responsive design, and performance
 
-1. **Three different cars, end to end.** Corolla, Skyline R34 and one EV. Done when every figure opens its source and missing engine data displays correctly.
-2. **Import and search.** Bulk basic entries with pagination, then 30 verified cars. Done when rerunning the import creates no duplicates.
-3. **Comparison.** Two cars, differences, share link. Done when missing data displays correctly.
-4. **Corrections and launch.** Review queue, prerendering, deploy. Done when a stranger can use it on a phone.
-5. **Learn.** Show it to 10 car owners and enthusiasts and record what they search for and can't find. That decides version 2.
+### Accessibility
+- Keyboard access for navigation, search, selectors, modals, and 3D controls.
+- Visible focus states.
+- Semantic headings and landmarks.
+- Proper labels and accessible error messages.
+- Adequate text contrast (target at least 4.5:1 for normal text).
+- Reduced-motion support.
+- Do not rely on color alone to communicate source confidence or status.
 
-## 8. Definition of done
+### Responsive testing
+At minimum, test:
+- 375px mobile width.
+- A representative tablet width.
+- 1440px desktop width.
 
-- Tests, lint and production build pass.
-- No console errors or broken images.
-- Checked at 375px and 1440px.
-- No unsourced figures and no unexplained new packages.
+Do not simply shrink desktop layouts. Reconsider content order, comparison layout, navigation, and interaction patterns for mobile.
 
-## 9. Agent rules
+### Performance
+- Lazy-load 3D scenes and heavy modules.
+- Use responsive, optimized WebP/AVIF photography where supported.
+- Compress and size textures carefully.
+- Split code by route/feature.
+- Avoid expensive continuous animation when the user is not interacting.
+- Provide a useful non-3D fallback.
+- Monitor bundle size and real-device performance.
 
-- Work on one phase at a time.
-- Ask before destructive commands, new dependencies or changes to this plan.
-- Use Conventional Commits.
-- Explain non-trivial changes with a short example.
+### SEO and sharing
+- Prerender or server-render public vehicle and engine pages.
+- Provide page titles, descriptions, canonical URLs, and social preview metadata.
+- Use structured data only when the page content supports it.
+- Keep shared URLs stable.
+- Ensure a page is meaningful when opened directly, not only after navigating from the homepage.
+
+---
+
+## 13. Testing and definition of done
+
+A feature is not complete because it looks correct in one screenshot.
+
+### Required checks
+- Relevant unit and integration tests pass.
+- Lint passes.
+- Production build passes.
+- No console errors or broken assets.
+- API behavior is checked.
+- Keyboard and focus behavior is checked.
+- Reduced-motion behavior is checked.
+- Mobile and desktop layouts are checked.
+- No unsourced technical figures.
+- No unlicensed imagery or 3D assets.
+- Empty, loading, error, and success states are handled.
+
+### Feature-specific checks
+- Search: exact, prefix, normalized code, no result, and error cases.
+- Vehicle / engine pages: missing data, conflicting sources, market context, and direct URL loading.
+- Compare: missing measurements, unit consistency, and share URL.
+- Engine Bench: correct sequence, component labels, reset, mobile fallback, and reduced motion.
+- Community: reporting, moderation, deletion, and privacy.
+- Garage: ownership boundaries, persistence expectations, and private-by-default behavior.
+
+---
+
+## 14. Implementation roadmap
+
+Build in stages. Finish and validate each stage before expanding scope.
+
+### Phase 0 — Repository audit and baseline
+- Inspect the actual repository, package files, routes, components, APIs, schemas, tests, and environment configuration.
+- Record what works and what is incomplete.
+- Run existing tests, lint, and build.
+- Identify duplicated navigation, placeholder pages, local-only state, and misleading visualizations.
+- Agree on a migration plan before broad refactoring.
+
+**Exit criteria:** a verified codebase map, baseline test/build status, and prioritized implementation list.
+
+### Phase 1 — Design system and global shell
+- Establish palette, typography, spacing, borders, buttons, inputs, and technical labels.
+- Redesign global header, footer, page width, and responsive navigation.
+- Remove duplicate navigation.
+- Establish reduced-motion and focus behavior.
+
+**Exit criteria:** consistent responsive shell with no broken routes.
+
+### Phase 2 — Explore / homepage
+- Build the cinematic editorial hero and functional search.
+- Add selected vehicle discovery and licensed imagery.
+- Add a useful comparison preview and links to deeper features.
+- Ensure loading, empty, and error states.
+
+**Exit criteria:** a new visitor can find a vehicle or chassis code quickly on mobile and desktop.
+
+### Phase 3 — Vehicle and engine dossiers
+- Improve hierarchy, technical presentation, and source visibility.
+- Preserve all existing data behavior and canonical URLs.
+- Show missing values honestly.
+- Add market context and related records.
+
+**Exit criteria:** users can inspect a vehicle and trace its technical claims to sources.
+
+### Phase 4 — Comparison
+- Build two-vehicle selection and meaningful side-by-side data.
+- Add verified dimension visualization.
+- Add missing-data handling and shareable output.
+
+**Exit criteria:** comparison is accurate, understandable, and useful on mobile.
+
+### Phase 5 — Engine Bench
+- Build the generic inline-four model.
+- Validate mechanical sequence before adding cinematic polish.
+- Add component labels, four-stroke controls, bore/stroke inputs, and displacement calculation.
+- Optimize and provide fallback behavior.
+
+**Exit criteria:** the experience teaches a mechanically coherent concept and works on supported mobile devices.
+
+### Phase 6 — Family Tree and community foundation
+- Build verified relationship graph.
+- Implement one complete community interaction, such as Spot It or weekly code challenge.
+- Add moderation before public submissions.
+
+**Exit criteria:** relationships are evidence-based and the first community feature is genuinely usable.
+
+### Phase 7 — Accounts and Garage
+- Design authentication and authorization.
+- Migrate from browser-only prototype to server-backed private collections.
+- Add privacy controls and shareable public collections only with explicit user choice.
+
+**Exit criteria:** user data is persistent, protected, and behaves as documented.
+
+### Phase 8 — Quality, SEO, and launch
+- Complete accessibility, performance, responsive, and regression testing.
+- Prerender public pages.
+- Verify image licensing and source records.
+- Test deployment, environment variables, backups, and monitoring.
+
+**Exit criteria:** stable public release with no known critical issues.
+
+### Indicative solo-development estimate
+A broad redesign and implementation of the above scope may take approximately **44–68 working days**, depending on the existing codebase, quality of available data, 3D asset complexity, backend readiness, and how much community/account functionality is included. Treat this as a planning estimate, not a deadline guarantee. A smaller staged release should come first.
+
+---
+
+## 15. Product validation
+
+Do not build every planned feature before testing demand.
+
+Start with one enthusiast group:
+1. Invite around 10 car owners or enthusiasts.
+2. Observe what they search for.
+3. Ask which information they trust and what they cannot find.
+4. Watch what they compare, save, or share.
+5. Record repeated pain points.
+6. Use that evidence to prioritize the next feature.
+
+Measure useful behavior rather than vanity metrics:
+- Successful searches.
+- Searches with no result.
+- Vehicle pages opened from search.
+- Comparison creation and sharing.
+- Corrections submitted and accepted.
+- Challenge participation.
+- Returning users.
+- Community reports and moderation workload.
+
+---
+
+## 16. AI coding-agent workflow
+
+Before editing:
+1. Read this document and the repository's existing instructions.
+2. Inspect the actual files related to the requested task.
+3. Summarize the current behavior and affected files.
+4. Identify API, data, route, dependency, and styling impacts.
+5. Propose a small implementation plan.
+6. Ask before destructive commands, broad migrations, or adding packages.
+
+During implementation:
+- Work on one feature at a time.
+- Preserve existing functionality unless a change is explicitly approved.
+- Avoid rewriting unrelated files.
+- Do not fabricate data or source links.
+- Keep components understandable and consistent with the existing code style.
+- Add or update tests alongside behavior changes.
+- Explain non-trivial decisions briefly.
+
+After implementation:
+- Run relevant tests, lint, and production build.
+- Check the changed feature on mobile and desktop.
+- Review keyboard and reduced-motion behavior.
+- Check for console errors and broken assets.
+- Update this document if an approved architectural or product decision changes.
+
+### Git conventions
+Use Conventional Commits, for example:
+- `feat: add chassis code search`
+- `feat: add vehicle comparison`
+- `fix: handle missing engine specifications`
+- `refactor: organize vehicle page components`
+- `docs: update project blueprint`
+
+Do not force-push, delete user work, overwrite configuration, or run destructive database commands without explicit approval.
+
+---
+
+## 17. Important notes about the redesign patch
+
+The supplied redesign patch is a proposal and should **not** be applied blindly over the repository.
+
+Before using any part of it:
+- Inspect the current version of every affected file.
+- Check whether the route or component already exists.
+- Resolve duplicate navigation concerns in one place.
+- Preserve existing API contracts and vehicle data.
+- Confirm that the homepage does not lose useful licensed photography.
+- Do not present generic illustrative vehicle outlines as accurate vehicle body shapes.
+- Treat browser-local Garage storage as a prototype, not a real account feature.
+- Rebuild and validate the Engine Bench mechanics before describing it as an accurate simulation.
+- Review all new dependencies and ask before installing them.
+- Apply changes incrementally and run tests after each feature.
+
+The actual source repository must be inspected before producing a file-by-file implementation plan. This blueprint describes the intended product; it does not claim that the current repository already has the target architecture.
+
+---
+
+## 18. Non-negotiable project rules
+
+1. ChassisCode is an automotive archive and enthusiast hub, not a marketplace.
+2. Every technical figure needs a traceable source.
+3. Unknown values remain `null` and display as **Not verified**.
+4. Preserve source disagreements and market context.
+5. Chassis codes are aliases, not universal primary identifiers.
+6. Do not use unlicensed photos, ripped 3D assets, or misleading AI vehicle imagery.
+7. Motion must explain, guide, or clarify—not obstruct.
+8. Support reduced motion, keyboard use, and mobile layouts.
+9. Do not ship empty placeholders as completed features.
+10. Build one feature at a time and validate it with real users.
+11. Ask before destructive changes or new dependencies.
+12. Tests, lint, production build, and real-device checks are part of done.
+
+---
+
+**End of ChassisCode Complete Product & Engineering Blueprint**
