@@ -14,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { compareCars, getCars } from '../api/client.js';
+import DimensionOverlay from '../components/DimensionOverlay.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import SourceBadge from '../components/SourceBadge.jsx';
 
@@ -365,9 +366,13 @@ function ValueCell({ field, sources, fieldLabel, textFallback }) {
 
   const source = field?.sourceId ? sources?.[field.sourceId] : null;
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm font-mono-telemetry font-medium text-[#F4F8FC]">{formatted}</span>
-      <SourceBadge field={field} source={source} fieldLabel={fieldLabel} />
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 w-full">
+      <span className="text-sm font-mono-telemetry font-medium tabular-nums text-[#F4F8FC] leading-snug">
+        {formatted}
+      </span>
+      <div className="shrink-0">
+        <SourceBadge field={field} source={source} fieldLabel={fieldLabel} />
+      </div>
     </div>
   );
 }
@@ -641,29 +646,37 @@ export default function ComparePage() {
             <VehicleHeaderCard slotLabel="Vehicle B" car={carB} engine={engineB} sources={sources} />
           </section>
 
+          {/* Verified Dimension Overlay */}
+          <DimensionOverlay
+            cars={[carA, carB]}
+            title="Verified Dimension Overlay (B vs A)"
+          />
+
           {/* Comparison Matrix */}
           <section
             aria-label="Specification comparison"
             className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm overflow-visible"
           >
-            <div className="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 border-b border-[#3D6A99] bg-[#0B2F55] text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
-              <div className="col-span-3">Specification</div>
-              <div className="col-span-3">
-                {carA.make} {carA.model} ({carA.generation})
+            <div className="hidden md:grid md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)_210px] border-b border-[#3D6A99] bg-[#0B2F55] text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3] divide-x divide-[#3D6A99]/50">
+              <div className="px-4 py-3">Specification</div>
+              <div className="px-4 py-3 text-[#FFD23F]">
+                A · {carA.make} {carA.model} ({carA.generation})
               </div>
-              <div className="col-span-3">
-                {carB.make} {carB.model} ({carB.generation})
+              <div className="px-4 py-3 text-[#7EE2B8]">
+                B · {carB.make} {carB.model} ({carB.generation})
               </div>
-              <div className="col-span-3">Difference (B vs A)</div>
+              <div className="px-4 py-3 text-right">Difference (B vs A)</div>
             </div>
 
             <div className="divide-y divide-[#3D6A99]">
               {specRows.map((row) => (
-                <div key={row.key} className="px-4 sm:px-5 py-4">
+                <div key={row.key} className="px-4 py-3.5 md:p-0">
                   {/* Desktop 4-column row */}
-                  <div className="hidden md:grid md:grid-cols-12 gap-4 items-center">
-                    <div className="col-span-3 text-sm font-medium text-[#B7CCE3]">{row.label}</div>
-                    <div className="col-span-3">
+                  <div className="hidden md:grid md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)_210px] items-stretch divide-x divide-[#3D6A99]/40">
+                    <div className="px-4 py-3.5 flex items-center text-sm font-medium text-[#B7CCE3]">
+                      {row.label}
+                    </div>
+                    <div className="px-4 py-3.5 flex items-center">
                       <ValueCell
                         field={row.fieldA}
                         sources={sources}
@@ -671,7 +684,7 @@ export default function ComparePage() {
                         textFallback={row.textA}
                       />
                     </div>
-                    <div className="col-span-3">
+                    <div className="px-4 py-3.5 flex items-center">
                       <ValueCell
                         field={row.fieldB}
                         sources={sources}
@@ -679,7 +692,7 @@ export default function ComparePage() {
                         textFallback={row.textB}
                       />
                     </div>
-                    <div className="col-span-3">
+                    <div className="px-4 py-3.5 flex items-center justify-end text-right tabular-nums">
                       <DifferenceCell diff={row.diff} categorical={row.categorical} />
                     </div>
                   </div>

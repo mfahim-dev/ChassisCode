@@ -15,6 +15,7 @@ import { getCarByPath } from '../api/client.js';
 import SpecRow from '../components/SpecRow.jsx';
 import SourceBadge from '../components/SourceBadge.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import DimensionOverlay from '../components/DimensionOverlay.jsx';
 import { useGsapReveal } from '../hooks/useGsapReveal.js';
 
 export default function CarPage() {
@@ -338,6 +339,9 @@ export default function CarPage() {
               </div>
             )}
           </section>
+
+          {/* Verified Dimension Envelope */}
+          <DimensionOverlay cars={[car]} title="Verified Dimension Envelope" />
         </div>
 
         {/* Sourced Specifications Panel */}
