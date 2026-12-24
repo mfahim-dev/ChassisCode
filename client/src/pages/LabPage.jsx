@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Box,
+  Cpu,
   Info,
   Layers,
   Pause,
@@ -13,6 +15,8 @@ import {
   computeDisplacement,
   getInline4State,
 } from '../utils/engineKinematics.js';
+
+const EngineBench3D = lazy(() => import('../features/engine-bench/EngineBench3D.jsx'));
 
 const COMPONENTS = [
   {
@@ -77,13 +81,14 @@ function buildCoilSpringPath(cx, topY, bottomY, width = 10, coils = 5) {
 }
 
 export default function LabPage() {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const [viewMode, setViewMode] = useState(prefersReducedMotion ? '2d' : '3d');
   const [angleDeg, setAngleDeg] = useState(405); // Mid-power stroke on Cyl 1 by default
-  const [running, setRunning] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return true;
-  });
+  const [running, setRunning] = useState(!prefersReducedMotion);
   const [rpmVis, setRpmVis] = useState(45); // Slow-motion educational crankshaft RPM
   const [boreMm, setBoreMm] = useState(86);
   const [strokeMm, setStrokeMm] = useState(86);
@@ -95,7 +100,7 @@ export default function LabPage() {
   const lastTsRef = useRef(null);
 
   useEffect(() => {
-    if (!running) {
+    if (viewMode !== '2d' || !running) {
       lastTsRef.current = null;
       return undefined;
     }
@@ -115,7 +120,7 @@ export default function LabPage() {
     return () => {
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     };
-  }, [running, rpmVis]);
+  }, [running, rpmVis, viewMode]);
 
   const inline4 = useMemo(() => getInline4State(angleDeg, strokeMm), [angleDeg, strokeMm]);
   const focused = inline4[activeCylinder - 1];
@@ -193,74 +198,122 @@ export default function LabPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setRunning((r) => !r)}
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-[#0F3A66] border border-[#FFD23F] hover:bg-[#14477A] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
+          <div
+            className="inline-flex rounded-sm border border-[#3D6A99] bg-[#0B2F55] p-0.5"
+            role="group"
+            aria-label="Engine Bench display mode"
           >
-            {running ? (
-              <>
-                <Pause className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
-                <span>Run</span>
-              </>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              aria-pressed={viewMode === '3d'}
+              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-sm text-xs font-mono-telemetry cursor-pointer transition-colors ${
+                viewMode === '3d'
+                  ? 'bg-[#14477A] text-[#FFD23F]'
+                  : 'text-[#B7CCE3] hover:text-[#F4F8FC]'
+              }`}
+            >
+              <Box className="w-4 h-4" aria-hidden="true" />
+              <span>3D Interactive</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('2d')}
+              aria-pressed={viewMode === '2d'}
+              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-sm text-xs font-mono-telemetry cursor-pointer transition-colors ${
+                viewMode === '2d'
+                  ? 'bg-[#14477A] text-[#FFD23F]'
+                  : 'text-[#B7CCE3] hover:text-[#F4F8FC]'
+              }`}
+            >
+              <Cpu className="w-4 h-4" aria-hidden="true" />
+              <span>2D CAD Cutaway</span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setRunning(false);
-              setAngleDeg((a) => (a + 30) % 720);
-            }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
-          >
-            <StepForward className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
-            <span>+30°</span>
-          </button>
+          {viewMode === '2d' && (
+            <>
+              <button
+                type="button"
+                onClick={() => setRunning((r) => !r)}
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-[#0F3A66] border border-[#FFD23F] hover:bg-[#14477A] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
+              >
+                {running ? (
+                  <>
+                    <Pause className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+                    <span>Run</span>
+                  </>
+                )}
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setRunning(false);
-              setAngleDeg((a) => (Math.floor(a / 180) * 180 + 225) % 720);
-            }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
-          >
-            <SkipForward className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
-            <span>Next stroke</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRunning(false);
+                  setAngleDeg((a) => (a + 30) % 720);
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
+              >
+                <StepForward className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
+                <span>+30°</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setExploded((e) => !e)}
-            aria-pressed={exploded}
-            className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm border text-xs font-mono-telemetry cursor-pointer ${
-              exploded
-                ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
-                : 'bg-[#0F3A66] border-[#3D6A99] text-[#F4F8FC] hover:border-[#FFD23F]'
-            }`}
-          >
-            <Layers className="w-4 h-4" aria-hidden="true" />
-            <span>{exploded ? 'Assembled view' : 'Exploded view'}</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRunning(false);
+                  setAngleDeg((a) => (Math.floor(a / 180) * 180 + 225) % 720);
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
+              >
+                <SkipForward className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
+                <span>Next stroke</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            <span>Reset</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => setExploded((e) => !e)}
+                aria-pressed={exploded}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm border text-xs font-mono-telemetry cursor-pointer ${
+                  exploded
+                    ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
+                    : 'bg-[#0F3A66] border-[#3D6A99] text-[#F4F8FC] hover:border-[#FFD23F]'
+                }`}
+              >
+                <Layers className="w-4 h-4" aria-hidden="true" />
+                <span>{exploded ? 'Assembled view' : 'Exploded view'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            </>
+          )}
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {viewMode === '3d' ? (
+        <Suspense
+          fallback={
+            <div className="h-[460px] rounded-sm bg-[#0F3A66] border border-[#3D6A99] flex items-center justify-center text-sm font-mono-telemetry text-[#B7CCE3]">
+              Initializing 3D Inline-4 Engine Bench...
+            </div>
+          }
+        >
+          <EngineBench3D onSwitchTo2D={() => setViewMode('2d')} />
+        </Suspense>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Precision CAD Cutaway Viewport */}
         <div className="lg:col-span-7 space-y-4">
           <section
@@ -976,6 +1029,7 @@ export default function LabPage() {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getCars } from '../api/client.js';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import { useGsapReveal } from '../hooks/useGsapReveal.js';
 
 const PAGE_LIMIT = 24;
 
@@ -165,9 +166,15 @@ export default function HomePage() {
   const rangeStart = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
   const rangeEnd = Math.min(pagination.total, pagination.page * pagination.limit);
 
+  const containerRef = useRef(null);
+  useGsapReveal(containerRef, []);
+
   return (
-    <div className="space-y-8">
-      <section className="border-b border-[#3D6A99] pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div ref={containerRef} className="space-y-8">
+      <section
+        data-reveal="hero"
+        className="border-b border-[#3D6A99] pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+      >
         <div className="space-y-3 max-w-2xl">
           <p className="text-xs font-mono-telemetry uppercase tracking-widest text-[#FFD23F]">
             Engineering Archive · Verified Specifications &amp; Connections
@@ -194,6 +201,7 @@ export default function HomePage() {
 
       {/* Search & Filters */}
       <section
+        data-reveal="hero"
         aria-label="Search and filter vehicles"
         className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 sm:p-5 space-y-4"
       >

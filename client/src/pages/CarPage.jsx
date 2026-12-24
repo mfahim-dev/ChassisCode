@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -15,6 +15,7 @@ import { getCarByPath } from '../api/client.js';
 import SpecRow from '../components/SpecRow.jsx';
 import SourceBadge from '../components/SourceBadge.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import { useGsapReveal } from '../hooks/useGsapReveal.js';
 
 export default function CarPage() {
   const { make, model, generation } = useParams();
@@ -23,6 +24,8 @@ export default function CarPage() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const containerRef = useRef(null);
+  useGsapReveal(containerRef, [payload?.car?.slug]);
 
   useEffect(() => {
     let active = true;
@@ -100,7 +103,7 @@ export default function CarPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div ref={containerRef} className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/"
@@ -143,6 +146,7 @@ export default function CarPage() {
 
       {/* Signature Name + Chassis Code Plate */}
       <section
+        data-reveal="hero"
         aria-label="Vehicle identification plate"
         className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 sm:p-7"
       >

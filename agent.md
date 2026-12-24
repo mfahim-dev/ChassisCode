@@ -794,7 +794,20 @@ Store the image source URL, source page URL, source library name, photographer/a
 
 ---
 
-## 19. Non-negotiable project rules
+## 19. Animation Stack & Modular Engine Bench Architecture
+
+Introduce animation libraries strictly in order, only when the relevant feature is ready:
+1. **`gsap` (with `ScrollTrigger`)** — homepage reveals, scroll-based dossier storytelling, and smooth exploded-view component separation.
+2. **`three`, `@react-three/fiber`, `@react-three/drei`** — lazy-loaded modular 3D Engine Bench (`client/src/features/engine-bench/`) with an accurate procedural Inline-4 engine, orbit controls, X-ray block, exploded view, live bore/stroke geometry updates, and 2D CAD cutaway fallback.
+3. **`motion`** — everyday React UI transitions (galleries, tabs, panels, expandable specs).
+4. **`lenis`** — controlled smooth scrolling on long dossiers synced with GSAP `ScrollTrigger`.
+5. **`Theatre.js`** — curated cinematic 3D camera/lighting timelines and advanced educational modules.
+
+Heavy 3D bundles must stay code-split (`React.lazy`) to `/lab` (and optional hero accents) and respect `prefers-reduced-motion` and mobile viewports.
+
+---
+
+## 20. Non-negotiable project rules
 
 1. ChassisCode is an automotive archive and enthusiast hub, not a marketplace.
 2. Every technical figure needs a traceable source.
