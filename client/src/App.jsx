@@ -8,7 +8,7 @@ import ComparePage from './pages/ComparePage.jsx';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F3F4F6] flex flex-col">
+    <div className="min-h-screen bg-[#0B2F55] text-[#F4F8FC] flex flex-col">
       <Navbar />
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <Routes>
@@ -20,10 +20,12 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <footer className="border-t border-[#252A34] mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#9CA3AF]">
-          <p className="font-mono-telemetry">ChassisCode · Every figure linked to its source</p>
-          <p>Unknown figures are shown honestly as Not verified.</p>
+      <footer className="border-t border-[#3D6A99] mt-12 bg-[#0F3A66]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#B7CCE3]">
+          <p className="font-mono-telemetry text-[#F4F8FC]">
+            ChassisCode · Automotive Engineering Archive
+          </p>
+          <p>Every technical figure is linked to its source. Unknown values remain Not verified.</p>
         </div>
       </footer>
     </div>

@@ -1,24 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg-asphalt: #08090B;
-  --surface-chassis: #111318;
-  --surface-pit: #181B22;
-  --border-hairline: #252A34;
-  --ink-primary: #F3F4F6;
-  --ink-secondary: #9CA3AF;
-  --ink-muted: #6B7280;
-  --accent-redline: #E11D2E;
-  --accent-emerald: #10B981;
-  --accent-amber: #F59E0B;
+  --bp-ground: #0B2F55;
+  --bp-panel: #0F3A66;
+  --bp-elevated: #14477A;
+  --bp-line: #3D6A99;
+  --bp-ink: #F4F8FC;
+  --bp-ink-secondary: #B7CCE3;
+  --bp-yellow: #FFD23F;
+  --bp-verified: #7EE2B8;
+  --bp-alert: #FF8A80;
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--bg-asphalt);
-    color: var(--ink-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bp-ground);
+    color: var(--bp-ink);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -28,22 +27,22 @@
   h2,
   h3,
   h4 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.025em;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.01em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-redline);
+    outline: 2px solid var(--bp-yellow);
     outline-offset: 2px;
   }
 }
 
 .font-display {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
 .font-mono-telemetry {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 

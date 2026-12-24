@@ -31,7 +31,7 @@ export default function EnginePage() {
 
   if (loading) {
     return (
-      <p className="text-sm font-mono-telemetry text-[#9CA3AF]" role="status">
+      <p className="text-sm font-mono-telemetry text-[#B7CCE3]" role="status">
         Loading engine specifications...
       </p>
     );
@@ -40,13 +40,13 @@ export default function EnginePage() {
   if (error || !payload?.engine) {
     return (
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#F3F4F6] min-h-[44px]">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]">
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to vehicles</span>
         </Link>
-        <div className="p-6 rounded bg-[#111318] border border-[#252A34]">
-          <h1 className="text-xl font-bold">Engine not found</h1>
-          <p className="text-sm text-[#9CA3AF] mt-1">{error}</p>
+        <div className="p-6 rounded-sm bg-[#0F3A66] border border-[#3D6A99]">
+          <h1 className="text-2xl font-bold uppercase text-[#F4F8FC]">Engine not found</h1>
+          <p className="text-sm text-[#B7CCE3] mt-1">{error}</p>
         </div>
       </div>
     );
@@ -56,31 +56,31 @@ export default function EnginePage() {
 
   return (
     <div className="space-y-8">
-      <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#F3F4F6] min-h-[44px]">
+      <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]">
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         <span>All vehicles</span>
       </Link>
 
-      <section className="bg-[#111318] border border-[#252A34] rounded-md p-5 sm:p-7 border-l-4 border-l-[#E11D2E]">
-        <p className="text-xs font-mono-telemetry uppercase tracking-wider text-[#9CA3AF]">
+      <section className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 sm:p-7 border-l-4 border-l-[#FFD23F]">
+        <p className="text-xs font-mono-telemetry uppercase tracking-wider text-[#FFD23F]">
           Engine Record · {engine.maker}
         </p>
-        <h1 className="text-3xl sm:text-5xl font-bold font-mono-telemetry text-[#F3F4F6] mt-1">
+        <h1 className="text-4xl sm:text-5xl font-bold font-mono-telemetry text-[#F4F8FC] mt-1">
           {engine.code}
         </h1>
-        <p className="text-base text-[#9CA3AF] mt-2">{engine.name}</p>
-        {engine.notes && <p className="text-sm text-[#9CA3AF] mt-2 max-w-2xl">{engine.notes}</p>}
+        <p className="text-base text-[#B7CCE3] mt-2">{engine.name}</p>
+        {engine.notes && <p className="text-sm text-[#B7CCE3] mt-2 max-w-2xl">{engine.notes}</p>}
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <section className="lg:col-span-7 bg-[#111318] border border-[#252A34] rounded-md p-5">
-          <h2 className="text-lg font-semibold text-[#F3F4F6] pb-3 mb-2 border-b border-[#252A34]">
+        <section className="lg:col-span-7 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5">
+          <h2 className="text-xl font-bold uppercase text-[#F4F8FC] pb-3 mb-2 border-b border-[#3D6A99]">
             Engine Specifications
           </h2>
           <dl>
-            <div className="py-3.5 border-b border-[#252A34] flex items-center justify-between gap-2">
-              <dt className="text-sm text-[#9CA3AF]">Configuration</dt>
-              <dd className="font-mono-telemetry text-sm sm:text-base text-[#F3F4F6]">{engine.configuration}</dd>
+            <div className="py-3.5 border-b border-[#3D6A99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <dt className="text-sm text-[#B7CCE3]">Configuration</dt>
+              <dd className="font-mono-telemetry text-sm sm:text-base text-[#F4F8FC]">{engine.configuration}</dd>
             </div>
             <SpecRow label="Displacement" field={engine.displacementCc} sources={sources} />
             <SpecRow label="Aspiration" field={engine.aspiration} sources={sources} />
@@ -91,28 +91,28 @@ export default function EnginePage() {
           </dl>
         </section>
 
-        <section className="lg:col-span-5 bg-[#111318] border border-[#252A34] rounded-md p-5 space-y-4">
-          <h2 className="text-lg font-semibold text-[#F3F4F6]">Vehicles Using {engine.code}</h2>
+        <section className="lg:col-span-5 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 space-y-4">
+          <h2 className="text-xl font-bold uppercase text-[#F4F8FC]">Vehicles Using {engine.code}</h2>
           {cars.length === 0 ? (
-            <p className="text-sm text-[#9CA3AF]">No linked vehicles recorded yet.</p>
+            <p className="text-sm text-[#B7CCE3]">No linked vehicles recorded yet.</p>
           ) : (
             <ul className="space-y-3">
               {cars.map((car) => (
                 <li key={car.slug}>
                   <Link
                     to={`/cars/${car.makeSlug}/${car.modelSlug}/${car.generationSlug}`}
-                    className="flex items-center justify-between gap-3 p-3.5 rounded bg-[#08090B] border border-[#252A34] hover:border-[#E11D2E] transition-colors"
+                    className="flex items-center justify-between gap-3 p-3.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] transition-colors"
                   >
                     <div>
-                      <p className="font-medium text-[#F3F4F6]">
+                      <p className="font-medium text-[#F4F8FC]">
                         {car.make} {car.model} {car.generation}
                       </p>
-                      <p className="text-xs font-mono-telemetry text-[#9CA3AF]">
+                      <p className="text-xs font-mono-telemetry text-[#B7CCE3]">
                         {car.primaryChassisCode ? `${car.primaryChassisCode} · ` : ''}
                         {car.years.start}–{car.years.end || 'Present'}
                       </p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#E11D2E] shrink-0" aria-hidden="true" />
+                    <ArrowUpRight className="w-4 h-4 text-[#FFD23F] shrink-0" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

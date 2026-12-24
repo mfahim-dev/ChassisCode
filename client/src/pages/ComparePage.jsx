@@ -98,14 +98,14 @@ function VehiclePicker({ label, selectedCar, excludedSlug, onSelect }) {
     <div ref={containerRef} className="relative">
       <label
         htmlFor={inputId}
-        className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#9CA3AF] mb-1.5"
+        className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3] mb-1.5"
       >
         {label}
       </label>
 
       <div className="relative">
         <Search
-          className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          className="w-4 h-4 text-[#B7CCE3] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
           aria-hidden="true"
         />
         <input
@@ -122,14 +122,14 @@ function VehiclePicker({ label, selectedCar, excludedSlug, onSelect }) {
           }}
           placeholder="Search make, model, or chassis code..."
           autoComplete="off"
-          className="w-full min-h-[44px] pl-9 pr-10 bg-[#08090B] border border-[#252A34] rounded text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF]"
+          className="w-full min-h-[44px] pl-9 pr-10 bg-[#0B2F55] border border-[#3D6A99] rounded-sm text-sm text-[#F4F8FC] placeholder:text-[#B7CCE3]"
         />
         {open && query && (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label={`Clear ${label} search`}
-            className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-[#9CA3AF] hover:text-[#F3F4F6] cursor-pointer"
+            className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -140,13 +140,13 @@ function VehiclePicker({ label, selectedCar, excludedSlug, onSelect }) {
         <div
           role="listbox"
           aria-label={`${label} options`}
-          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-[#181B22] border border-[#252A34] rounded-md shadow-2xl max-h-72 overflow-y-auto divide-y divide-[#252A34]"
+          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-[#14477A] border border-[#3D6A99] rounded-sm shadow-2xl max-h-72 overflow-y-auto divide-y divide-[#3D6A99]"
         >
           {searching && (
-            <p className="px-3.5 py-3 text-xs font-mono-telemetry text-[#9CA3AF]">Searching catalog...</p>
+            <p className="px-3.5 py-3 text-xs font-mono-telemetry text-[#B7CCE3]">Searching catalog...</p>
           )}
           {!searching && results.length === 0 && (
-            <p className="px-3.5 py-3 text-xs text-[#9CA3AF]">No matching vehicles found.</p>
+            <p className="px-3.5 py-3 text-xs text-[#B7CCE3]">No matching vehicles found.</p>
           )}
           {!searching &&
             results.map((item) => (
@@ -160,24 +160,24 @@ function VehiclePicker({ label, selectedCar, excludedSlug, onSelect }) {
                   setOpen(false);
                   setQuery('');
                 }}
-                className="w-full text-left px-3.5 py-2.5 hover:bg-[#111318] flex items-center justify-between gap-3 cursor-pointer min-h-[44px]"
+                className="w-full text-left px-3.5 py-2.5 hover:bg-[#0F3A66] flex items-center justify-between gap-3 cursor-pointer min-h-[44px]"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#F3F4F6] truncate">
+                  <p className="text-sm font-medium text-[#F4F8FC] truncate">
                     {item.make} {item.model}{' '}
-                    <span className="text-[#9CA3AF] font-normal">{item.generation}</span>
+                    <span className="text-[#B7CCE3] font-normal">{item.generation}</span>
                   </p>
-                  <p className="text-[11px] font-mono-telemetry text-[#9CA3AF] truncate">
+                  <p className="text-[11px] font-mono-telemetry text-[#B7CCE3] truncate">
                     {formatYearRange(item.years)} · {item.bodyType}
                     {item.primaryChassisCode ? ` · ${item.primaryChassisCode}` : ''}
                   </p>
                 </div>
 
                 <span
-                  className={`shrink-0 text-[11px] font-mono-telemetry px-2 py-0.5 rounded border ${
+                  className={`shrink-0 text-[11px] font-mono-telemetry px-2 py-0.5 rounded-sm border ${
                     item.level === 'verified'
-                      ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
-                      : 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]'
+                      ? 'border-[#7EE2B8]/50 bg-[#7EE2B8]/10 text-[#7EE2B8]'
+                      : 'border-[#FFD23F]/50 bg-[#FFD23F]/10 text-[#FFD23F]'
                   }`}
                 >
                   {item.level === 'verified' ? 'Verified' : 'Basic'}
@@ -197,37 +197,37 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
   const importSourceDoc = importSourceId ? sources?.[importSourceId] : null;
 
   return (
-    <article className="bg-[#111318] border border-[#252A34] rounded-md p-4 space-y-4">
+    <article className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono-telemetry">
-            <span className="text-[#9CA3AF] uppercase">{slotLabel}</span>
+            <span className="text-[#B7CCE3] uppercase">{slotLabel}</span>
             {isVerified ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-[#7EE2B8]/50 bg-[#7EE2B8]/10 text-[#7EE2B8]">
                 <ShieldCheck className="w-3 h-3" aria-hidden="true" />
                 Verified
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-[#FFD23F]/50 bg-[#FFD23F]/10 text-[#FFD23F]">
                 <Database className="w-3 h-3" aria-hidden="true" />
                 Basic
               </span>
             )}
-            <span className="text-[#9CA3AF]">{formatYearRange(car.years)}</span>
+            <span className="text-[#B7CCE3]">{formatYearRange(car.years)}</span>
           </div>
 
-          <h2 className="text-xl font-bold text-[#F3F4F6] mt-1">
-            <Link to={detailPath} className="hover:underline underline-offset-4">
-              {car.make} {car.model} <span className="text-[#9CA3AF] font-medium">{car.generation}</span>
+          <h2 className="text-2xl font-bold uppercase text-[#F4F8FC] mt-1">
+            <Link to={detailPath} className="hover:text-[#FFD23F] transition-colors">
+              {car.make} {car.model} <span className="text-[#B7CCE3] font-semibold">{car.generation}</span>
             </Link>
           </h2>
-          {car.variant && <p className="text-xs text-[#9CA3AF] mt-0.5">{car.variant}</p>}
+          {car.variant && <p className="text-xs text-[#B7CCE3] mt-0.5">{car.variant}</p>}
         </div>
 
         {car.primaryChassisCode && (
           <Link
             to={`/c/${car.primaryChassisCode.toLowerCase()}`}
-            className="shrink-0 px-2.5 py-1 bg-[#08090B] border border-[#252A34] border-l-2 border-l-[#E11D2E] hover:border-[#E11D2E] rounded font-mono-telemetry text-xs font-semibold text-[#F3F4F6]"
+            className="shrink-0 px-2.5 py-1 bg-[#0B2F55] border border-[#3D6A99] border-l-2 border-l-[#FFD23F] hover:border-[#FFD23F] rounded-sm font-mono-telemetry text-xs font-semibold text-[#F4F8FC]"
           >
             {car.primaryChassisCode}
           </Link>
@@ -237,10 +237,10 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
       {isVerified ? (
         <LicensedPhoto photo={car.photos?.[0]} imageHref={detailPath} />
       ) : (
-        <div className="p-3.5 rounded bg-[#08090B] border border-[#252A34] flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-[#F3F4F6]">Basic catalog record</p>
-            <p className="text-[11px] text-[#9CA3AF]">
+            <p className="text-xs font-medium text-[#F4F8FC]">Basic catalog record</p>
+            <p className="text-[11px] text-[#B7CCE3]">
               Imported from {car.importSource?.provider || 'external catalog'}. Specs not verified yet.
             </p>
           </div>
@@ -260,19 +260,19 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#252A34] text-xs">
-        <div className="inline-flex items-center gap-1.5 font-mono-telemetry text-[#9CA3AF]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#3D6A99] text-xs">
+        <div className="inline-flex items-center gap-1.5 font-mono-telemetry text-[#B7CCE3]">
           {car.powertrainType === 'EV' ? (
             <>
-              <Zap className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" />
-              <span className="text-[#F3F4F6]">Electric (No ICE)</span>
+              <Zap className="w-3.5 h-3.5 text-[#7EE2B8]" aria-hidden="true" />
+              <span className="text-[#F4F8FC]">Electric (No ICE)</span>
             </>
           ) : engine ? (
             <>
-              <Cog className="w-3.5 h-3.5 text-[#E11D2E]" aria-hidden="true" />
+              <Cog className="w-3.5 h-3.5 text-[#FFD23F]" aria-hidden="true" />
               <Link
                 to={`/engines/${engine.normalizedCode}`}
-                className="text-[#F3F4F6] underline decoration-[#252A34] hover:decoration-[#E11D2E] underline-offset-4"
+                className="text-[#F4F8FC] underline decoration-[#3D6A99] hover:decoration-[#FFD23F] underline-offset-4"
               >
                 {engine.code}
               </Link>
@@ -284,10 +284,10 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
 
         <Link
           to={detailPath}
-          className="inline-flex items-center gap-1 text-[#F3F4F6] hover:text-white font-medium min-h-[36px]"
+          className="inline-flex items-center gap-1 text-[#F4F8FC] hover:text-[#FFD23F] font-medium min-h-[36px] transition-colors"
         >
           <span>Full specs</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-[#E11D2E]" aria-hidden="true" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD23F]" aria-hidden="true" />
         </Link>
       </div>
     </article>
@@ -297,28 +297,28 @@ function VehicleHeaderCard({ slotLabel, car, engine, sources }) {
 function DifferenceCell({ diff, categorical }) {
   if (categorical) {
     if (categorical === 'missing') {
-      return <span className="text-xs font-mono-telemetry text-[#9CA3AF]">Missing data</span>;
+      return <span className="text-xs font-mono-telemetry text-[#B7CCE3]">Missing data</span>;
     }
     if (categorical === 'same') {
-      return <span className="text-xs font-mono-telemetry text-[#10B981]">Same</span>;
+      return <span className="text-xs font-mono-telemetry text-[#7EE2B8]">Same</span>;
     }
-    return <span className="text-xs font-mono-telemetry text-[#F3F4F6]">Different</span>;
+    return <span className="text-xs font-mono-telemetry text-[#F4F8FC]">Different</span>;
   }
 
   if (!diff || diff.status === 'missing') {
-    return <span className="text-xs font-mono-telemetry text-[#9CA3AF]">Missing data</span>;
+    return <span className="text-xs font-mono-telemetry text-[#B7CCE3]">Missing data</span>;
   }
 
   if (diff.status === 'unit_mismatch') {
     return (
-      <span className="text-xs font-mono-telemetry text-[#F59E0B]">
+      <span className="text-xs font-mono-telemetry text-[#FFD23F]">
         Different units ({diff.leftUnit || '?'} vs {diff.rightUnit || '?'})
       </span>
     );
   }
 
   if (diff.direction === 'equal') {
-    return <span className="text-xs font-mono-telemetry text-[#10B981]">Equal</span>;
+    return <span className="text-xs font-mono-telemetry text-[#7EE2B8]">Equal</span>;
   }
 
   const sign = diff.delta > 0 ? '+' : '';
@@ -329,11 +329,11 @@ function DifferenceCell({ diff, categorical }) {
       : '';
 
   return (
-    <span className="text-xs font-mono-telemetry text-[#F3F4F6]">
+    <span className="text-xs font-mono-telemetry text-[#F4F8FC]">
       {sign}
       {formattedDelta}
       {diff.unit ? ` ${diff.unit}` : ''}
-      <span className="text-[#9CA3AF]">{pct}</span>
+      <span className="text-[#B7CCE3]">{pct}</span>
     </span>
   );
 }
@@ -341,20 +341,20 @@ function DifferenceCell({ diff, categorical }) {
 function ValueCell({ field, sources, fieldLabel, textFallback }) {
   if (textFallback !== undefined) {
     if (!textFallback) {
-      return <span className="text-sm font-mono-telemetry text-[#9CA3AF]">Not verified</span>;
+      return <span className="text-sm font-mono-telemetry text-[#B7CCE3]">Not verified</span>;
     }
-    return <span className="text-sm font-mono-telemetry text-[#F3F4F6]">{textFallback}</span>;
+    return <span className="text-sm font-mono-telemetry text-[#F4F8FC]">{textFallback}</span>;
   }
 
   const formatted = formatFieldValue(field);
   if (!formatted) {
-    return <span className="text-sm font-mono-telemetry text-[#9CA3AF]">Not verified</span>;
+    return <span className="text-sm font-mono-telemetry text-[#B7CCE3]">Not verified</span>;
   }
 
   const source = field?.sourceId ? sources?.[field.sourceId] : null;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm font-mono-telemetry font-medium text-[#F3F4F6]">{formatted}</span>
+      <span className="text-sm font-mono-telemetry font-medium text-[#F4F8FC]">{formatted}</span>
       <SourceBadge field={field} source={source} fieldLabel={fieldLabel} />
     </div>
   );
@@ -519,10 +519,13 @@ export default function ComparePage() {
 
   return (
     <div className="space-y-8">
-      <section className="border-b border-[#252A34] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="border-b border-[#3D6A99] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#F3F4F6]">Compare Vehicles</h1>
-          <p className="mt-2 text-sm text-[#9CA3AF] max-w-2xl">
+          <p className="text-xs font-mono-telemetry uppercase tracking-widest text-[#FFD23F]">
+            Measured Comparison
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-bold uppercase text-[#F4F8FC] mt-1">Compare Vehicles</h1>
+          <p className="mt-2 text-sm text-[#B7CCE3] max-w-2xl">
             Side-by-side sourced figures with unit-safe differences. Missing or mismatched values are flagged honestly
             rather than estimated.
           </p>
@@ -533,25 +536,25 @@ export default function ComparePage() {
             <button
               type="button"
               onClick={handleSwap}
-              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#F3F4F6] text-xs font-mono-telemetry text-[#F3F4F6] cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
             >
-              <ArrowLeftRight className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+              <ArrowLeftRight className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
               <span>Swap</span>
             </button>
 
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#E11D2E] text-xs font-mono-telemetry text-[#F3F4F6] cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#FFD23F] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-[#7EE2B8]" aria-hidden="true" />
                   <span>Link copied</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+                  <Share2 className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
                   <span>Copy share link</span>
                 </>
               )}
@@ -563,7 +566,7 @@ export default function ComparePage() {
       {/* Vehicle Selectors */}
       <section
         aria-label="Select two vehicles to compare"
-        className="bg-[#111318] border border-[#252A34] rounded-md p-4 space-y-4"
+        className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-4"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <VehiclePicker
@@ -580,8 +583,8 @@ export default function ComparePage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#252A34]">
-          <span className="text-[11px] font-mono-telemetry uppercase tracking-wider text-[#9CA3AF]">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#3D6A99]">
+          <span className="text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
             Quick pairs:
           </span>
           {QUICK_PAIRS.map((pair) => (
@@ -589,7 +592,7 @@ export default function ComparePage() {
               key={`${pair.a}-${pair.b}`}
               type="button"
               onClick={() => setPair(pair.a, pair.b)}
-              className="min-h-[36px] px-3 rounded bg-[#08090B] border border-[#252A34] hover:border-[#E11D2E] text-xs text-[#F3F4F6] cursor-pointer"
+              className="min-h-[36px] px-3 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] text-xs text-[#F4F8FC] cursor-pointer"
             >
               {pair.label}
             </button>
@@ -598,21 +601,21 @@ export default function ComparePage() {
       </section>
 
       {loading && (
-        <p className="text-sm font-mono-telemetry text-[#9CA3AF]" role="status">
+        <p className="text-sm font-mono-telemetry text-[#B7CCE3]" role="status">
           Loading comparison...
         </p>
       )}
 
       {error && (
-        <div className="p-4 rounded border border-[#E11D2E]/50 bg-[#E11D2E]/10 text-sm text-[#F3F4F6]" role="alert">
+        <div className="p-4 rounded-sm border border-[#FF8A80] bg-[#0F3A66] text-sm text-[#F4F8FC]" role="alert">
           {error}
         </div>
       )}
 
       {!loading && !error && (!carA || !carB) && (
-        <div className="bg-[#111318] border border-[#252A34] rounded-md p-8 text-center space-y-2">
-          <p className="text-base font-semibold text-[#F3F4F6]">Pick two vehicles to compare</p>
-          <p className="text-sm text-[#9CA3AF]">
+        <div className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-8 text-center space-y-2">
+          <p className="text-xl font-display font-bold uppercase text-[#F4F8FC]">Pick two vehicles to compare</p>
+          <p className="text-sm text-[#B7CCE3]">
             Search both slots above or select one of the quick pairs to inspect side-by-side sourced specs.
           </p>
         </div>
@@ -629,9 +632,9 @@ export default function ComparePage() {
           {/* Comparison Matrix */}
           <section
             aria-label="Specification comparison"
-            className="bg-[#111318] border border-[#252A34] rounded-md overflow-visible"
+            className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm overflow-visible"
           >
-            <div className="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 border-b border-[#252A34] bg-[#08090B] text-[11px] font-mono-telemetry uppercase tracking-wider text-[#9CA3AF]">
+            <div className="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 border-b border-[#3D6A99] bg-[#0B2F55] text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
               <div className="col-span-3">Specification</div>
               <div className="col-span-3">
                 {carA.make} {carA.model} ({carA.generation})
@@ -642,12 +645,12 @@ export default function ComparePage() {
               <div className="col-span-3">Difference (B vs A)</div>
             </div>
 
-            <div className="divide-y divide-[#252A34]">
+            <div className="divide-y divide-[#3D6A99]">
               {specRows.map((row) => (
                 <div key={row.key} className="px-4 sm:px-5 py-4">
                   {/* Desktop 4-column row */}
                   <div className="hidden md:grid md:grid-cols-12 gap-4 items-center">
-                    <div className="col-span-3 text-sm font-medium text-[#9CA3AF]">{row.label}</div>
+                    <div className="col-span-3 text-sm font-medium text-[#B7CCE3]">{row.label}</div>
                     <div className="col-span-3">
                       <ValueCell
                         field={row.fieldA}
@@ -672,15 +675,15 @@ export default function ComparePage() {
                   {/* Mobile stacked card row (375px safe) */}
                   <div className="md:hidden space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono-telemetry uppercase tracking-wider text-[#9CA3AF]">
+                      <span className="text-xs font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
                         {row.label}
                       </span>
                       <DifferenceCell diff={row.diff} categorical={row.categorical} />
                     </div>
 
                     <div className="grid grid-cols-1 gap-2">
-                      <div className="p-2.5 rounded bg-[#08090B] border border-[#252A34] space-y-1">
-                        <span className="block text-[11px] font-mono-telemetry text-[#9CA3AF]">
+                      <div className="p-2.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] space-y-1">
+                        <span className="block text-[11px] font-mono-telemetry text-[#B7CCE3]">
                           A · {carA.make} {carA.model}
                         </span>
                         <ValueCell
@@ -691,8 +694,8 @@ export default function ComparePage() {
                         />
                       </div>
 
-                      <div className="p-2.5 rounded bg-[#08090B] border border-[#252A34] space-y-1">
-                        <span className="block text-[11px] font-mono-telemetry text-[#9CA3AF]">
+                      <div className="p-2.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] space-y-1">
+                        <span className="block text-[11px] font-mono-telemetry text-[#B7CCE3]">
                           B · {carB.make} {carB.model}
                         </span>
                         <ValueCell
@@ -714,14 +717,14 @@ export default function ComparePage() {
             <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[carA, carB].map((car) =>
                 car.marketNotes?.length > 0 ? (
-                  <div key={car.slug} className="bg-[#111318] border border-[#252A34] rounded-md p-4 space-y-2">
-                    <h2 className="text-sm font-semibold text-[#F3F4F6] inline-flex items-center gap-2">
-                      <Info className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                  <div key={car.slug} className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-2">
+                    <h2 className="text-base font-bold uppercase text-[#F4F8FC] inline-flex items-center gap-2">
+                      <Info className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
                       <span>
                         {car.make} {car.model} Notes
                       </span>
                     </h2>
-                    <ul className="space-y-1.5 text-xs text-[#9CA3AF]">
+                    <ul className="space-y-1.5 text-xs text-[#B7CCE3]">
                       {car.marketNotes.map((note) => (
                         <li key={note}>{note}</li>
                       ))}

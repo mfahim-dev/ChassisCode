@@ -52,8 +52,8 @@ export default function CarPage() {
 
   if (loading) {
     return (
-      <p className="text-sm font-mono-telemetry text-[#9CA3AF]" role="status">
-        Loading vehicle record...
+      <p className="text-sm font-mono-telemetry text-[#B7CCE3]" role="status">
+        Loading vehicle dossier...
       </p>
     );
   }
@@ -61,13 +61,13 @@ export default function CarPage() {
   if (error || !payload?.car) {
     return (
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#F3F4F6]">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]">
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to vehicles
         </Link>
-        <div className="p-6 rounded bg-[#111318] border border-[#252A34]">
-          <h1 className="text-xl font-bold">Vehicle not found</h1>
-          <p className="text-sm text-[#9CA3AF] mt-1">{error}</p>
+        <div className="p-6 rounded-sm bg-[#0F3A66] border border-[#3D6A99]">
+          <h1 className="text-2xl font-bold uppercase text-[#F4F8FC]">Vehicle not found</h1>
+          <p className="text-sm text-[#B7CCE3] mt-1">{error}</p>
         </div>
       </div>
     );
@@ -90,7 +90,7 @@ export default function CarPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#F3F4F6] min-h-[44px]"
+          className="inline-flex items-center gap-2 text-sm text-[#B7CCE3] hover:text-[#F4F8FC] min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>All vehicles</span>
@@ -101,25 +101,25 @@ export default function CarPage() {
             to={`/compare?cars=${encodeURIComponent(car.slug)},${encodeURIComponent(
               car.slug === 'toyota-corolla-e210' ? 'nissan-skyline-r34' : 'toyota-corolla-e210'
             )}`}
-            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#E11D2E] text-xs font-mono-telemetry text-[#F3F4F6]"
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#FFD23F] text-xs font-mono-telemetry text-[#F4F8FC]"
           >
-            <ArrowLeftRight className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+            <ArrowLeftRight className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
             <span>Compare</span>
           </Link>
 
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded bg-[#111318] border border-[#252A34] hover:border-[#F3F4F6] text-xs font-mono-telemetry text-[#F3F4F6] cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] hover:border-[#F4F8FC] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-[#7EE2B8]" aria-hidden="true" />
                 <span>Link copied</span>
               </>
             ) : (
               <>
-                <Share2 className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+                <Share2 className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
                 <span>Copy share link</span>
               </>
             )}
@@ -130,46 +130,46 @@ export default function CarPage() {
       {/* Signature Name + Chassis Code Plate */}
       <section
         aria-label="Vehicle identification plate"
-        className="bg-[#111318] border border-[#252A34] rounded-md p-5 sm:p-7"
+        className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 sm:p-7"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-telemetry">
               {isVerified ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-[#7EE2B8]/50 bg-[#7EE2B8]/10 text-[#7EE2B8]">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Verified entry
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-[#FFD23F]/50 bg-[#FFD23F]/10 text-[#FFD23F]">
                   <Database className="w-3.5 h-3.5" aria-hidden="true" />
                   Basic entry
                 </span>
               )}
-              <span className="text-[#9CA3AF]">{yearLabel}</span>
-              <span className="text-[#252A34]" aria-hidden="true">|</span>
-              <span className="text-[#9CA3AF]">{car.bodyType}</span>
-              <span className="text-[#252A34]" aria-hidden="true">|</span>
-              <span className="text-[#9CA3AF]">{powertrainDisplay}</span>
+              <span className="text-[#B7CCE3]">{yearLabel}</span>
+              <span className="text-[#3D6A99]" aria-hidden="true">|</span>
+              <span className="text-[#B7CCE3]">{car.bodyType}</span>
+              <span className="text-[#3D6A99]" aria-hidden="true">|</span>
+              <span className="text-[#B7CCE3]">{powertrainDisplay}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold text-[#F3F4F6] leading-tight">
+            <h1 className="text-4xl sm:text-6xl font-bold uppercase text-[#F4F8FC] leading-[1.02]">
               {car.make} {car.model}{' '}
-              <span className="text-[#9CA3AF] font-medium">{car.generation}</span>
+              <span className="text-[#B7CCE3] font-semibold">{car.generation}</span>
             </h1>
 
-            {car.variant && <p className="text-sm sm:text-base text-[#9CA3AF]">{car.variant}</p>}
+            {car.variant && <p className="text-sm sm:text-base text-[#B7CCE3]">{car.variant}</p>}
           </div>
 
           {car.primaryChassisCode && (
-            <div className="shrink-0 bg-[#08090B] border border-[#252A34] rounded px-4 py-3 border-l-4 border-l-[#E11D2E]">
-              <span className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#9CA3AF]">
+            <div className="shrink-0 bg-[#0B2F55] border border-[#3D6A99] rounded-sm px-4 py-3 border-l-4 border-l-[#FFD23F]">
+              <span className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
                 Chassis Code
               </span>
-              <span className="block text-2xl sm:text-3xl font-bold font-mono-telemetry text-[#F3F4F6] tracking-wide">
+              <span className="block text-2xl sm:text-3xl font-bold font-mono-telemetry text-[#F4F8FC] tracking-wide">
                 {car.primaryChassisCode}
               </span>
-              <span className="block text-[11px] font-mono-telemetry text-[#9CA3AF] mt-0.5">
+              <span className="block text-[11px] font-mono-telemetry text-[#B7CCE3] mt-0.5">
                 /c/{car.primaryChassisCode.toLowerCase()}
               </span>
             </div>
@@ -184,20 +184,20 @@ export default function CarPage() {
           {!isVerified && (
             <section
               aria-label="Basic catalog provenance"
-              className="bg-[#111318] border border-[#252A34] rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
-                <h2 className="text-sm font-semibold text-[#F3F4F6] inline-flex items-center gap-2">
-                  <Database className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                <h2 className="text-base font-bold uppercase text-[#F4F8FC] inline-flex items-center gap-2">
+                  <Database className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
                   <span>Basic Catalog Entry</span>
                 </h2>
-                <p className="text-xs text-[#9CA3AF]">
+                <p className="text-xs text-[#B7CCE3]">
                   Imported from open catalog data ({car.importSource?.provider || 'external catalog'}). Individual
-                  specifications remain marked as <span className="font-mono-telemetry text-[#F3F4F6]">Not verified</span> until
+                  specifications remain marked as <span className="font-mono-telemetry text-[#F4F8FC]">Not verified</span> until
                   sourced.
                 </p>
                 {car.importSource?.externalId && (
-                  <p className="text-[11px] font-mono-telemetry text-[#9CA3AF]">
+                  <p className="text-[11px] font-mono-telemetry text-[#B7CCE3]">
                     Record ID: {car.importSource.externalId}
                   </p>
                 )}
@@ -222,12 +222,12 @@ export default function CarPage() {
           )}
 
           {car.marketNotes?.length > 0 && (
-            <section className="bg-[#111318] border border-[#252A34] rounded-md p-4 space-y-2">
-              <h2 className="text-sm font-semibold text-[#F3F4F6] inline-flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+            <section className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-2">
+              <h2 className="text-base font-bold uppercase text-[#F4F8FC] inline-flex items-center gap-2">
+                <Info className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
                 <span>Market &amp; Model-Year Notes</span>
               </h2>
-              <ul className="space-y-1.5 text-sm text-[#9CA3AF]">
+              <ul className="space-y-1.5 text-sm text-[#B7CCE3]">
                 {car.marketNotes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
@@ -236,20 +236,20 @@ export default function CarPage() {
           )}
 
           {/* Powertrain / Engine Link Panel */}
-          <section className="bg-[#111318] border border-[#252A34] rounded-md p-5">
-            <h2 className="text-lg font-semibold text-[#F3F4F6] mb-3">Engine &amp; Powertrain</h2>
+          <section className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5">
+            <h2 className="text-xl font-bold uppercase text-[#F4F8FC] mb-3">Engine &amp; Powertrain</h2>
 
             {engine ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded bg-[#08090B] border border-[#252A34]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-sm bg-[#0B2F55] border border-[#3D6A99]">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Cog className="w-4 h-4 text-[#E11D2E]" aria-hidden="true" />
-                    <span className="font-mono-telemetry text-lg font-bold text-[#F3F4F6]">
+                    <Cog className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+                    <span className="font-mono-telemetry text-lg font-bold text-[#F4F8FC]">
                       {engine.code}
                     </span>
                   </div>
-                  <p className="text-sm text-[#9CA3AF]">{engine.name}</p>
-                  <p className="text-xs font-mono-telemetry text-[#9CA3AF]">
+                  <p className="text-sm text-[#B7CCE3]">{engine.name}</p>
+                  <p className="text-xs font-mono-telemetry text-[#B7CCE3]">
                     {engine.configuration}
                     {engine.displacementCc?.value ? ` · ${engine.displacementCc.value.toLocaleString()} cc` : ''}
                   </p>
@@ -257,18 +257,18 @@ export default function CarPage() {
 
                 <Link
                   to={`/engines/${engine.normalizedCode}`}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded bg-[#181B22] border border-[#252A34] hover:border-[#E11D2E] text-sm font-medium text-[#F3F4F6] transition-colors shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-sm bg-[#14477A] border border-[#3D6A99] hover:border-[#FFD23F] text-sm font-medium text-[#F4F8FC] transition-colors shrink-0"
                 >
                   Open engine page
                 </Link>
               </div>
             ) : (
-              <div className="p-4 rounded bg-[#08090B] border border-[#252A34] space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-medium text-[#F3F4F6]">
+              <div className="p-4 rounded-sm bg-[#0B2F55] border border-[#3D6A99] space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-medium text-[#F4F8FC]">
                   {isEv ? (
-                    <Zap className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                    <Zap className="w-4 h-4 text-[#7EE2B8]" aria-hidden="true" />
                   ) : (
-                    <Cog className="w-4 h-4 text-[#9CA3AF]" aria-hidden="true" />
+                    <Cog className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
                   )}
                   <span>
                     {isEv
@@ -276,7 +276,7 @@ export default function CarPage() {
                       : 'Engine not verified yet'}
                   </span>
                 </div>
-                <p className="text-xs text-[#9CA3AF]">
+                <p className="text-xs text-[#B7CCE3]">
                   {isEv
                     ? 'This vehicle uses an electric traction motor and high-voltage battery pack rather than an ICE engine block. See sourced electric motor and battery specifications alongside.'
                     : 'No verified engine link has been recorded for this generation.'}
@@ -289,11 +289,11 @@ export default function CarPage() {
         {/* Sourced Specifications Panel */}
         <section
           aria-label="Vehicle specifications"
-          className="lg:col-span-5 bg-[#111318] border border-[#252A34] rounded-md p-5"
+          className="lg:col-span-5 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5"
         >
-          <div className="pb-3 mb-2 border-b border-[#252A34]">
-            <h2 className="text-lg font-semibold text-[#F3F4F6]">Specifications</h2>
-            <p className="text-xs text-[#9CA3AF] mt-0.5">
+          <div className="pb-3 mb-2 border-b border-[#3D6A99]">
+            <h2 className="text-xl font-bold uppercase text-[#F4F8FC]">Specifications</h2>
+            <p className="text-xs text-[#B7CCE3] mt-0.5">
               Select any source label to inspect publisher, market, and original URL.
             </p>
           </div>
