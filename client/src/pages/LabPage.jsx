@@ -186,7 +186,7 @@ export default function LabPage() {
       <section className="border-b border-[#3D6A99] pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-mono-telemetry uppercase tracking-widest text-[#FFD23F]">
-            Interactive Engineering Laboratory · Inline-4 (1–3–4–2)
+            Interactive Engineering Laboratory · I1–I6 &amp; 90° V8
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold uppercase text-[#F4F8FC] mt-1">
             Engine Bench

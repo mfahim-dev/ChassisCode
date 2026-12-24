@@ -5,6 +5,7 @@ import {
   Camera,
   Eye,
   EyeOff,
+  Flame,
   Info,
   Layers,
   Pause,
@@ -15,16 +16,15 @@ import {
   StepForward,
 } from 'lucide-react';
 import {
-  INLINE4_CYLINDERS,
-  getCylinderKinematics,
   computeDisplacement,
+  getEngineState,
 } from '../../utils/engineKinematics.js';
 import InlineFourScene from './InlineFourScene.jsx';
 import {
-  CAMERA_PRESETS,
   CYLINDER_COUNT_OPTIONS,
   ENGINE_COMPONENTS,
   GEOMETRY_PRESETS,
+  getCameraPresets,
 } from './enginePartsData.js';
 
 class WebGLErrorBoundary extends Component {
@@ -40,7 +40,7 @@ class WebGLErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-[460px] flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#082442] text-[#B7CCE3]">
+        <div className="h-[460px] flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#061B33] text-[#B7CCE3]">
           <p className="text-sm font-mono-telemetry text-[#FFD23F]">
             3D WebGL context unavailable on this device
           </p>
@@ -66,8 +66,8 @@ class WebGLErrorBoundary extends Component {
 const STROKE_BADGE_COLORS = {
   intake: 'text-[#7EE2B8] border-[#7EE2B8]/50 bg-[#7EE2B8]/10',
   compression: 'text-[#B7CCE3] border-[#3D6A99] bg-[#0B2F55]',
-  power: 'text-[#FFD23F] border-[#FFD23F]/60 bg-[#FFD23F]/15',
-  exhaust: 'text-[#F4F8FC] border-[#3D6A99] bg-[#14477A]',
+  power: 'text-[#FFD23F] border-[#FFD23F]/70 bg-[#FF6B00]/25',
+  exhaust: 'text-[#FFB37A] border-[#FF7A14]/50 bg-[#FF7A14]/15',
 };
 
 export default function EngineBench3D({ onSwitchTo2D }) {
@@ -81,7 +81,8 @@ export default function EngineBench3D({ onSwitchTo2D }) {
   const [exploded, setExploded] = useState(false);
   const [xrayBlock, setXrayBlock] = useState(true);
   const [selectedPart, setSelectedPart] = useState('piston');
-  const [cameraPreset, setCameraPreset] = useState(CAMERA_PRESETS[0]);
+  const [cameraPresetId, setCameraPresetId] = useState('hero');
+  const [cameraTrigger, setCameraTrigger] = useState(0);
   const [visibility, setVisibility] = useState({
     block: true,
     valvetrain: true,
@@ -94,22 +95,40 @@ export default function EngineBench3D({ onSwitchTo2D }) {
     setTelemetryAngle(ang);
   }, []);
 
+  const cameraPresets = useMemo(() => getCameraPresets(cylindersCount), [cylindersCount]);
+  const activeCameraPreset = useMemo(() => {
+    const found = cameraPresets.find((p) => p.id === cameraPresetId) || cameraPresets[0];
+    return { ...found, _trigger: cameraTrigger };
+  }, [cameraPresets, cameraPresetId, cameraTrigger]);
+
   const displacement = useMemo(
     () => computeDisplacement(boreMm, strokeMm, cylindersCount),
     [boreMm, strokeMm, cylindersCount]
   );
 
-  const cylinderStates = useMemo(
-    () =>
-      INLINE4_CYLINDERS.map((c) => ({
-        ...c,
-        kin: getCylinderKinematics(telemetryAngle + c.phaseOffsetDeg, strokeMm),
-      })),
-    [telemetryAngle, strokeMm]
+  const engineState = useMemo(
+    () => getEngineState(telemetryAngle, strokeMm, cylindersCount),
+    [telemetryAngle, strokeMm, cylindersCount]
   );
 
   const selectedMeta =
     ENGINE_COMPONENTS.find((p) => p.id === selectedPart) || ENGINE_COMPONENTS[2];
+
+  function handleSelectCylinders(count) {
+    setCylindersCount(count);
+    setCameraPresetId('hero');
+    setCameraTrigger((t) => t + 1);
+  }
+
+  function handleApplyPreset(preset) {
+    setBoreMm(preset.bore);
+    setStrokeMm(preset.stroke);
+    if (preset.cylinders) {
+      setCylindersCount(preset.cylinders);
+      setCameraPresetId('hero');
+      setCameraTrigger((t) => t + 1);
+    }
+  }
 
   function stepAngle(deltaDeg) {
     setRunning(false);
@@ -126,7 +145,7 @@ export default function EngineBench3D({ onSwitchTo2D }) {
   }
 
   function handleReset() {
-    setRunning(false);
+    setRunning(true);
     angleRef.current = 405;
     setTelemetryAngle(405);
     setBoreMm(86);
@@ -136,7 +155,8 @@ export default function EngineBench3D({ onSwitchTo2D }) {
     setExploded(false);
     setXrayBlock(true);
     setSelectedPart('piston');
-    setCameraPreset({ ...CAMERA_PRESETS[0] });
+    setCameraPresetId('hero');
+    setCameraTrigger((t) => t + 1);
     setVisibility({
       block: true,
       valvetrain: true,
@@ -226,7 +246,7 @@ export default function EngineBench3D({ onSwitchTo2D }) {
                 id="eb3d-rpm"
                 type="range"
                 min="10"
-                max="120"
+                max="140"
                 step="5"
                 value={rpmVis}
                 onChange={(e) => setRpmVis(Number(e.target.value))}
@@ -280,11 +300,11 @@ export default function EngineBench3D({ onSwitchTo2D }) {
             </h2>
             <div className="space-y-1.5">
               {[
-                { key: 'block', label: 'Block & Liners' },
-                { key: 'valvetrain', label: 'DOHC & 16 Valves' },
-                { key: 'pistons', label: 'Pistons & Rods' },
+                { key: 'block', label: 'Block & Honed Liners' },
+                { key: 'valvetrain', label: 'DOHC, Springs & Timing' },
+                { key: 'pistons', label: 'Pistons & Forged Rods' },
                 { key: 'crankshaft', label: 'Crankshaft & Flywheel' },
-                { key: 'manifolds', label: 'Intake & Exhaust' },
+                { key: 'manifolds', label: 'Intake & Exhaust Headers' },
               ].map((item) => {
                 const visible = visibility[item.key];
                 return (
@@ -316,18 +336,18 @@ export default function EngineBench3D({ onSwitchTo2D }) {
         <section className="xl:col-span-6 space-y-4">
           <div className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-3 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-telemetry border-b border-[#3D6A99] pb-2">
-              <span className="text-[#F4F8FC]">
-                3D INLINE-4 · FIRING ORDER 1–3–4–2
+              <span className="text-[#F4F8FC] uppercase">
+                {engineState.config.label} · FIRING {engineState.config.firingOrder}
               </span>
               <span className="text-[#FFD23F]">
                 CRANK {Math.round(telemetryAngle)}° · CAM {Math.round((telemetryAngle / 2) % 360)}°
               </span>
             </div>
 
-            <div className="relative h-[420px] sm:h-[490px] w-full rounded-sm overflow-hidden border border-[#3D6A99] bg-[#082442]">
+            <div className="relative h-[430px] sm:h-[500px] w-full rounded-sm overflow-hidden border border-[#3D6A99] bg-[#061B33]">
               <WebGLErrorBoundary onFallback={onSwitchTo2D}>
                 <Canvas
-                  camera={{ position: CAMERA_PRESETS[0].position, fov: 40, near: 0.1, far: 60 }}
+                  camera={{ position: activeCameraPreset.position, fov: 40, near: 0.1, far: 80 }}
                   dpr={[1, 2]}
                 >
                   <InlineFourScene
@@ -336,20 +356,31 @@ export default function EngineBench3D({ onSwitchTo2D }) {
                     rpmVis={rpmVis}
                     boreMm={boreMm}
                     strokeMm={strokeMm}
+                    cylindersCount={cylindersCount}
                     exploded={exploded}
                     xrayBlock={xrayBlock}
                     selectedPart={selectedPart}
                     onSelectPart={setSelectedPart}
                     visibility={visibility}
-                    cameraPreset={cameraPreset}
+                    cameraPreset={activeCameraPreset}
                     onTelemetryTick={handleTelemetryTick}
                   />
                 </Canvas>
               </WebGLErrorBoundary>
 
               <p className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-1 rounded-sm bg-[#0B2F55]/85 border border-[#3D6A99] text-[10px] font-mono-telemetry text-[#B7CCE3]">
-                Drag to orbit · Scroll to zoom · Click any assembly to inspect
+                Drag to orbit · Scroll to zoom · Click any metal assembly to inspect
               </p>
+
+              <div className="pointer-events-none absolute bottom-2.5 left-2.5 flex flex-wrap items-center gap-2 text-[10px] font-mono-telemetry">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#061B33]/90 border border-[#7EE2B8]/50 text-[#7EE2B8]">
+                  Intake Charge
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#061B33]/90 border border-[#FF7A14]/60 text-[#FFD23F]">
+                  <Flame className="w-3 h-3 text-[#FF7A14]" aria-hidden="true" />
+                  Combustion &amp; Exhaust Heat
+                </span>
+              </div>
             </div>
 
             {/* Camera Presets */}
@@ -358,13 +389,16 @@ export default function EngineBench3D({ onSwitchTo2D }) {
                 <Camera className="w-3.5 h-3.5 text-[#FFD23F]" aria-hidden="true" />
                 VIEW:
               </span>
-              {CAMERA_PRESETS.map((preset) => {
-                const active = cameraPreset.id === preset.id;
+              {cameraPresets.map((preset) => {
+                const active = cameraPresetId === preset.id;
                 return (
                   <button
                     key={preset.id}
                     type="button"
-                    onClick={() => setCameraPreset({ ...preset })}
+                    onClick={() => {
+                      setCameraPresetId(preset.id);
+                      setCameraTrigger((t) => t + 1);
+                    }}
                     className={`min-h-[36px] px-2.5 rounded-sm border text-[11px] font-mono-telemetry cursor-pointer transition-colors ${
                       active
                         ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
@@ -378,30 +412,41 @@ export default function EngineBench3D({ onSwitchTo2D }) {
             </div>
           </div>
 
-          {/* Synchronized 4-Cylinder Firing-Order Strip */}
+          {/* Synchronized Multi-Cylinder Firing-Order Strip */}
           <div className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs font-mono-telemetry">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-telemetry">
               <span className="text-[#FFD23F] uppercase tracking-wider">
-                Live 4-Stroke Phasing (180° Intervals)
+                Live 4-Stroke Phasing ({engineState.config.firingIntervalDeg}° Firing Interval)
               </span>
-              <span className="text-[#B7CCE3]">1–3–4–2</span>
+              <span className="text-[#B7CCE3]">ORDER: {engineState.config.firingOrder}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {cylinderStates.map((cyl) => (
+            <div
+              className={`grid gap-2 ${
+                cylindersCount <= 2
+                  ? 'grid-cols-2'
+                  : cylindersCount === 3
+                    ? 'grid-cols-3'
+                    : 'grid-cols-2 sm:grid-cols-4'
+              }`}
+            >
+              {engineState.cylinders.map((cyl) => (
                 <div
                   key={cyl.number}
                   className="p-2.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono-telemetry">
-                    <span className="text-[#F4F8FC] font-semibold">CYL {cyl.number}</span>
-                    <span className="text-[#B7CCE3]">{Math.round(cyl.kin.cycleAngleDeg)}°</span>
+                    <span className="text-[#F4F8FC] font-semibold">
+                      CYL {cyl.number}
+                      {cyl.bank !== 0 ? (cyl.bank < 0 ? ' L' : ' R') : ''}
+                    </span>
+                    <span className="text-[#B7CCE3]">{Math.round(cyl.kinematics.cycleAngleDeg)}°</span>
                   </div>
                   <span
                     className={`inline-block w-full text-center px-2 py-0.5 rounded-sm border text-[10px] font-mono-telemetry uppercase ${
-                      STROKE_BADGE_COLORS[cyl.kin.stroke.id]
+                      STROKE_BADGE_COLORS[cyl.kinematics.stroke.id]
                     }`}
                   >
-                    {cyl.kin.stroke.name}
+                    {cyl.kinematics.stroke.name}
                   </span>
                 </div>
               ))}
@@ -423,7 +468,7 @@ export default function EngineBench3D({ onSwitchTo2D }) {
                 </span>
               </p>
               <p className="text-[11px] font-mono-telemetry text-[#B7CCE3] mt-1">
-                V = (π/4) × B² × S × {cylindersCount} ÷ 1000 · {displacement.architecture}
+                {displacement.perCylinderCc} cc/cyl × {cylindersCount} · {displacement.architecture}
               </p>
             </div>
 
@@ -431,15 +476,15 @@ export default function EngineBench3D({ onSwitchTo2D }) {
               <div>
                 <div className="flex justify-between text-xs font-mono-telemetry mb-1">
                   <label htmlFor="eb3d-bore" className="text-[#B7CCE3]">
-                    BORE (B)
+                    BORE (B) · 60–115 mm
                   </label>
                   <span className="text-[#F4F8FC]">{boreMm.toFixed(1)} mm</span>
                 </div>
                 <input
                   id="eb3d-bore"
                   type="range"
-                  min="70"
-                  max="100"
+                  min="60"
+                  max="115"
                   step="0.5"
                   value={boreMm}
                   onChange={(e) => setBoreMm(Number(e.target.value))}
@@ -450,15 +495,15 @@ export default function EngineBench3D({ onSwitchTo2D }) {
               <div>
                 <div className="flex justify-between text-xs font-mono-telemetry mb-1">
                   <label htmlFor="eb3d-stroke" className="text-[#B7CCE3]">
-                    STROKE (S)
+                    STROKE (S) · 55–115 mm
                   </label>
                   <span className="text-[#F4F8FC]">{strokeMm.toFixed(1)} mm</span>
                 </div>
                 <input
                   id="eb3d-stroke"
                   type="range"
-                  min="65"
-                  max="105"
+                  min="55"
+                  max="115"
                   step="0.5"
                   value={strokeMm}
                   onChange={(e) => setStrokeMm(Number(e.target.value))}
@@ -467,15 +512,16 @@ export default function EngineBench3D({ onSwitchTo2D }) {
               </div>
 
               <div>
-                <span className="block text-xs font-mono-telemetry text-[#B7CCE3] mb-1.5">
-                  CYLINDERS (N)
-                </span>
+                <div className="flex justify-between text-xs font-mono-telemetry mb-1.5">
+                  <span className="text-[#B7CCE3]">CYLINDERS (N)</span>
+                  <span className="text-[#FFD23F]">{engineState.config.layout === 'v8' ? '90° V8' : `Inline-${cylindersCount}`}</span>
+                </div>
                 <div className="grid grid-cols-6 gap-1">
                   {CYLINDER_COUNT_OPTIONS.map((n) => (
                     <button
                       key={n}
                       type="button"
-                      onClick={() => setCylindersCount(n)}
+                      onClick={() => handleSelectCylinders(n)}
                       aria-pressed={cylindersCount === n}
                       className={`min-h-[36px] rounded-sm border text-xs font-mono-telemetry cursor-pointer ${
                         cylindersCount === n
@@ -487,28 +533,25 @@ export default function EngineBench3D({ onSwitchTo2D }) {
                     </button>
                   ))}
                 </div>
-                {cylindersCount !== 4 && (
-                  <p className="text-[11px] text-[#B7CCE3] mt-1">
-                    Formula uses N={cylindersCount}; 3D bench displays the Inline-4 phasing assembly.
-                  </p>
-                )}
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#3D6A99]">
-              {GEOMETRY_PRESETS.map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    setBoreMm(preset.bore);
-                    setStrokeMm(preset.stroke);
-                  }}
-                  className="min-h-[34px] px-2 py-1 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] text-[11px] font-mono-telemetry text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
-                >
-                  {preset.label}
-                </button>
-              ))}
+            <div className="space-y-1.5 pt-2 border-t border-[#3D6A99]">
+              <p className="text-[11px] font-mono-telemetry text-[#B7CCE3] uppercase">
+                Real-World Engine Presets
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {GEOMETRY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => handleApplyPreset(preset)}
+                    className="min-h-[34px] px-2 py-1 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] text-[11px] font-mono-telemetry text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer text-left truncate"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -551,9 +594,9 @@ export default function EngineBench3D({ onSwitchTo2D }) {
       <p className="flex items-start gap-2 text-xs text-[#B7CCE3] bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-3.5">
         <Info className="w-4 h-4 text-[#FFD23F] shrink-0 mt-0.5" aria-hidden="true" />
         <span>
-          <strong>Educational engineering visualization:</strong> Procedural 3D inline-4 geometry driven by exact
-          crank-slider kinematics and swept-volume math. Actual production engines vary by compression ratio, valve
-          timing, and block architecture.
+          <strong>Educational engineering visualization:</strong> Procedural 3D multi-cylinder geometry (I1 through 90°
+          Cross-Plane V8, 155 cc to 9.56 L) driven by exact crank-slider kinematics and swept-volume math. Thermal glow
+          illustrates firing-order timing rather than a CFD combustion simulation.
         </span>
       </p>
     </div>
