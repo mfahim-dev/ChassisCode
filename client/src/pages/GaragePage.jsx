@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import {
   ArrowLeftRight,
   Bookmark,
@@ -795,23 +796,38 @@ export default function GaragePage() {
                       </span>
                     </div>
 
-                    {!isEditing ? (
-                      <div className="space-y-2 text-xs text-bp-muted">
-                        {item.ownershipYears && (
-                          <p className="font-mono-telemetry text-bp-ink">
-                            Ownership: {item.ownershipYears}
-                          </p>
-                        )}
-                        {item.notes ? (
-                          <p className="text-sm text-bp-ink/90 whitespace-pre-wrap border-l-2 border-bp-line-control pl-3">
-                            {item.notes}
-                          </p>
-                        ) : (
-                          <p className="italic">No personal notes added yet.</p>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="space-y-3 bg-bp-ground border border-bp-line-control rounded-sm p-3.5">
+                    <AnimatePresence mode="wait" initial={false}>
+                      {!isEditing ? (
+                        <Motion.div
+                          key="read"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.14 }}
+                          className="space-y-2 text-xs text-bp-muted"
+                        >
+                          {item.ownershipYears && (
+                            <p className="font-mono-telemetry text-bp-ink">
+                              Ownership: {item.ownershipYears}
+                            </p>
+                          )}
+                          {item.notes ? (
+                            <p className="text-sm text-bp-ink/90 whitespace-pre-wrap border-l-2 border-bp-line-control pl-3">
+                              {item.notes}
+                            </p>
+                          ) : (
+                            <p className="italic">No personal notes added yet.</p>
+                          )}
+                        </Motion.div>
+                      ) : (
+                        <Motion.div
+                          key="edit"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.16, ease: 'easeOut' }}
+                          className="space-y-3 bg-bp-ground border border-bp-line-control rounded-sm p-3.5"
+                        >
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div>
                             <label
@@ -919,8 +935,9 @@ export default function GaragePage() {
                             <span>{savingEdit ? 'Saving...' : 'Save'}</span>
                           </button>
                         </div>
-                      </div>
-                    )}
+                        </Motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   {/* Card actions */}

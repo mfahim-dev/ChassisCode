@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import { ArrowRight, Menu, Search, X } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -168,60 +169,68 @@ export default function Navbar() {
         </div>
       </div>
 
-      {menuOpen && (
-        <div
-          id="mobile-nav-panel"
-          className="md:hidden border-t border-bp-line bg-bp-panel px-4 py-4 space-y-4"
-        >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const active = isActive(item.to);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`font-display text-lg uppercase tracking-wider px-3 py-2 min-h-[44px] inline-flex items-center whitespace-nowrap border-l-2 rounded-sm ${FOCUS_RING} ${
-                    active
-                      ? 'border-bp-gold bg-bp-panel-elevated text-bp-ink'
-                      : 'border-transparent text-bp-muted hover:text-bp-ink'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <Motion.div
+            id="mobile-nav-panel"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="md:hidden overflow-hidden border-t border-bp-line bg-bp-panel"
+          >
+            <div className="px-4 py-4 space-y-4">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item) => {
+                  const active = isActive(item.to);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`font-display text-lg uppercase tracking-wider px-3 py-2 min-h-[44px] inline-flex items-center whitespace-nowrap border-l-2 rounded-sm ${FOCUS_RING} ${
+                        active
+                          ? 'border-bp-gold bg-bp-panel-elevated text-bp-ink'
+                          : 'border-transparent text-bp-muted hover:text-bp-ink'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
 
-          <form onSubmit={handleSubmit} className="sm:hidden flex items-center gap-2" role="search">
-            <label htmlFor="chassis-jump-mobile" className="sr-only">
-              Jump by chassis code
-            </label>
-            <div className="relative flex-1">
-              <Search
-                className="w-4 h-4 text-bp-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                id="chassis-jump-mobile"
-                type="text"
-                value={codeInput}
-                onChange={(e) => setCodeInput(e.target.value)}
-                placeholder="Code (BNR-34)"
-                className={`w-full min-h-[44px] pl-9 pr-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink placeholder:text-bp-muted font-mono-telemetry ${FOCUS_RING}`}
-              />
+              <form onSubmit={handleSubmit} className="sm:hidden flex items-center gap-2" role="search">
+                <label htmlFor="chassis-jump-mobile" className="sr-only">
+                  Jump by chassis code
+                </label>
+                <div className="relative flex-1">
+                  <Search
+                    className="w-4 h-4 text-bp-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="chassis-jump-mobile"
+                    type="text"
+                    value={codeInput}
+                    onChange={(e) => setCodeInput(e.target.value)}
+                    placeholder="Code (BNR-34)"
+                    className={`w-full min-h-[44px] pl-9 pr-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink placeholder:text-bp-muted font-mono-telemetry ${FOCUS_RING}`}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  aria-label="Go to chassis code"
+                  className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center bg-bp-ground border border-bp-line-control hover:border-bp-gold text-bp-ink rounded-sm transition-colors cursor-pointer ${FOCUS_RING}`}
+                >
+                  <ArrowRight className="w-4 h-4 text-bp-gold" aria-hidden="true" />
+                </button>
+              </form>
             </div>
-            <button
-              type="submit"
-              aria-label="Go to chassis code"
-              className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center bg-bp-ground border border-bp-line-control hover:border-bp-gold text-bp-ink rounded-sm transition-colors cursor-pointer ${FOCUS_RING}`}
-            >
-              <ArrowRight className="w-4 h-4 text-bp-gold" aria-hidden="true" />
-            </button>
-          </form>
-        </div>
-      )}
+          </Motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

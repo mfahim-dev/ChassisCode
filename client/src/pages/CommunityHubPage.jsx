@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import {
   ArrowUpRight,
   Award,
@@ -644,8 +645,16 @@ export default function CommunityHubPage() {
                 </div>
 
                 <div aria-live="polite" className="min-h-[1rem]">
-                  {selectedSlug && (
-                    <div className="pt-3 border-t border-bp-line space-y-3">
+                  <AnimatePresence initial={false}>
+                    {selectedSlug && (
+                      <Motion.div
+                        key={`reveal-${round.target.slug}`}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        className="pt-3 border-t border-bp-line space-y-3"
+                      >
                       <p
                         className={`text-sm font-mono-telemetry font-semibold ${
                           isAnswerCorrect ? 'text-bp-mint' : 'text-[#FF8A80]'
@@ -686,8 +695,9 @@ export default function CommunityHubPage() {
                           <ArrowUpRight className="w-4 h-4 text-bp-gold" aria-hidden="true" />
                         </Link>
                       </div>
-                    </div>
-                  )}
+                      </Motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             </div>

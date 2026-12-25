@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -489,13 +490,23 @@ export default function CarPage() {
                 verifiedPhotos.length > 1 ? `${galleryId}-tab-${safePhotoIndex}` : undefined
               }
             >
-              <LicensedPhoto
-                photo={selectedPhoto}
-                priority
-                showCategoryBadge={Boolean(selectedPhoto)}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                record={recordPlateMeta}
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <Motion.div
+                  key={selectedPhoto?.url || `plate-${car.slug}`}
+                  initial={{ opacity: 0.25 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0.25 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                >
+                  <LicensedPhoto
+                    photo={selectedPhoto}
+                    priority
+                    showCategoryBadge={Boolean(selectedPhoto)}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    record={recordPlateMeta}
+                  />
+                </Motion.div>
+              </AnimatePresence>
             </div>
 
             {verifiedPhotos.length > 1 && (

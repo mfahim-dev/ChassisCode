@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import { ExternalLink, FileCheck2, X } from 'lucide-react';
 
 const TYPE_STYLES = {
@@ -81,19 +82,30 @@ export default function SourceBadge({ field, source, fieldLabel }) {
         <span>{badgeLabel}</span>
       </button>
 
-      {open && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-bp-ground/70 backdrop-blur-[1px] sm:hidden"
-            aria-hidden="true"
-            onClick={() => closePanel(true)}
-          />
-          <div
-            id={panelId}
-            role="dialog"
-            aria-label={`Source details for ${fieldLabel}`}
-            className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 p-4 rounded-sm bg-bp-panel-elevated border border-bp-line-control shadow-xl text-left transition-all duration-150"
-          >
+      <AnimatePresence>
+        {open && (
+          <>
+            <Motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.14 }}
+              className="fixed inset-0 z-40 bg-bp-ground/70 backdrop-blur-[1px] sm:hidden"
+              aria-hidden="true"
+              onClick={() => closePanel(true)}
+            />
+            <Motion.div
+              key="panel"
+              id={panelId}
+              role="dialog"
+              aria-label={`Source details for ${fieldLabel}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 p-4 rounded-sm bg-bp-panel-elevated border border-bp-line-control shadow-xl text-left"
+            >
             <div className="flex items-center justify-between gap-3 mb-2">
               <p className="text-xs font-mono-telemetry uppercase tracking-wider text-bp-muted">
                 Source Provenance
@@ -151,9 +163,10 @@ export default function SourceBadge({ field, source, fieldLabel }) {
                 Source metadata unavailable{field.sourceId ? ` for ID: ${field.sourceId}` : ''}.
               </p>
             )}
-          </div>
-        </>
-      )}
+            </Motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

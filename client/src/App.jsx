@@ -1,6 +1,8 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar.jsx';
+import { useSmoothScroll } from './hooks/useSmoothScroll.js';
 import HomePage from './pages/HomePage.jsx';
 import CarPage from './pages/CarPage.jsx';
 import CodeRedirectPage from './pages/CodeRedirectPage.jsx';
@@ -26,13 +28,9 @@ const FOOTER_LINKS = [
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
 
-function ScrollToTop() {
+function SmoothScrollManager() {
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
+  useSmoothScroll(pathname);
   return null;
 }
 
@@ -97,9 +95,10 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <div className="min-h-screen bg-bp-ground text-bp-ink flex flex-col">
-        <ScrollToTop />
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <div className="min-h-screen bg-bp-ground text-bp-ink flex flex-col">
+          <SmoothScrollManager />
         <a
           href="#main-content"
           className={`sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-4 focus:rounded-sm focus:bg-bp-panel-elevated focus:border focus:border-bp-gold focus:text-bp-ink focus:text-sm focus:font-mono-telemetry ${FOCUS_RING}`}
@@ -156,7 +155,8 @@ export default function App() {
             </p>
           </div>
         </footer>
-      </div>
-    </AuthProvider>
+        </div>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
