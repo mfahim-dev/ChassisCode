@@ -1,23 +1,63 @@
 import { slugify } from '../utils/errors.js';
 
 export const DEFAULT_NHTSA_MAKES = [
+  // Japanese
   'Toyota',
+  'Lexus',
   'Honda',
+  'Acura',
   'Nissan',
-  'Ford',
-  'Chevrolet',
-  'Volkswagen',
-  'BMW',
-  'Mercedes-Benz',
-  'Hyundai',
-  'Kia',
+  'Infiniti',
   'Mazda',
   'Subaru',
-  'Volvo',
-  'Audi',
+  'Mitsubishi',
+  'Suzuki',
+  // Korean
+  'Hyundai',
+  'Kia',
+  'Genesis',
+  // American
+  'Ford',
+  'Lincoln',
+  'Chevrolet',
+  'GMC',
+  'Cadillac',
+  'Buick',
+  'Dodge',
+  'Ram',
+  'Chrysler',
   'Jeep',
   'Tesla',
+  'Rivian',
+  'Lucid',
+  // German
+  'Volkswagen',
+  'Audi',
+  'Porsche',
+  'BMW',
+  'Mini',
+  'Mercedes-Benz',
+  // British
+  'Land Rover',
+  'Jaguar',
+  'Aston Martin',
+  'Bentley',
+  'Rolls-Royce',
+  'McLaren',
+  'Lotus',
+  // Italian
+  'Ferrari',
+  'Lamborghini',
+  'Maserati',
+  'Alfa Romeo',
+  'Fiat',
+  // Swedish / Hypercar
+  'Volvo',
+  'Polestar',
+  'Bugatti',
 ];
+
+export const DEFAULT_NHTSA_YEARS = [2026, 2025, 2024, 2020, 2015, 2010, 2005, 2000];
 
 const VEHICLE_TYPE_QUERIES = [
   { apiType: 'car', bodyType: 'Passenger Car' },
@@ -27,21 +67,52 @@ const VEHICLE_TYPE_QUERIES = [
 
 const MAKE_DISPLAY_MAP = new Map([
   ['bmw', 'BMW'],
+  ['gmc', 'GMC'],
+  ['mini', 'Mini'],
+  ['ram', 'Ram'],
   ['mercedes-benz', 'Mercedes-Benz'],
+  ['rolls-royce', 'Rolls-Royce'],
+  ['alfa romeo', 'Alfa Romeo'],
+  ['aston martin', 'Aston Martin'],
+  ['land rover', 'Land Rover'],
+  ['mclaren', 'McLaren'],
   ['volkswagen', 'Volkswagen'],
   ['toyota', 'Toyota'],
+  ['lexus', 'Lexus'],
   ['honda', 'Honda'],
+  ['acura', 'Acura'],
   ['nissan', 'Nissan'],
+  ['infiniti', 'Infiniti'],
   ['ford', 'Ford'],
+  ['lincoln', 'Lincoln'],
   ['chevrolet', 'Chevrolet'],
+  ['cadillac', 'Cadillac'],
+  ['buick', 'Buick'],
+  ['dodge', 'Dodge'],
+  ['chrysler', 'Chrysler'],
+  ['jeep', 'Jeep'],
   ['hyundai', 'Hyundai'],
   ['kia', 'Kia'],
+  ['genesis', 'Genesis'],
   ['mazda', 'Mazda'],
   ['subaru', 'Subaru'],
+  ['mitsubishi', 'Mitsubishi'],
+  ['suzuki', 'Suzuki'],
   ['volvo', 'Volvo'],
+  ['polestar', 'Polestar'],
   ['audi', 'Audi'],
-  ['jeep', 'Jeep'],
+  ['porsche', 'Porsche'],
+  ['jaguar', 'Jaguar'],
+  ['bentley', 'Bentley'],
+  ['lotus', 'Lotus'],
+  ['ferrari', 'Ferrari'],
+  ['lamborghini', 'Lamborghini'],
+  ['maserati', 'Maserati'],
+  ['fiat', 'Fiat'],
+  ['bugatti', 'Bugatti'],
   ['tesla', 'Tesla'],
+  ['rivian', 'Rivian'],
+  ['lucid', 'Lucid'],
 ]);
 
 export function formatMakeName(rawName, fallback = '') {
@@ -61,53 +132,90 @@ async function fetchModelsForMakeYearType(make, year, apiType) {
     make
   )}/modelyear/${encodeURIComponent(year)}/vehicletype/${encodeURIComponent(apiType)}?format=json`;
 
-  const response = await fetch(url, {
-    headers: { Accept: 'application/json', 'User-Agent': 'ChassisCode/2.0 (open-catalog-importer)' },
-  });
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': 'ChassisCode/2.0 (open-catalog-importer)' },
+      });
 
-  if (!response.ok) {
-    throw new Error(`NHTSA vPIC HTTP ${response.status} for ${make} (${year}, ${apiType})`);
+      if (!response.ok) {
+        if (attempt === 0 && response.status >= 500) continue;
+        return [];
+      }
+
+      const data = await response.json();
+      if (!data || !Array.isArray(data.Results)) return [];
+      return data.Results;
+    } catch {
+      if (attempt === 1) return [];
+    }
+  }
+  return [];
+}
+
+async function runWithConcurrency(tasks, limit = 10) {
+  const results = [];
+  let index = 0;
+
+  async function worker() {
+    while (index < tasks.length) {
+      const current = index;
+      index += 1;
+      results[current] = await tasks[current]();
+    }
   }
 
-  const data = await response.json();
-  if (!data || !Array.isArray(data.Results)) {
-    throw new Error(`Unexpected NHTSA vPIC payload for ${make} (${year}, ${apiType})`);
-  }
-
-  return data.Results;
+  const workers = Array.from({ length: Math.min(limit, tasks.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
 }
 
 export async function fetchNhtsaBasicRecords({
   makes = DEFAULT_NHTSA_MAKES,
-  year = 2024,
+  years = DEFAULT_NHTSA_YEARS,
+  concurrency = 10,
 } = {}) {
   const deduped = new Map();
-  const generation = `MY${year}`;
+  const tasks = [];
 
   for (const makeQuery of makes) {
-    for (const { apiType, bodyType } of VEHICLE_TYPE_QUERIES) {
-      const results = await fetchModelsForMakeYearType(makeQuery, year, apiType);
+    for (const year of years) {
+      for (const { apiType, bodyType } of VEHICLE_TYPE_QUERIES) {
+        tasks.push(async () => {
+          const rows = await fetchModelsForMakeYearType(makeQuery, year, apiType);
+          return { makeQuery, year, bodyType, rows };
+        });
+      }
+    }
+  }
 
-      for (const row of results) {
-        const make = formatMakeName(row.Make_Name, makeQuery);
-        const model = String(row.Model_Name || '').trim();
-        if (!make || !model) continue;
+  const batches = await runWithConcurrency(tasks, concurrency);
 
-        const makeSlug = slugify(make);
-        const modelSlug = slugify(model);
-        if (!makeSlug || !modelSlug) continue;
+  for (const { makeQuery, year, bodyType, rows } of batches) {
+    for (const row of rows) {
+      const make = formatMakeName(row.Make_Name, makeQuery);
+      const model = String(row.Model_Name || '').trim();
+      if (!make || !model) continue;
 
-        const key = `${makeSlug}:${modelSlug}`;
-        if (deduped.has(key)) continue;
+      const makeSlug = slugify(make);
+      const modelSlug = slugify(model);
+      if (!makeSlug || !modelSlug) continue;
 
+      const key = `${makeSlug}:${modelSlug}`;
+      const existing = deduped.get(key);
+
+      if (existing) {
+        if (year < existing.years.start) existing.years.start = year;
+        if (year > existing.years.end) existing.years.end = year;
+      } else {
         deduped.set(key, {
           make,
           model,
-          generation,
+          generation: 'Catalog',
           years: { start: year, end: year },
           bodyType,
           region: 'US (NHTSA vPIC)',
-          externalId: `nhtsa-vpic:${row.Make_ID}:${row.Model_ID}:${year}`,
+          externalId: `nhtsa-vpic:${row.Make_ID}:${row.Model_ID}`,
           makeId: row.Make_ID,
           modelId: row.Model_ID,
         });

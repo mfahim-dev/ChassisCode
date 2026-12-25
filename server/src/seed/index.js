@@ -1,6 +1,7 @@
 import { Source, Engine, Car } from '../models/index.js';
 import { phase1Sources, phase1Engines, phase1Cars } from './data/phase1Data.js';
 import { phase2Sources, phase2Engines, phase2Cars } from './data/phase2VerifiedData.js';
+import { phase3Sources, phase3Engines, phase3Cars } from './data/phase3IconsData.js';
 
 function inferSourceName(pageUrl = '') {
   const lower = String(pageUrl).toLowerCase();
@@ -25,9 +26,9 @@ function normalizeSeedPhotos(photos = [], defaultCategory = 'identity') {
 }
 
 export async function seedAll() {
-  const allSources = [...phase1Sources, ...phase2Sources];
-  const allEngines = [...phase1Engines, ...phase2Engines];
-  const allCars = [...phase1Cars, ...phase2Cars];
+  const allSources = [...phase1Sources, ...phase2Sources, ...phase3Sources];
+  const allEngines = [...phase1Engines, ...phase2Engines, ...phase3Engines];
+  const allCars = [...phase1Cars, ...phase2Cars, ...phase3Cars];
 
   // 1. Upsert Sources
   for (const src of allSources) {

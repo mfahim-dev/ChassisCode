@@ -68,6 +68,11 @@ function TechnicalRecordPlate({ record, statusLabel = 'No verified photograph ye
   );
 }
 
+function toCommonsFullResUrl(url) {
+  if (!url || !url.includes('upload.wikimedia.org/wikipedia/commons/thumb/')) return '';
+  return url.replace('/commons/thumb/', '/commons/').replace(/\/[^/]+$/, '');
+}
+
 export default function LicensedPhoto({
   photo,
   priority = false,
@@ -76,6 +81,7 @@ export default function LicensedPhoto({
   showCategoryBadge = false,
   record = null,
 }) {
+  const [fallbackForUrl, setFallbackForUrl] = useState('');
   const [failedUrl, setFailedUrl] = useState('');
 
   // Never display an unverified or pending image as an official vehicle reference
@@ -98,10 +104,22 @@ export default function LicensedPhoto({
     );
   }
 
+  const fullResFallback = toCommonsFullResUrl(photo.url);
+  const usingFallback = fallbackForUrl === photo.url && Boolean(fullResFallback);
+  const activeSrc = usingFallback ? fullResFallback : photo.url;
   const failed = failedUrl === photo.url;
+  const altText = photo.alt || photo.caption || record?.title || 'Verified vehicle photograph';
   const focalPoint = photo.focalPoint || '50% 58%';
   const sourceLabel = photo.sourceName || 'Wikimedia Commons';
   const categoryLabel = CATEGORY_LABELS[photo.category] || '';
+
+  function handleImageError() {
+    if (!usingFallback && fullResFallback) {
+      setFallbackForUrl(photo.url);
+    } else {
+      setFailedUrl(photo.url);
+    }
+  }
 
   const imageBox = (
     <div
@@ -119,13 +137,13 @@ export default function LicensedPhoto({
 
       {!failed ? (
         <img
-          src={photo.url}
-          alt={photo.alt}
+          src={activeSrc}
+          alt={altText}
           sizes={sizes}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
-          onError={() => setFailedUrl(photo.url)}
+          onError={handleImageError}
           style={{ objectPosition: focalPoint }}
           className={`w-full h-full object-cover ${
             imageHref ? 'transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none' : ''
@@ -134,7 +152,7 @@ export default function LicensedPhoto({
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-xs text-[#B7CCE3] p-4 text-center">
           <ImageOff className="w-5 h-5" aria-hidden="true" />
-          <span>Image unavailable ({photo.alt})</span>
+          <span>Image unavailable ({altText})</span>
         </div>
       )}
     </div>

@@ -33,7 +33,7 @@ function assertAllNonNullFieldsSourced(obj, sourcesMap, label) {
   }
 }
 
-describe('ChassisCode v2 API — Verified Catalog (30 Sourced Cars)', () => {
+describe('ChassisCode v2 API — Verified Catalog (60 Sourced Cars)', () => {
   it('returns healthy v2 status', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
@@ -45,35 +45,38 @@ describe('ChassisCode v2 API — Verified Catalog (30 Sourced Cars)', () => {
     });
   });
 
-  it('seeds 30 verified cars, engines, and sources idempotently', async () => {
+  it('seeds 60 verified cars, engines, and sources idempotently', async () => {
     const first = await seedAll();
-    expect(first.cars).toBe(30);
-    expect(first.engines).toBeGreaterThanOrEqual(20);
-    expect(first.sources).toBeGreaterThanOrEqual(50);
+    expect(first.cars).toBe(60);
+    expect(first.engines).toBeGreaterThanOrEqual(45);
+    expect(first.sources).toBeGreaterThanOrEqual(80);
 
     const second = await seedAll();
     expect(second).toEqual(first);
   });
 
-  it('lists all 30 verified cars and supports normalized code search (bnr-34 -> BNR34)', async () => {
-    const all = await request(app).get('/api/cars?level=verified&limit=50');
+  it('lists all 60 verified cars and supports normalized code search (bnr-34 -> BNR34)', async () => {
+    const all = await request(app).get('/api/cars?level=verified&limit=100');
     expect(all.status).toBe(200);
-    expect(all.body.items).toHaveLength(30);
+    expect(all.body.items).toHaveLength(60);
     const slugs = all.body.items.map((c) => c.slug);
     expect(slugs).toContain('toyota-corolla-e210');
     expect(slugs).toContain('suzuki-alto-ha36s');
     expect(slugs).toContain('nissan-skyline-r34');
     expect(slugs).toContain('hyundai-ioniq-5-ne');
+    expect(slugs).toContain('mercedes-benz-300-sl-gullwing-w198');
+    expect(slugs).toContain('ferrari-f40-tipo-f120');
+    expect(slugs).toContain('honda-civic-type-r-fl5');
 
     const search = await request(app).get('/api/cars?q=bnr-34');
     expect(search.status).toBe(200);
     expect(search.body.items[0].slug).toBe('nissan-skyline-r34');
   });
 
-  it('enforces provenance and licensed photos across all 30 verified cars and linked engines', async () => {
-    const listRes = await request(app).get('/api/cars?level=verified&limit=50');
+  it('enforces provenance and licensed photos across all 60 verified cars and linked engines', async () => {
+    const listRes = await request(app).get('/api/cars?level=verified&limit=100');
     expect(listRes.status).toBe(200);
-    expect(listRes.body.items).toHaveLength(30);
+    expect(listRes.body.items).toHaveLength(60);
 
     for (const item of listRes.body.items) {
       const res = await request(app).get(
@@ -108,6 +111,19 @@ describe('ChassisCode v2 API — Verified Catalog (30 Sourced Cars)', () => {
 
     const uppercase = await request(app).get('/api/c/E210');
     expect(uppercase.status).toBe(200);
+
+    for (const [code, expectedPath] of [
+      ['W198', '/cars/mercedes-benz/300-sl-gullwing/w198'],
+      ['AE86', '/cars/toyota/sprinter-trueno/ae86'],
+      ['FD3S', '/cars/mazda/rx-7/fd3s'],
+      ['FL5', '/cars/honda/civic-type-r/fl5'],
+      ['G80', '/cars/bmw/m3/g80'],
+      ['LFA10', '/cars/lexus/lfa/lfa10'],
+    ]) {
+      const codeRes = await request(app).get(`/api/c/${code}`);
+      expect(codeRes.status, `Failed to resolve /api/c/${code}`).toBe(200);
+      expect(codeRes.body.redirectPath).toBe(expectedPath);
+    }
     expect(uppercase.body.redirectPath).toBe('/cars/toyota/corolla/e210');
 
     const missing = await request(app).get('/api/c/does-not-exist');
@@ -223,10 +239,11 @@ describe('ChassisCode v2 API — Phase 2 (Bulk Import, Search & Pagination)', ()
       expect(slugs1.has(car.slug)).toBe(false);
     }
 
-    expect(page1.body.facets.counts.verified).toBe(30);
-    expect(page1.body.facets.counts.basic).toBe(importedCount - 30);
+    expect(page1.body.facets.counts.verified).toBe(60);
+    expect(page1.body.facets.counts.basic).toBe(importedCount - 60);
     expect(page1.body.facets.counts.total).toBe(importedCount);
-    expect(page1.body.facets.makes.length).toBeGreaterThan(10);
+    expect(page1.body.facets.counts.total).toBeGreaterThanOrEqual(950);
+    expect(page1.body.facets.makes.length).toBeGreaterThanOrEqual(45);
     expect(page1.body.facets.bodyTypes.length).toBeGreaterThanOrEqual(3);
   });
 
@@ -244,9 +261,9 @@ describe('ChassisCode v2 API — Phase 2 (Bulk Import, Search & Pagination)', ()
   });
 
   it('supports filtering by level, make, and bodyType', async () => {
-    const verifiedOnly = await request(app).get('/api/cars?level=verified&limit=50');
+    const verifiedOnly = await request(app).get('/api/cars?level=verified&limit=100');
     expect(verifiedOnly.status).toBe(200);
-    expect(verifiedOnly.body.items).toHaveLength(30);
+    expect(verifiedOnly.body.items).toHaveLength(60);
     expect(verifiedOnly.body.items.every((c) => c.level === 'verified')).toBe(true);
 
     const toyotaOnly = await request(app).get('/api/cars?make=Toyota&limit=50');
