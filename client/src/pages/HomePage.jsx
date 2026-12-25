@@ -411,12 +411,22 @@ export default function HomePage() {
                 : car.engineCode || 'Not verified';
 
             if (!isVerified) {
+              const basicPhoto = car.photos?.[0] || null;
+              const hasDims = Boolean(car.specs?.lengthMm?.value);
               return (
                 <article
                   key={car.slug}
                   className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
+                    {basicPhoto && (
+                      <LicensedPhoto
+                        photo={basicPhoto}
+                        imageHref={detailPath}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      />
+                    )}
+
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-xs font-mono-telemetry text-[#B7CCE3]">
@@ -437,13 +447,17 @@ export default function HomePage() {
 
                     <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#3D6A99] text-xs">
                       <div>
-                        <span className="text-[#B7CCE3] block">Specs</span>
-                        <span className="font-mono-telemetry text-[#B7CCE3]">Not verified</span>
+                        <span className="text-[#B7CCE3] block">{hasDims ? 'Length' : 'Specs'}</span>
+                        <span className="font-mono-telemetry text-[#F4F8FC]">
+                          {hasDims
+                            ? `${car.specs.lengthMm.value.toLocaleString('en-US')} mm`
+                            : 'Not verified'}
+                        </span>
                       </div>
                       <div>
                         <span className="text-[#B7CCE3] block">Catalog Source</span>
                         <span className="font-mono-telemetry text-[#F4F8FC]">
-                          {formatProviderName(car.importSource?.provider)}
+                          {basicPhoto ? 'NHTSA + Wikidata' : formatProviderName(car.importSource?.provider)}
                         </span>
                       </div>
                     </div>
@@ -452,7 +466,7 @@ export default function HomePage() {
                   <div className="flex items-center justify-between pt-3 border-t border-[#3D6A99]">
                     <span className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-[#FFD23F]">
                       <Database className="w-3.5 h-3.5" aria-hidden="true" />
-                      Basic
+                      {basicPhoto ? 'Basic · Enriched' : 'Basic'}
                     </span>
 
                     <Link

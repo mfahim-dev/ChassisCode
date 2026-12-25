@@ -3,6 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Car, Source } from '../models/index.js';
 import { slugify } from '../utils/errors.js';
+import {
+  DEFAULT_WIKIDATA_SNAPSHOT_PATH,
+  WIKIDATA_SOURCE,
+  loadWikidataSnapshot,
+} from './wikidataEnricher.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,15 +25,40 @@ export const NHTSA_VPIC_SOURCE = {
     'U.S. federal public-domain make, model, model year, and vehicle type catalog. Basic entries carry catalog identity only; technical specs remain Not verified until individually sourced.',
 };
 
+function wikidataSpecField(value, unit, wikidataId) {
+  if (value === null || value === undefined) return { value: null };
+  return {
+    value,
+    unit,
+    sourceId: WIKIDATA_SOURCE.sourceId,
+    confidence: 'published',
+    market: 'Global',
+    notes: `Wikidata entity ${wikidataId} (CC0)`,
+  };
+}
+
 export async function importBasicRecords(
   records,
-  { provider = 'nhtsa-vpic', sourceDoc = NHTSA_VPIC_SOURCE } = {}
+  {
+    provider = 'nhtsa-vpic',
+    sourceDoc = NHTSA_VPIC_SOURCE,
+    wikidataBySlug = {},
+    wikidataSource = WIKIDATA_SOURCE,
+  } = {}
 ) {
   await Source.findOneAndUpdate(
     { sourceId: sourceDoc.sourceId },
     { $set: sourceDoc },
     { upsert: true, new: true, setDefaultsOnInsert: true }
   );
+
+  if (wikidataBySlug && Object.keys(wikidataBySlug).length > 0) {
+    await Source.findOneAndUpdate(
+      { sourceId: wikidataSource.sourceId },
+      { $set: wikidataSource },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+  }
 
   let processed = 0;
   let inserted = 0;
@@ -87,8 +117,61 @@ export async function importBasicRecords(
       },
     };
 
+    const enrichment = wikidataBySlug?.[slug] || null;
+    const enrichedSpecs = enrichment
+      ? {
+          power: { value: null },
+          torque: { value: null },
+          weightKg: wikidataSpecField(enrichment.specs?.weightKg, 'kg', enrichment.wikidataId),
+          zeroTo100Sec: { value: null },
+          topSpeedKmh: { value: null },
+          lengthMm: wikidataSpecField(enrichment.specs?.lengthMm, 'mm', enrichment.wikidataId),
+          widthMm: wikidataSpecField(enrichment.specs?.widthMm, 'mm', enrichment.wikidataId),
+          heightMm: wikidataSpecField(enrichment.specs?.heightMm, 'mm', enrichment.wikidataId),
+          wheelbaseMm: wikidataSpecField(enrichment.specs?.wheelbaseMm, 'mm', enrichment.wikidataId),
+          batteryKwh: { value: null },
+          chargingArchitecture: { value: null },
+        }
+      : {
+          power: { value: null },
+          torque: { value: null },
+          weightKg: { value: null },
+          zeroTo100Sec: { value: null },
+          topSpeedKmh: { value: null },
+          lengthMm: { value: null },
+          widthMm: { value: null },
+          heightMm: { value: null },
+          wheelbaseMm: { value: null },
+          batteryKwh: { value: null },
+          chargingArchitecture: { value: null },
+        };
+
+    const enrichedPhotos = enrichment?.photo
+      ? [
+          {
+            ...enrichment.photo,
+            alt: enrichment.photo.alt || enrichment.photo.caption || `${make} ${model}`,
+          },
+        ]
+      : [];
+    const enrichedNotes = enrichment
+      ? [
+          `Open-data dimensions & photography linked from Wikidata (${enrichment.wikidataId}: ${enrichment.wikidataUrl}).`,
+        ]
+      : [];
+
     if (existing) {
-      await Car.updateOne({ _id: existing._id, level: 'basic' }, { $set: catalogFields });
+      await Car.updateOne(
+        { _id: existing._id, level: 'basic' },
+        {
+          $set: {
+            ...catalogFields,
+            specs: enrichedSpecs,
+            photos: enrichedPhotos,
+            marketNotes: enrichedNotes,
+          },
+        }
+      );
       updated += 1;
     } else {
       await Car.create({
@@ -101,21 +184,9 @@ export async function importBasicRecords(
         engineRef: null,
         drivetrain: { value: null },
         transmission: { value: null },
-        specs: {
-          power: { value: null },
-          torque: { value: null },
-          weightKg: { value: null },
-          zeroTo100Sec: { value: null },
-          topSpeedKmh: { value: null },
-          lengthMm: { value: null },
-          widthMm: { value: null },
-          heightMm: { value: null },
-          wheelbaseMm: { value: null },
-          batteryKwh: { value: null },
-          chargingArchitecture: { value: null },
-        },
-        marketNotes: [],
-        photos: [],
+        specs: enrichedSpecs,
+        marketNotes: enrichedNotes,
+        photos: enrichedPhotos,
       });
       inserted += 1;
     }
@@ -158,10 +229,16 @@ export async function saveBasicSnapshot(
   return payload;
 }
 
-export async function importBasicFromSnapshot(snapshotPath = DEFAULT_SNAPSHOT_PATH) {
+export async function importBasicFromSnapshot(
+  snapshotPath = DEFAULT_SNAPSHOT_PATH,
+  wikidataSnapshotPath = DEFAULT_WIKIDATA_SNAPSHOT_PATH
+) {
   const snapshot = await loadBasicSnapshot(snapshotPath);
+  const wikidata = await loadWikidataSnapshot(wikidataSnapshotPath);
   return importBasicRecords(snapshot.records, {
     provider: snapshot.provider || 'nhtsa-vpic',
     sourceDoc: snapshot.source || NHTSA_VPIC_SOURCE,
+    wikidataBySlug: wikidata.bySlug || {},
+    wikidataSource: wikidata.source || WIKIDATA_SOURCE,
   });
 }
