@@ -2,7 +2,7 @@
 
 **Document purpose:** This is the expanded project source of truth for product direction, design, data integrity, architecture, feature scope, implementation order, and working rules. It expands the original `agent.md` blueprint while retaining its core principles.
 
-**Project status:** Planning / redesign specification. This document is not evidence that every feature described below already exists in the repository. Audit the actual source code before changing implementation.
+**Project status:** Active implementation (Phases 0–6 complete; see **Section 21 — Live Implementation Status & New-Chat Handoff** at the bottom of this file for exact repo state, catalog counts, and next planned phase). Audit the actual source code before changing implementation.
 
 ---
 
@@ -821,6 +821,31 @@ Heavy 3D bundles must stay code-split (`React.lazy`) to `/lab` (and optional her
 10. Build one feature at a time and validate it with real users.
 11. Ask before destructive changes or new dependencies.
 12. Tests, lint, production build, and real-device checks are part of done.
+
+---
+
+## 21. Live Implementation Status & New-Chat Handoff
+
+*Keep this section updated at the end of every completed phase so any new chat opened in this repository immediately knows the exact state.*
+
+- **Last updated:** 2026-12-25 (synced on `origin/main` through commit `5d97412`).
+- **Catalog & Data State:**
+  - **996 vehicles** across **49+ automakers** (`60` hand-verified dossiers in `phase1Data.js`, `phase2VerifiedData.js`, `phase3IconsData.js` + `936` multi-year `2000–2026` NHTSA vPIC basic entries across 47 brands in `server/src/importers/snapshots/nhtsaBasicSnapshot.json`).
+  - **381 Basic entries enriched** via Wikidata SPARQL (`CC0`, `server/src/importers/snapshots/wikidataEnrichmentSnapshot.json`) with licensed Wikimedia Commons photos (`441` total photographed vehicles), `189` verified millimeter dimension sets, and `75` curb weights (`src_wikidata_cc0`).
+  - **51 verified engines** with real factory codes and vehicle links.
+- **Completed Phases:**
+  - **Phase 0–3:** Full MERN scaffold, Blueprint Workshop design system (`#0B2F55` / `#0F3A66` / `#3D6A99` / `#FFD23F`), ranked normalized search + pagination + facets, canonical `/cars/:make/:model/:generation`, `/c/:code`, `/engines/:code`, `LicensedPhoto` (`16:10`, MD5 Wikimedia CDN + full-res fallback, verification guard, Technical Record Plates).
+  - **Phase 4:** `/compare` with unit-safe diffs, aligned Blueprint comparison table, shareable URLs, and **Verified Dimension Overlay** (`DimensionOverlay.jsx`, `dimensionOverlay.js` — Side `L × H` & Top Plan `L × W` proportional envelopes on `/compare` and `/cars/...`).
+  - **Phase 5:** `/lab` lazy-loaded 3D **Engine Bench** (Three.js + R3F + Drei dark-chrome studio cutaway, `I1`/`I2`/`I3`/`I4`/`I6`/`90° V8`, `60–115 mm` bore & `55–115 mm` stroke up to `9.56 L`, GLSL turbulent combustion shader, toothed cam gears, animated roller timing chain, exploded view, component inspector, 2D CAD fallback).
+  - **Phase 6:** `/family-tree` (3-column hierarchical Blueprint engineering tree: Root Brand → Chronological Generations → Converging Shared Engines, backed by `GET /api/family-tree`) and `/hub` (**Spot It** chassis/vehicle challenge + **Submit Sourced Spec** & transparent pending Moderation Queue backed by `GET/POST /api/corrections`).
+- **Next Planned Phases:**
+  1. **Phase 7 — Accounts & My Garage (`/garage`):** `User` + `GarageItem` models, `node:crypto` `scrypt` auth + HMAC tokens (`0` new deps), `POST /api/auth/register|login`, `GET /api/auth/me`, private-by-default `/api/garage` CRUD + explicit opt-in `/garage/u/:username` public sharing, and Save-to-Garage button on `CarPage.jsx`.
+  2. **Animation Stack Phase B:** Ask before adding `motion` (React UI transitions) + `lenis` (smooth scrolling synced with GSAP `ScrollTrigger`).
+  3. **Phase 8 — Quality, SEO & Launch:** Meta tags/prerendering for public car & engine dossiers, full a11y/performance audit, deployment config.
+- **Verification Commands:**
+  - Server: `cd server && npm run lint && npm test` (18/18 Vitest tests passing)
+  - Client: `cd client && node --test src/utils/*.test.js && npm run lint && npm run build` (8/8 unit tests passing)
+  - Local dev: `cd server && USE_IN_MEMORY_DB=true npm run dev` (`:5000`) and `cd client && npm run dev` (`:5173`)
 
 ---
 
