@@ -1,30 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
   ArrowUpRight,
   Cog,
   GitBranch,
   Layers,
+  MoveHorizontal,
+  RotateCcw,
+  Search,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { getFamilyTree } from '../api/client.js';
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
 
 const EDGE_META = {
   lineage_next: {
     label: 'Generation Lineage',
+    shortLabel: 'Lineage',
     stroke: '#FFD23F',
-    badgeClass: 'border-[#FFD23F]/60 bg-[#FFD23F]/10 text-[#FFD23F]',
+    badgeClass: 'border-bp-gold/60 bg-bp-gold/10 text-bp-gold',
   },
   shared_platform: {
     label: 'Shared Platform',
+    shortLabel: 'Platform',
     stroke: '#7EE2B8',
-    badgeClass: 'border-[#7EE2B8]/60 bg-[#7EE2B8]/10 text-[#7EE2B8]',
+    badgeClass: 'border-bp-mint/60 bg-bp-mint/10 text-bp-mint',
   },
   uses_engine: {
     label: 'Verified Engine',
+    shortLabel: 'Engine',
     stroke: '#8AB4E1',
-    badgeClass: 'border-[#3D6A99] bg-[#14477A] text-[#F4F8FC]',
+    badgeClass: 'border-bp-line-control bg-bp-panel-elevated text-bp-ink',
   },
 };
 
@@ -59,12 +69,66 @@ function shortModelLabel(node, stripMake = false) {
   return text.length > 26 ? `${text.slice(0, 25)}…` : text;
 }
 
+function getEdgeDirectionLabel(edge, selectedNode) {
+  if (edge.type === 'lineage_next') {
+    return edge.source === selectedNode.id ? 'Successor →' : '← Predecessor';
+  }
+  if (edge.type === 'shared_platform') {
+    return 'Shared Platform';
+  }
+  if (edge.type === 'uses_engine') {
+    return selectedNode.nodeType === 'vehicle' ? 'Uses Engine' : 'Powers Vehicle';
+  }
+  return edge.label || 'Verified Link';
+}
+
+function FamilyTreeSkeleton() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-pulse" aria-busy="true" aria-label="Loading family tree">
+      <div className="lg:col-span-8 bg-bp-panel border border-bp-line rounded-sm p-4 space-y-3">
+        <div className="h-5 w-64 bg-bp-panel-elevated rounded-sm" />
+        <div className="h-96 w-full bg-bp-ground border border-bp-line rounded-sm" />
+      </div>
+      <div className="lg:col-span-4 bg-bp-panel border border-bp-line rounded-sm p-5 space-y-4">
+        <div className="space-y-2 border-b border-bp-line pb-4">
+          <div className="h-4 w-32 bg-bp-panel-elevated rounded-sm" />
+          <div className="h-7 w-48 bg-bp-panel-elevated rounded-sm" />
+          <div className="h-4 w-40 bg-bp-panel-elevated rounded-sm" />
+        </div>
+        <div className="space-y-2.5">
+          <div className="h-24 w-full bg-bp-ground border border-bp-line rounded-sm" />
+          <div className="h-24 w-full bg-bp-ground border border-bp-line rounded-sm" />
+        </div>
+        <div className="h-11 w-full bg-bp-panel-elevated rounded-sm" />
+      </div>
+    </div>
+  );
+}
+
 export default function FamilyTreePage() {
-  const [selectedMake, setSelectedMake] = useState('Toyota');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const hasMakeParam = searchParams.has('make');
+  const selectedMake = hasMakeParam ? searchParams.get('make') || '' : 'Toyota';
+  const nodeParam = searchParams.get('node') || '';
+
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [selectedNodeId, setSelectedNodeId] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
+  const [selectedNodeId, setSelectedNodeId] = useState(nodeParam);
+  const [focusedNodeId, setFocusedNodeId] = useState('');
+  const [treeQuery, setTreeQuery] = useState('');
+  const [visibleEdges, setVisibleEdges] = useState({
+    lineage_next: true,
+    shared_platform: true,
+    uses_engine: true,
+  });
+
+  useEffect(() => {
+    document.title = selectedMake
+      ? `${selectedMake} Family Tree — ChassisCode`
+      : 'Family Tree — ChassisCode';
+  }, [selectedMake]);
 
   useEffect(() => {
     let active = true;
@@ -74,8 +138,18 @@ export default function FamilyTreePage() {
       .then((payload) => {
         if (!active) return;
         setData(payload);
-        const firstCar = payload.nodes?.find((n) => n.nodeType === 'vehicle');
-        setSelectedNodeId(firstCar?.id || payload.nodes?.[0]?.id || '');
+        const nodes = payload.nodes || [];
+        const matchedFromParam = nodeParam
+          ? nodes.find(
+              (n) =>
+                n.id === nodeParam ||
+                n.id === `car:${nodeParam}` ||
+                n.id === `engine:${nodeParam}` ||
+                n.slug === nodeParam
+            )
+          : null;
+        const firstCar = nodes.find((n) => n.nodeType === 'vehicle');
+        setSelectedNodeId(matchedFromParam?.id || firstCar?.id || nodes[0]?.id || '');
       })
       .catch((err) => {
         if (active) setError(err.message || 'Failed to load family tree');
@@ -86,7 +160,45 @@ export default function FamilyTreePage() {
     return () => {
       active = false;
     };
-  }, [selectedMake]);
+  }, [selectedMake, retryCount]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sync external URL ?node= changes when data is already loaded
+  useEffect(() => {
+    if (!data?.nodes || !nodeParam) return;
+    const match = data.nodes.find(
+      (n) =>
+        n.id === nodeParam ||
+        n.id === `car:${nodeParam}` ||
+        n.id === `engine:${nodeParam}` ||
+        n.slug === nodeParam
+    );
+    if (match && match.id !== selectedNodeId) {
+      setSelectedNodeId(match.id);
+    }
+  }, [nodeParam, data]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function handleSelectMake(nextMake) {
+    const nextParams = new URLSearchParams();
+    nextParams.set('make', nextMake);
+    setSearchParams(nextParams);
+    setTreeQuery('');
+  }
+
+  function handleSelectNode(nextNodeId) {
+    setSelectedNodeId(nextNodeId);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('make', selectedMake);
+    if (nextNodeId) {
+      nextParams.set('node', nextNodeId);
+    } else {
+      nextParams.delete('node');
+    }
+    setSearchParams(nextParams, { replace: true });
+  }
+
+  function toggleEdgeType(type) {
+    setVisibleEdges((prev) => ({ ...prev, [type]: !prev[type] }));
+  }
 
   const nodeById = useMemo(() => {
     const map = new Map();
@@ -95,11 +207,8 @@ export default function FamilyTreePage() {
   }, [data]);
 
   /**
-   * Builds a true 3-column hierarchical Blueprint Engineering Tree:
-   *   Col 1 (x=28):  Brand / Archive Root Node (centered vertically)
-   *   Col 2 (x=242): Verified Vehicle Nodes (ordered chronologically, with
-   *                  vertical lineage / shared-platform bracket connectors)
-   *   Col 3 (x=548): Verified Engine Nodes (shared engines converge cleanly!)
+   * Builds a 3-column hierarchical Blueprint Engineering Tree with a dedicated,
+   * non-overlapping interval-packed lane for lineage & platform brackets.
    */
   const treeLayout = useMemo(() => {
     if (!data) return null;
@@ -129,13 +238,14 @@ export default function FamilyTreePage() {
 
     const displayVehicleIds = new Set(displayVehicles.map((v) => v.id));
 
-    // Only keep engines connected to displayed vehicles, ordered by the average Y of their connected vehicles
-    const engineEdges = allEdges.filter(
-      (e) => e.type === 'uses_engine' && displayVehicleIds.has(e.source)
-    );
+    const engineEdges = visibleEdges.uses_engine
+      ? allEdges.filter((e) => e.type === 'uses_engine' && displayVehicleIds.has(e.source))
+      : [];
+
     const carToCarEdges = allEdges.filter(
       (e) =>
         e.type !== 'uses_engine' &&
+        Boolean(visibleEdges[e.type]) &&
         displayVehicleIds.has(e.source) &&
         displayVehicleIds.has(e.target)
     );
@@ -143,13 +253,54 @@ export default function FamilyTreePage() {
     const rowPitch = 74;
     const padTop = 58;
     const padBottom = 38;
-    const width = 790;
     const height = Math.max(300, padTop + Math.max(displayVehicles.length, 1) * rowPitch + padBottom);
 
-    // Column 2: Vehicle Nodes (uniform 236x54 boxes, strictly left-aligned at x=240)
-    const carX = 240;
+    // Pre-assign non-overlapping vertical lanes for car-to-car brackets
+    const vehicleRowIndex = new Map(displayVehicles.map((v, idx) => [v.id, idx]));
+    const rawBracketSpecs = carToCarEdges
+      .map((edge) => {
+        const iFrom = vehicleRowIndex.get(edge.source);
+        const iTo = vehicleRowIndex.get(edge.target);
+        if (iFrom === undefined || iTo === undefined) return null;
+        return {
+          edge,
+          minIdx: Math.min(iFrom, iTo),
+          maxIdx: Math.max(iFrom, iTo),
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.minIdx - b.minIdx || a.maxIdx - b.maxIdx);
+
+    const laneEnds = [];
+    const bracketAssignments = rawBracketSpecs.map((spec) => {
+      let lane = laneEnds.findIndex((endIdx) => endIdx < spec.minIdx);
+      if (lane === -1) {
+        lane = laneEnds.length;
+        laneEnds.push(spec.maxIdx);
+      } else {
+        laneEnds[lane] = spec.maxIdx;
+      }
+      return { ...spec, lane };
+    });
+
+    const laneCount = laneEnds.length;
+    const laneStep = 14;
+    const bracketLaneWidth = laneCount > 0 ? laneCount * laneStep + 16 : 0;
+
+    // Column coordinates (dynamically widened when multiple non-overlapping bracket lanes exist)
+    const rootX = 24;
+    const rootW = 148;
+    const rootH = 62;
+
+    const carX = 236 + bracketLaneWidth;
     const carW = 236;
     const carH = 54;
+
+    const engX = carX + carW + 84;
+    const engW = 206;
+    const engH = 50;
+    const width = Math.max(790, engX + engW + 24);
+
     const carPositions = new Map();
     const carItems = displayVehicles.map((v, idx) => {
       const y = padTop + idx * rowPitch;
@@ -166,10 +317,6 @@ export default function FamilyTreePage() {
       return item;
     });
 
-    // Column 1: Root Brand / Family Node (vertically centered across all vehicle rows)
-    const rootW = 148;
-    const rootH = 62;
-    const rootX = 24;
     const firstCy = carItems[0]?.cy ?? height / 2;
     const lastCy = carItems[carItems.length - 1]?.cy ?? height / 2;
     const rootCy = (firstCy + lastCy) / 2;
@@ -183,10 +330,7 @@ export default function FamilyTreePage() {
       cy: rootCy,
     };
 
-    // Column 3: Converging Engine Nodes (uniform 206x50 boxes, aligned at x=560)
-    const engX = 560;
-    const engW = 206;
-    const engH = 50;
+    // Column 3: Converging Engine Nodes
     const connectedEngIds = Array.from(new Set(engineEdges.map((e) => e.target)));
     const engineWithTargetY = connectedEngIds
       .map((eid) => {
@@ -204,7 +348,6 @@ export default function FamilyTreePage() {
       .filter((item) => Boolean(item.node))
       .sort((a, b) => a.avgCy - b.avgCy);
 
-    // Prevent engine node overlap while keeping them close to their parent vehicle(s)
     const minEngGap = 62;
     const engPositions = new Map();
     const engineItems = [];
@@ -233,19 +376,20 @@ export default function FamilyTreePage() {
         : height;
     const finalHeight = Math.max(height, maxEngBottom);
 
-    // Car-to-car lineage/platform arc connectors on the right side of the car column
-    const lineageArcs = carToCarEdges
-      .map((edge, idx) => {
+    // Non-overlapping car-to-car lineage/platform brackets in dedicated gutter lane
+    const lineageArcs = bracketAssignments
+      .map(({ edge, lane }) => {
         const from = carPositions.get(edge.source);
         const to = carPositions.get(edge.target);
         if (!from || !to) return null;
-        // Draw clean bracket on the left-inner gutter between trunk and car or right gutter
-        const gutterX = carX - 18 - (idx % 3) * 8;
+        const gutterX = carX - 16 - lane * laneStep;
+        const fromOffset = from.cy < to.cy ? 10 : -10;
+        const toOffset = from.cy < to.cy ? -10 : 10;
         return {
           edge,
           from,
           to,
-          path: `M ${from.x} ${from.cy + 10} H ${gutterX} V ${to.cy - 10} H ${to.x}`,
+          path: `M ${from.x} ${from.cy + fromOffset} H ${gutterX} V ${to.cy + toOffset} H ${to.x}`,
         };
       })
       .filter(Boolean);
@@ -267,13 +411,30 @@ export default function FamilyTreePage() {
     return {
       width,
       height: finalHeight,
+      carX,
+      engX,
       root,
       carItems,
       engineItems,
       lineageArcs,
       engineBranches,
     };
-  }, [data, selectedMake]);
+  }, [data, selectedMake, visibleEdges]);
+
+  const normalizedQuery = treeQuery.trim().toLowerCase();
+  const matchedNodeIds = useMemo(() => {
+    if (!normalizedQuery || !treeLayout) return null;
+    const set = new Set();
+    for (const item of treeLayout.carItems) {
+      const hay = `${item.node.label || ''} ${item.node.sublabel || ''} ${item.node.slug || ''}`.toLowerCase();
+      if (hay.includes(normalizedQuery)) set.add(item.id);
+    }
+    for (const item of treeLayout.engineItems) {
+      const hay = `${item.node.label || ''} ${item.node.sublabel || ''}`.toLowerCase();
+      if (hay.includes(normalizedQuery)) set.add(item.id);
+    }
+    return set;
+  }, [normalizedQuery, treeLayout]);
 
   const selectedNode = nodeById.get(selectedNodeId) || null;
   const connectedEdges = useMemo(() => {
@@ -284,16 +445,16 @@ export default function FamilyTreePage() {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <section className="border-b border-[#3D6A99] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="border-b border-bp-line pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono-telemetry uppercase tracking-widest text-[#FFD23F] inline-flex items-center gap-1.5">
+          <p className="text-xs font-mono-telemetry uppercase tracking-widest text-bp-gold inline-flex items-center gap-1.5">
             <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Evidence-Based Engineering Tree</span>
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold uppercase text-[#F4F8FC] mt-1">
+          <h1 className="text-4xl sm:text-5xl font-bold uppercase text-bp-ink mt-1">
             Vehicle Family Tree
           </h1>
-          <p className="mt-2 text-sm text-[#B7CCE3] max-w-2xl">
+          <p className="mt-2 text-sm text-bp-muted max-w-2xl">
             Branch from manufacturer root → verified vehicle generations → converging engine families. Every
             branch is backed by a verified archive record.
           </p>
@@ -301,13 +462,13 @@ export default function FamilyTreePage() {
 
         {data?.summary && (
           <div className="flex flex-wrap gap-2 text-xs font-mono-telemetry">
-            <span className="px-2.5 py-1.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] text-[#F4F8FC]">
+            <span className="px-2.5 py-1.5 rounded-sm bg-bp-panel border border-bp-line text-bp-ink">
               {data.summary.vehicleCount} Verified Cars
             </span>
-            <span className="px-2.5 py-1.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] text-[#FFD23F]">
+            <span className="px-2.5 py-1.5 rounded-sm bg-bp-panel border border-bp-line text-bp-gold">
               {data.summary.engineCount} Engines
             </span>
-            <span className="px-2.5 py-1.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] text-[#7EE2B8]">
+            <span className="px-2.5 py-1.5 rounded-sm bg-bp-panel border border-bp-line text-bp-mint">
               {data.summary.edgeCount} Verified Links
             </span>
           </div>
@@ -317,17 +478,17 @@ export default function FamilyTreePage() {
       {/* Brand Tree Switcher */}
       <section
         aria-label="Select manufacturer family tree"
-        className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="bg-bp-panel border border-bp-line rounded-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Featured brand trees">
           <button
             type="button"
             aria-pressed={selectedMake === ''}
-            onClick={() => setSelectedMake('')}
-            className={`min-h-[40px] px-3 rounded-sm text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer border transition-colors ${
+            onClick={() => handleSelectMake('')}
+            className={`min-h-[44px] px-3 rounded-sm text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer border transition-colors ${FOCUS_RING} ${
               selectedMake === ''
-                ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
-                : 'bg-[#0B2F55] border-[#3D6A99] text-[#B7CCE3] hover:text-[#F4F8FC]'
+                ? 'bg-bp-panel-elevated border-bp-gold text-bp-gold'
+                : 'bg-bp-ground border-bp-line-control text-bp-muted hover:text-bp-ink'
             }`}
           >
             All Connected Lineages
@@ -337,11 +498,11 @@ export default function FamilyTreePage() {
               key={fam.id}
               type="button"
               aria-pressed={selectedMake === fam.id}
-              onClick={() => setSelectedMake(fam.id)}
-              className={`min-h-[40px] px-3 rounded-sm text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer border transition-colors ${
+              onClick={() => handleSelectMake(fam.id)}
+              className={`min-h-[44px] px-3 rounded-sm text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer border transition-colors ${FOCUS_RING} ${
                 selectedMake === fam.id
-                  ? 'bg-[#14477A] border-[#FFD23F] text-[#FFD23F]'
-                  : 'bg-[#0B2F55] border-[#3D6A99] text-[#B7CCE3] hover:text-[#F4F8FC]'
+                  ? 'bg-bp-panel-elevated border-bp-gold text-bp-gold'
+                  : 'bg-bp-ground border-bp-line-control text-bp-muted hover:text-bp-ink'
               }`}
             >
               {fam.label}
@@ -349,18 +510,18 @@ export default function FamilyTreePage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 lg:self-start">
           <label
             htmlFor="family-tree-make"
-            className="text-xs font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]"
+            className="text-xs font-mono-telemetry uppercase tracking-wider text-bp-muted whitespace-nowrap"
           >
             All Makes
           </label>
           <select
             id="family-tree-make"
             value={selectedMake}
-            onChange={(e) => setSelectedMake(e.target.value)}
-            className="min-h-[40px] px-3 rounded-sm bg-[#0B2F55] border border-[#3D6A99] text-sm text-[#F4F8FC]"
+            onChange={(e) => handleSelectMake(e.target.value)}
+            className={`h-11 px-3 rounded-sm bg-bp-ground border border-bp-line-control text-sm text-bp-ink ${FOCUS_RING}`}
           >
             <option value="">All Connected Lineages</option>
             {(data?.makes || []).map((make) => (
@@ -372,44 +533,131 @@ export default function FamilyTreePage() {
         </div>
       </section>
 
-      {loading && (
-        <p className="text-sm font-mono-telemetry text-[#B7CCE3]" role="status">
-          Building hierarchical family tree...
-        </p>
-      )}
+      {loading && <FamilyTreeSkeleton />}
 
       {error && (
-        <div className="p-4 rounded-sm border border-[#FF8A80] bg-[#0F3A66] text-sm text-[#F4F8FC]" role="alert">
-          {error}
+        <div
+          className="p-4 rounded-sm border border-[#FF8A80] bg-bp-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          role="alert"
+        >
+          <p className="text-sm text-bp-ink">{error}</p>
+          <button
+            type="button"
+            onClick={() => setRetryCount((c) => c + 1)}
+            className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-sm bg-bp-ground border border-bp-line-control hover:border-bp-gold text-xs font-mono-telemetry text-bp-ink cursor-pointer shrink-0 ${FOCUS_RING}`}
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-bp-gold" aria-hidden="true" />
+            <span>Retry</span>
+          </button>
         </div>
       )}
 
-      {!loading && !error && treeLayout && (
+      {!loading && !error && treeLayout && treeLayout.carItems.length === 0 && (
+        <div className="bg-bp-panel border border-bp-line rounded-sm p-8 text-center space-y-3">
+          <p className="text-xl font-display font-bold uppercase text-bp-ink">
+            No linked vehicles found for {selectedMake || 'this selection'}
+          </p>
+          <p className="text-sm text-bp-muted max-w-lg mx-auto">
+            This manufacturer currently has no verified generation or engine links in the family tree.
+          </p>
+          {selectedMake && (
+            <button
+              type="button"
+              onClick={() => handleSelectMake('')}
+              className={`min-h-[44px] px-4 rounded-sm bg-bp-panel-elevated border border-bp-gold text-xs font-mono-telemetry uppercase tracking-wider text-bp-gold cursor-pointer ${FOCUS_RING}`}
+            >
+              View All Connected Lineages
+            </button>
+          )}
+        </div>
+      )}
+
+      {!loading && !error && treeLayout && treeLayout.carItems.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* True 3-Level Hierarchical Blueprint Tree */}
           <section
             aria-label="Interactive hierarchical family tree"
-            className="lg:col-span-8 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-3"
+            className="lg:col-span-8 bg-bp-panel border border-bp-line rounded-sm p-4 space-y-3"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-telemetry text-[#B7CCE3]">
-              <span>Click any vehicle or engine node to inspect its verified provenance.</span>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-0.5 bg-[#FFD23F]" aria-hidden="true" /> Lineage
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-0.5 bg-[#7EE2B8]" aria-hidden="true" /> Platform
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-0.5 bg-[#8AB4E1]" aria-hidden="true" /> Engine
-                </span>
+            {/* Tree Controls: In-tree search + Edge-type filter toggles */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative flex-1 max-w-xs">
+                <label htmlFor="family-tree-search" className="sr-only">
+                  Highlight nodes in tree
+                </label>
+                <Search
+                  className="w-4 h-4 text-bp-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="family-tree-search"
+                  type="text"
+                  value={treeQuery}
+                  onChange={(e) => setTreeQuery(e.target.value)}
+                  placeholder="Highlight vehicle or engine..."
+                  className={`w-full min-h-[44px] pl-9 pr-11 bg-bp-ground border border-bp-line-control rounded-sm text-xs text-bp-ink placeholder:text-bp-muted/70 ${FOCUS_RING}`}
+                />
+                {treeQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setTreeQuery('')}
+                    aria-label="Clear tree search"
+                    className={`absolute right-0 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-bp-muted hover:text-bp-ink cursor-pointer rounded-sm ${FOCUS_RING}`}
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Toggle link types">
+                {(['lineage_next', 'shared_platform', 'uses_engine']).map((edgeType) => {
+                  const meta = EDGE_META[edgeType];
+                  const active = visibleEdges[edgeType];
+                  return (
+                    <button
+                      key={edgeType}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleEdgeType(edgeType)}
+                      className={`inline-flex items-center gap-2 min-h-[44px] px-3 rounded-sm border text-xs font-mono-telemetry cursor-pointer transition-colors ${FOCUS_RING} ${
+                        active
+                          ? 'bg-bp-panel-elevated border-bp-line-control text-bp-ink'
+                          : 'bg-bp-ground border-bp-line text-bp-muted opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-0.5 shrink-0"
+                        style={{ backgroundColor: meta.stroke }}
+                        aria-hidden="true"
+                      />
+                      <span>{meta.shortLabel}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="bg-[#0B2F55] border border-[#3D6A99] rounded-sm p-2 overflow-x-auto">
+            {matchedNodeIds && (
+              <p className="text-xs font-mono-telemetry text-bp-gold" role="status" aria-live="polite">
+                {matchedNodeIds.size === 0
+                  ? `No nodes match "${treeQuery}".`
+                  : `${matchedNodeIds.size} matching ${matchedNodeIds.size === 1 ? 'node' : 'nodes'} highlighted.`}
+              </p>
+            )}
+
+            {/* Mobile horizontal scroll hint */}
+            <p className="md:hidden inline-flex items-center gap-1.5 text-[11px] font-mono-telemetry text-bp-muted">
+              <MoveHorizontal className="w-3.5 h-3.5 text-bp-gold" aria-hidden="true" />
+              <span>Scroll horizontally to inspect all 3 engineering columns</span>
+            </p>
+
+            <div
+              role="region"
+              aria-label="Interactive hierarchical engineering family tree diagram"
+              className="bg-bp-ground border border-bp-line rounded-sm p-2 overflow-x-auto"
+            >
               <svg
                 viewBox={`0 0 ${treeLayout.width} ${treeLayout.height}`}
-                role="img"
                 aria-label="Hierarchical engineering family tree connecting brand root, verified vehicle generations, and shared engines"
                 className="w-full min-w-[660px] h-auto block"
               >
@@ -448,10 +696,10 @@ export default function FamilyTreePage() {
                 <text x="24" y="26" fill="#B7CCE3" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   01 · ROOT FAMILY
                 </text>
-                <text x="240" y="26" fill="#FFD23F" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
+                <text x={treeLayout.carX} y="26" fill="#FFD23F" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   02 · VERIFIED GENERATIONS (CHRONOLOGICAL)
                 </text>
-                <text x="560" y="26" fill="#7EE2B8" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
+                <text x={treeLayout.engX} y="26" fill="#7EE2B8" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   03 · VERIFIED ENGINES
                 </text>
                 <line x1="24" y1="36" x2={treeLayout.width - 24} y2="36" stroke="#3D6A99" strokeOpacity="0.45" strokeWidth="1" />
@@ -459,6 +707,7 @@ export default function FamilyTreePage() {
                 {/* Root -> Vehicle Bezier Tree Branches */}
                 {treeLayout.carItems.map((car) => {
                   const active = selectedNodeId === car.id;
+                  const dimmed = matchedNodeIds && !matchedNodeIds.has(car.id);
                   return (
                     <path
                       key={`trunk-${car.id}`}
@@ -471,16 +720,20 @@ export default function FamilyTreePage() {
                       fill="none"
                       stroke={active ? '#FFD23F' : '#3D6A99'}
                       strokeWidth={active ? 2.2 : 1.3}
-                      strokeOpacity={active ? 1 : 0.7}
+                      strokeOpacity={dimmed ? 0.2 : active ? 1 : 0.7}
                     />
                   );
                 })}
 
-                {/* Lineage / Shared-Platform Vertical Bracket Connectors */}
+                {/* Dedicated Non-Overlapping Lineage / Shared-Platform Bracket Connectors */}
                 {treeLayout.lineageArcs.map(({ edge, path }) => {
                   const meta = EDGE_META[edge.type] || EDGE_META.lineage_next;
                   const active =
                     selectedNodeId === edge.source || selectedNodeId === edge.target;
+                  const dimmed =
+                    matchedNodeIds &&
+                    !matchedNodeIds.has(edge.source) &&
+                    !matchedNodeIds.has(edge.target);
                   return (
                     <path
                       key={edge.id}
@@ -490,7 +743,7 @@ export default function FamilyTreePage() {
                       strokeWidth={active ? 2.4 : 1.6}
                       strokeDasharray={edge.type === 'shared_platform' ? '4 3' : undefined}
                       markerEnd={edge.type === 'lineage_next' ? 'url(#ft-arrow-yellow)' : undefined}
-                      strokeOpacity={active ? 1 : 0.8}
+                      strokeOpacity={dimmed ? 0.2 : active ? 1 : 0.85}
                     />
                   );
                 })}
@@ -499,6 +752,10 @@ export default function FamilyTreePage() {
                 {treeLayout.engineBranches.map(({ edge, path }) => {
                   const active =
                     selectedNodeId === edge.source || selectedNodeId === edge.target;
+                  const dimmed =
+                    matchedNodeIds &&
+                    !matchedNodeIds.has(edge.source) &&
+                    !matchedNodeIds.has(edge.target);
                   return (
                     <path
                       key={edge.id}
@@ -506,7 +763,7 @@ export default function FamilyTreePage() {
                       fill="none"
                       stroke={active ? '#7EE2B8' : '#8AB4E1'}
                       strokeWidth={active ? 2.2 : 1.3}
-                      strokeOpacity={active ? 1 : 0.65}
+                      strokeOpacity={dimmed ? 0.2 : active ? 1 : 0.65}
                     />
                   );
                 })}
@@ -554,21 +811,46 @@ export default function FamilyTreePage() {
                 {/* Col 2: Uniform Chronological Vehicle Nodes */}
                 {treeLayout.carItems.map((item) => {
                   const isSelected = selectedNodeId === item.id;
+                  const isFocused = focusedNodeId === item.id;
+                  const isMatch = matchedNodeIds ? matchedNodeIds.has(item.id) : false;
+                  const dimmed = matchedNodeIds && !isMatch;
                   return (
                     <g
                       key={item.id}
                       role="button"
                       tabIndex={0}
-                      aria-label={`Inspect ${item.node.label}`}
-                      onClick={() => setSelectedNodeId(item.id)}
+                      aria-pressed={isSelected}
+                      aria-label={`Inspect ${item.node.label}${item.node.sublabel ? ` (${item.node.sublabel})` : ''}`}
+                      onClick={() => handleSelectNode(item.id)}
+                      onFocus={() => setFocusedNodeId(item.id)}
+                      onBlur={() => setFocusedNodeId((cur) => (cur === item.id ? '' : cur))}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setSelectedNodeId(item.id);
+                          handleSelectNode(item.id);
                         }
                       }}
-                      className="cursor-pointer focus:outline-none"
+                      opacity={dimmed ? 0.28 : 1}
+                      className="cursor-pointer focus-visible:outline-2 focus-visible:outline-bp-gold"
                     >
+                      <title>
+                        {item.node.label}
+                        {item.node.sublabel ? ` (${item.node.sublabel})` : ''}
+                        {item.node.years ? ` · ${formatYears(item.node.years)}` : ''}
+                      </title>
+                      {isFocused && (
+                        <rect
+                          x={item.x - 4}
+                          y={item.y - 4}
+                          width={item.w + 8}
+                          height={item.h + 8}
+                          rx="4"
+                          fill="none"
+                          stroke="#FFD23F"
+                          strokeWidth="2.5"
+                          strokeDasharray="4 2"
+                        />
+                      )}
                       <rect
                         x={item.x}
                         y={item.y}
@@ -576,10 +858,10 @@ export default function FamilyTreePage() {
                         height={item.h}
                         rx="2"
                         fill={isSelected ? '#14477A' : '#0F3A66'}
-                        stroke={isSelected ? '#FFD23F' : '#3D6A99'}
-                        strokeWidth={isSelected ? 2.2 : 1.2}
+                        stroke={isSelected || isMatch ? '#FFD23F' : '#5B8BBF'}
+                        strokeWidth={isSelected || isMatch ? 2.2 : 1.2}
                       />
-                      <circle cx={item.x} cy={item.cy} r="3" fill={isSelected ? '#FFD23F' : '#3D6A99'} />
+                      <circle cx={item.x} cy={item.cy} r="3" fill={isSelected ? '#FFD23F' : '#5B8BBF'} />
                       <text
                         x={item.x + 12}
                         y={item.y + 22}
@@ -606,22 +888,46 @@ export default function FamilyTreePage() {
                 {/* Col 3: Converging Engine Leaf Nodes */}
                 {treeLayout.engineItems.map((item) => {
                   const isSelected = selectedNodeId === item.id;
+                  const isFocused = focusedNodeId === item.id;
+                  const isMatch = matchedNodeIds ? matchedNodeIds.has(item.id) : false;
+                  const dimmed = matchedNodeIds && !isMatch;
                   const isShared = item.sharedCount >= 2;
                   return (
                     <g
                       key={item.id}
                       role="button"
                       tabIndex={0}
+                      aria-pressed={isSelected}
                       aria-label={`Inspect engine ${item.node.label}`}
-                      onClick={() => setSelectedNodeId(item.id)}
+                      onClick={() => handleSelectNode(item.id)}
+                      onFocus={() => setFocusedNodeId(item.id)}
+                      onBlur={() => setFocusedNodeId((cur) => (cur === item.id ? '' : cur))}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setSelectedNodeId(item.id);
+                          handleSelectNode(item.id);
                         }
                       }}
-                      className="cursor-pointer focus:outline-none"
+                      opacity={dimmed ? 0.28 : 1}
+                      className="cursor-pointer focus-visible:outline-2 focus-visible:outline-bp-gold"
                     >
+                      <title>
+                        {item.node.label}
+                        {item.node.sublabel ? ` — ${item.node.sublabel}` : ''}
+                      </title>
+                      {isFocused && (
+                        <rect
+                          x={item.x - 4}
+                          y={item.y - 4}
+                          width={item.w + 8}
+                          height={item.h + 8}
+                          rx="4"
+                          fill="none"
+                          stroke="#FFD23F"
+                          strokeWidth="2.5"
+                          strokeDasharray="4 2"
+                        />
+                      )}
                       <rect
                         x={item.x}
                         y={item.y}
@@ -629,8 +935,8 @@ export default function FamilyTreePage() {
                         height={item.h}
                         rx="2"
                         fill={isSelected ? '#14477A' : '#0F3A66'}
-                        stroke={isSelected ? '#FFD23F' : isShared ? '#7EE2B8' : '#3D6A99'}
-                        strokeWidth={isSelected ? 2.2 : isShared ? 1.8 : 1.2}
+                        stroke={isSelected || isMatch ? '#FFD23F' : isShared ? '#7EE2B8' : '#5B8BBF'}
+                        strokeWidth={isSelected || isMatch ? 2.2 : isShared ? 1.8 : 1.2}
                       />
                       <circle cx={item.x} cy={item.cy} r="3" fill={isShared ? '#7EE2B8' : '#8AB4E1'} />
                       <text
@@ -665,12 +971,12 @@ export default function FamilyTreePage() {
           {/* Right Node Inspector */}
           <aside
             aria-label="Selected node details"
-            className="lg:col-span-4 bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-5 space-y-4"
+            className="lg:col-span-4 bg-bp-panel border border-bp-line rounded-sm p-5 space-y-4"
           >
             {selectedNode ? (
               <>
-                <div className="space-y-1 border-b border-[#3D6A99] pb-4">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-telemetry uppercase tracking-wider text-[#7EE2B8]">
+                <div className="space-y-1 border-b border-bp-line pb-4">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-telemetry uppercase tracking-wider text-bp-mint">
                     {selectedNode.nodeType === 'engine' ? (
                       <>
                         <Cog className="w-3.5 h-3.5" aria-hidden="true" /> Verified Engine Node
@@ -681,22 +987,22 @@ export default function FamilyTreePage() {
                       </>
                     )}
                   </span>
-                  <h2 className="text-2xl font-bold uppercase text-[#F4F8FC]">
+                  <h2 className="text-2xl font-bold uppercase text-bp-ink">
                     {selectedNode.label}
                   </h2>
-                  <p className="text-xs font-mono-telemetry text-[#FFD23F]">
+                  <p className="text-xs font-mono-telemetry text-bp-gold">
                     {selectedNode.sublabel}
                     {selectedNode.years ? ` · ${formatYears(selectedNode.years)}` : ''}
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
-                  <p className="text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
+                  <p className="text-[11px] font-mono-telemetry uppercase tracking-wider text-bp-muted">
                     Direct Verified Connections ({connectedEdges.length})
                   </p>
 
                   {connectedEdges.length === 0 && (
-                    <p className="text-xs text-[#B7CCE3] bg-[#0B2F55] border border-[#3D6A99] rounded-sm p-3">
+                    <p className="text-xs text-bp-muted bg-bp-ground border border-bp-line rounded-sm p-3">
                       Battery-electric or standalone verified record with no linked ICE engine block.
                     </p>
                   )}
@@ -707,36 +1013,38 @@ export default function FamilyTreePage() {
                     const meta = EDGE_META[edge.type] || EDGE_META.uses_engine;
                     if (!other) return null;
 
+                    const directionLabel = getEdgeDirectionLabel(edge, selectedNode);
+
                     return (
                       <div
                         key={edge.id}
-                        className="p-3 rounded-sm bg-[#0B2F55] border border-[#3D6A99] space-y-1.5"
+                        className="p-3 rounded-sm bg-bp-ground border border-bp-line space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`text-[10px] font-mono-telemetry uppercase px-1.5 py-0.5 rounded-sm border ${meta.badgeClass}`}
                           >
-                            {edge.label}
+                            {directionLabel}
                           </span>
                           <button
                             type="button"
-                            onClick={() => setSelectedNodeId(other.id)}
-                            className="text-xs font-mono-telemetry text-[#FFD23F] hover:underline cursor-pointer"
+                            onClick={() => handleSelectNode(other.id)}
+                            className={`min-h-[44px] px-2 text-xs font-mono-telemetry text-bp-gold hover:underline cursor-pointer rounded-sm ${FOCUS_RING}`}
                           >
                             Focus node
                           </button>
                         </div>
-                        <p className="text-sm font-semibold text-[#F4F8FC]">
+                        <p className="text-sm font-semibold text-bp-ink">
                           {other.label}{' '}
-                          <span className="font-mono-telemetry text-xs text-[#B7CCE3]">
+                          <span className="font-mono-telemetry text-xs text-bp-muted">
                             ({other.sublabel})
                           </span>
                         </p>
-                        <p className="text-xs text-[#B7CCE3] leading-relaxed">{edge.evidence}</p>
+                        <p className="text-xs text-bp-muted leading-relaxed">{edge.evidence}</p>
                         {selectedNode.nodeType === 'vehicle' && other.nodeType === 'vehicle' && (
                           <Link
                             to={`/compare?cars=${encodeURIComponent(selectedNode.slug)},${encodeURIComponent(other.slug)}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-[#7EE2B8] hover:underline pt-1"
+                            className={`inline-flex items-center gap-1.5 min-h-[44px] text-xs font-mono-telemetry text-bp-mint hover:underline rounded-sm ${FOCUS_RING}`}
                           >
                             <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
                             Compare side-by-side
@@ -749,14 +1057,14 @@ export default function FamilyTreePage() {
 
                 <Link
                   to={selectedNode.path}
-                  className="w-full min-h-[44px] px-4 rounded-sm bg-[#14477A] border border-[#FFD23F] text-sm font-medium text-[#F4F8FC] inline-flex items-center justify-center gap-2 hover:bg-[#19548F] transition-colors"
+                  className={`w-full min-h-[44px] px-4 rounded-sm bg-bp-panel-elevated border border-bp-gold text-sm font-medium text-bp-ink inline-flex items-center justify-center gap-2 hover:bg-[#19548F] transition-colors ${FOCUS_RING}`}
                 >
                   <span>Open full verified dossier</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-bp-gold" aria-hidden="true" />
                 </Link>
               </>
             ) : (
-              <p className="text-sm text-[#B7CCE3]">Select a node in the tree to inspect its provenance.</p>
+              <p className="text-sm text-bp-muted">Select a node in the tree to inspect its provenance.</p>
             )}
           </aside>
         </div>
@@ -766,8 +1074,8 @@ export default function FamilyTreePage() {
       {!loading && data?.sharedEngineClusters?.length > 0 && (
         <section aria-label="Shared engine families" className="space-y-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
-            <h2 className="text-xl font-bold uppercase text-[#F4F8FC]">
+            <Layers className="w-4 h-4 text-bp-gold" aria-hidden="true" />
+            <h2 className="text-xl font-bold uppercase text-bp-ink">
               Shared Engine Applications
             </h2>
           </div>
@@ -776,22 +1084,22 @@ export default function FamilyTreePage() {
             {data.sharedEngineClusters.map((cluster) => (
               <div
                 key={cluster.engineCode}
-                className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 space-y-3"
+                className="bg-bp-panel border border-bp-line rounded-sm p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <Link
                       to={cluster.enginePath}
-                      className="font-mono-telemetry text-lg font-bold text-[#FFD23F] hover:underline"
+                      className={`font-mono-telemetry text-lg font-bold text-bp-gold hover:underline rounded-sm ${FOCUS_RING}`}
                     >
                       {cluster.engineCode}
                     </Link>
-                    <p className="text-xs text-[#B7CCE3]">{cluster.engineName}</p>
+                    <p className="text-xs text-bp-muted">{cluster.engineName}</p>
                   </div>
                   {cluster.vehicles.length >= 2 && (
                     <Link
                       to={`/compare?cars=${encodeURIComponent(cluster.vehicles[0].slug)},${encodeURIComponent(cluster.vehicles[1].slug)}`}
-                      className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#7EE2B8] text-xs font-mono-telemetry text-[#7EE2B8]"
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-sm bg-bp-ground border border-bp-line-control hover:border-bp-mint text-xs font-mono-telemetry text-bp-mint ${FOCUS_RING}`}
                     >
                       <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
                       Compare
@@ -804,10 +1112,12 @@ export default function FamilyTreePage() {
                     <Link
                       key={v.slug}
                       to={v.path}
-                      className="px-3 py-1.5 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] text-xs text-[#F4F8FC]"
+                      className={`inline-flex items-center min-h-[44px] px-3 rounded-sm bg-bp-ground border border-bp-line-control hover:border-bp-gold text-xs text-bp-ink ${FOCUS_RING}`}
                     >
-                      {v.label}{' '}
-                      <span className="font-mono-telemetry text-[#FFD23F]">({v.code})</span>
+                      <span>
+                        {v.label}{' '}
+                        <span className="font-mono-telemetry text-bp-gold">({v.code})</span>
+                      </span>
                     </Link>
                   ))}
                 </div>

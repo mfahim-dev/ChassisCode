@@ -9,6 +9,8 @@ import engineRoutes from './routes/engineRoutes.js';
 import compareRoutes from './routes/compareRoutes.js';
 import familyTreeRoutes from './routes/familyTreeRoutes.js';
 import correctionRoutes from './routes/correctionRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import garageRoutes from './routes/garageRoutes.js';
 import { resolveChassisCode } from './controllers/carController.js';
 import { validate } from './middleware/validate.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
@@ -40,6 +42,8 @@ export function createApp() {
   app.use('/api/compare', compareRoutes);
   app.use('/api/family-tree', familyTreeRoutes);
   app.use('/api/corrections', correctionRoutes);
+  app.use('/api/auth', authRoutes);
+  app.use('/api/garage', garageRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

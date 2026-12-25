@@ -18,6 +18,9 @@ import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import { useGsapReveal } from '../hooks/useGsapReveal.js';
 
 const PAGE_LIMIT = 24;
+const SKELETON_CARDS = Array.from({ length: 6 }, (_, i) => i);
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
 
 function formatProviderName(provider) {
   if (provider === 'nhtsa-vpic') return 'NHTSA vPIC';
@@ -70,6 +73,13 @@ export default function HomePage() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
+
+  const resultsRef = useRef(null);
+
+  useEffect(() => {
+    document.title = 'ChassisCode — Automotive Engineering Archive';
+  }, []);
 
   useEffect(() => {
     setSearchInput(q);
@@ -115,7 +125,7 @@ export default function HomePage() {
     return () => {
       active = false;
     };
-  }, [q, level, make, bodyType, powertrainType, page]);
+  }, [q, level, make, bodyType, powertrainType, page, retryCount]);
 
   function updateFilter(key, value) {
     const next = new URLSearchParams(searchParams);
@@ -137,6 +147,7 @@ export default function HomePage() {
       next.set('page', String(clamped));
     }
     setSearchParams(next);
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function handleSearchSubmit(e) {
@@ -173,28 +184,28 @@ export default function HomePage() {
     <div ref={containerRef} className="space-y-8">
       <section
         data-reveal="hero"
-        className="border-b border-[#3D6A99] pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+        className="border-b border-bp-line pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
       >
         <div className="space-y-3 max-w-2xl">
-          <p className="text-xs font-mono-telemetry uppercase tracking-widest text-[#FFD23F]">
-            Engineering Archive · Verified Specifications &amp; Connections
+          <p className="text-xs font-mono-telemetry uppercase tracking-widest text-bp-gold">
+            Engineering Archive · Verified Specifications &amp; Lineage
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold uppercase text-[#F4F8FC] leading-[1.05]">
-            Find any car, see how it connects, and meet the people who love it.
+          <h1 className="text-4xl sm:text-5xl font-bold uppercase text-bp-ink leading-[1.05]">
+            Source-verified chassis codes, specs, and model lineage.
           </h1>
-          <p className="text-[#B7CCE3] text-sm sm:text-base">
+          <p className="text-bp-muted text-sm sm:text-base">
             Every technical figure links to its original source, market context, and access date. Unverified figures
-            stay honestly marked as <span className="font-mono-telemetry text-[#F4F8FC]">Not verified</span>.
+            stay honestly marked as <span className="font-mono-telemetry text-bp-ink">Not verified</span>.
           </p>
         </div>
 
         <div className="shrink-0">
           <Link
             to="/compare?cars=toyota-corolla-e210,nissan-skyline-r34"
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-[#0F3A66] border border-[#FFD23F] text-sm font-mono-telemetry text-[#F4F8FC] hover:bg-[#14477A] transition-colors"
+            className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-bp-panel border border-bp-gold text-sm font-mono-telemetry text-bp-ink hover:bg-bp-panel-elevated transition-colors ${FOCUS_RING}`}
           >
-            <ArrowLeftRight className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
-            <span>Compare two vehicles</span>
+            <ArrowLeftRight className="w-4 h-4 text-bp-gold shrink-0" aria-hidden="true" />
+            <span>Compare Corolla E210 vs. Skyline R34</span>
           </Link>
         </div>
       </section>
@@ -203,7 +214,7 @@ export default function HomePage() {
       <section
         data-reveal="hero"
         aria-label="Search and filter vehicles"
-        className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 sm:p-5 space-y-4"
+        className="bg-bp-panel border border-bp-line rounded-sm p-4 sm:p-5 space-y-4"
       >
         <div className="flex flex-col lg:flex-row gap-3">
           <form onSubmit={handleSearchSubmit} className="flex-1 flex items-center gap-2" role="search">
@@ -212,7 +223,7 @@ export default function HomePage() {
             </label>
             <div className="relative flex-1">
               <Search
-                className="w-4 h-4 text-[#B7CCE3] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-bp-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -221,7 +232,7 @@ export default function HomePage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search make, model, or chassis code (e.g. bnr-34, corolla)"
-                className="w-full min-h-[44px] pl-9 pr-10 bg-[#0B2F55] border border-[#3D6A99] rounded-sm text-sm text-[#F4F8FC] placeholder:text-[#B7CCE3]"
+                className={`w-full min-h-[44px] pl-9 pr-12 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink placeholder:text-bp-muted ${FOCUS_RING}`}
               />
               {searchInput && (
                 <button
@@ -231,7 +242,7 @@ export default function HomePage() {
                     updateFilter('q', '');
                   }}
                   aria-label="Clear search"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
+                  className={`absolute right-0 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-bp-muted hover:text-bp-ink rounded-sm cursor-pointer ${FOCUS_RING}`}
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -253,14 +264,14 @@ export default function HomePage() {
                   type="button"
                   onClick={() => updateFilter('level', tab.value)}
                   aria-pressed={active}
-                  className={`min-h-[44px] px-3.5 rounded-sm border text-xs font-mono-telemetry transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 rounded-sm border text-xs font-mono-telemetry transition-colors cursor-pointer ${FOCUS_RING} ${
                     active
-                      ? 'bg-[#14477A] border-[#FFD23F] text-[#F4F8FC]'
-                      : 'bg-[#0B2F55] border-[#3D6A99] text-[#B7CCE3] hover:text-[#F4F8FC] hover:border-[#F4F8FC]'
+                      ? 'bg-bp-panel-elevated border-bp-gold text-bp-ink'
+                      : 'bg-bp-ground border-bp-line-control text-bp-muted hover:text-bp-ink hover:border-bp-ink'
                   }`}
                 >
                   {tab.label}{' '}
-                  <span className={active ? 'text-[#FFD23F]' : 'text-[#B7CCE3]'}>({tab.count})</span>
+                  <span className={active ? 'text-bp-gold' : 'text-bp-muted'}>({tab.count})</span>
                 </button>
               );
             })}
@@ -272,7 +283,7 @@ export default function HomePage() {
           <div>
             <label
               htmlFor="filter-make"
-              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3] mb-1"
+              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-bp-muted mb-1"
             >
               Make
             </label>
@@ -280,7 +291,7 @@ export default function HomePage() {
               id="filter-make"
               value={make}
               onChange={(e) => updateFilter('make', e.target.value)}
-              className="w-full min-h-[44px] px-3 bg-[#0B2F55] border border-[#3D6A99] rounded-sm text-sm text-[#F4F8FC]"
+              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
             >
               <option value="">All makes</option>
               {facets.makes.map((m) => (
@@ -294,7 +305,7 @@ export default function HomePage() {
           <div>
             <label
               htmlFor="filter-body-type"
-              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3] mb-1"
+              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-bp-muted mb-1"
             >
               Body Type
             </label>
@@ -302,7 +313,7 @@ export default function HomePage() {
               id="filter-body-type"
               value={bodyType}
               onChange={(e) => updateFilter('bodyType', e.target.value)}
-              className="w-full min-h-[44px] px-3 bg-[#0B2F55] border border-[#3D6A99] rounded-sm text-sm text-[#F4F8FC]"
+              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
             >
               <option value="">All body types</option>
               {facets.bodyTypes.map((bt) => (
@@ -316,7 +327,7 @@ export default function HomePage() {
           <div>
             <label
               htmlFor="filter-powertrain"
-              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-[#B7CCE3] mb-1"
+              className="block text-[11px] font-mono-telemetry uppercase tracking-wider text-bp-muted mb-1"
             >
               Powertrain
             </label>
@@ -324,7 +335,7 @@ export default function HomePage() {
               id="filter-powertrain"
               value={powertrainType}
               onChange={(e) => updateFilter('powertrainType', e.target.value)}
-              className="w-full min-h-[44px] px-3 bg-[#0B2F55] border border-[#3D6A99] rounded-sm text-sm text-[#F4F8FC]"
+              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
             >
               <option value="">All powertrains</option>
               {facets.powertrainTypes.map((pt) => (
@@ -339,9 +350,9 @@ export default function HomePage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="min-h-[44px] px-3.5 inline-flex items-center justify-center gap-2 rounded-sm bg-[#0B2F55] border border-[#3D6A99] hover:border-[#FFD23F] text-xs font-mono-telemetry text-[#F4F8FC] cursor-pointer"
+              className={`min-h-[44px] px-3.5 inline-flex items-center justify-center gap-2 rounded-sm bg-bp-ground border border-bp-line-control hover:border-bp-gold text-xs font-mono-telemetry text-bp-ink transition-colors cursor-pointer ${FOCUS_RING}`}
             >
-              <RotateCcw className="w-3.5 h-3.5 text-[#FFD23F]" aria-hidden="true" />
+              <RotateCcw className="w-3.5 h-3.5 text-bp-gold" aria-hidden="true" />
               <span>Reset filters</span>
             </button>
           )}
@@ -349,46 +360,100 @@ export default function HomePage() {
       </section>
 
       {/* Results Telemetry Strip */}
-      {!loading && !error && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-telemetry text-[#B7CCE3]">
-          <p>
-            {pagination.total === 0
-              ? '0 matching vehicles'
-              : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total} vehicles`}
-          </p>
-          {pagination.totalPages > 1 && (
+      <div
+        ref={resultsRef}
+        aria-live="polite"
+        className="scroll-mt-20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-telemetry text-bp-muted"
+      >
+        {!loading && !error && (
+          <>
             <p>
-              Page {pagination.page} of {pagination.totalPages}
+              {pagination.total === 0
+                ? '0 matching vehicles'
+                : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total} vehicles`}
             </p>
-          )}
-        </div>
-      )}
+            {pagination.totalPages > 1 && (
+              <p>
+                Page {pagination.page} of {pagination.totalPages}
+              </p>
+            )}
+          </>
+        )}
+      </div>
 
       {loading && (
-        <p className="text-sm font-mono-telemetry text-[#B7CCE3]" role="status">
-          Loading vehicles...
-        </p>
+        <section
+          aria-label="Loading vehicle catalog"
+          role="status"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <span className="sr-only">Loading vehicles...</span>
+          {SKELETON_CARDS.map((idx) => (
+            <div
+              key={idx}
+              aria-hidden="true"
+              className="bg-bp-panel border border-bp-line rounded-sm p-4 flex flex-col justify-between gap-4 animate-pulse"
+            >
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-2 flex-1">
+                    <div className="h-3 w-28 rounded-sm bg-bp-panel-elevated" />
+                    <div className="h-7 w-44 rounded-sm bg-bp-panel-elevated" />
+                    <div className="h-3 w-32 rounded-sm bg-bp-ground" />
+                  </div>
+                  <div className="h-9 w-16 rounded-sm bg-bp-ground border border-bp-line" />
+                </div>
+                <div className="aspect-[16/10] w-full rounded-sm bg-bp-ground border border-bp-line" />
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-bp-line">
+                  <div className="space-y-1.5">
+                    <div className="h-3 w-14 rounded-sm bg-bp-ground" />
+                    <div className="h-4 w-24 rounded-sm bg-bp-panel-elevated" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="h-3 w-16 rounded-sm bg-bp-ground" />
+                    <div className="h-4 w-24 rounded-sm bg-bp-panel-elevated" />
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-3 border-t border-bp-line">
+                <div className="h-4 w-20 rounded-sm bg-bp-ground" />
+                <div className="h-4 w-28 rounded-sm bg-bp-panel-elevated" />
+              </div>
+            </div>
+          ))}
+        </section>
       )}
 
       {error && (
-        <div className="p-4 rounded-sm border border-[#FF8A80] bg-[#0F3A66] text-sm text-[#F4F8FC]" role="alert">
-          {error}
+        <div
+          className="p-4 rounded-sm border border-[#FF8A80] bg-bp-panel text-sm text-bp-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          role="alert"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setRetryCount((c) => c + 1)}
+            className={`shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-sm bg-bp-ground border border-bp-line-control hover:border-bp-gold text-xs font-mono-telemetry text-bp-ink transition-colors cursor-pointer ${FOCUS_RING}`}
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-bp-gold" aria-hidden="true" />
+            <span>Retry</span>
+          </button>
         </div>
       )}
 
       {!loading && !error && cars.length === 0 && (
-        <div className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-8 text-center space-y-3">
-          <p className="text-xl font-display font-bold uppercase text-[#F4F8FC]">No matching vehicles found</p>
-          <p className="text-sm text-[#B7CCE3]">
+        <div className="bg-bp-panel border border-bp-line rounded-sm p-8 text-center space-y-3">
+          <p className="text-xl font-display font-bold uppercase text-bp-ink">No matching vehicles found</p>
+          <p className="text-sm text-bp-muted">
             Try a different make, model, or chassis code, or clear your active filters.
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetAllFilters}
-              className="mt-2 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-[#0B2F55] border border-[#FFD23F] text-sm font-medium text-[#F4F8FC] cursor-pointer"
+              className={`mt-2 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-sm bg-bp-ground border border-bp-gold text-sm font-medium text-bp-ink hover:bg-bp-panel-elevated transition-colors cursor-pointer ${FOCUS_RING}`}
             >
-              <RotateCcw className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+              <RotateCcw className="w-4 h-4 text-bp-gold" aria-hidden="true" />
               <span>Clear search &amp; filters</span>
             </button>
           )}
@@ -403,119 +468,64 @@ export default function HomePage() {
               car.years.end && car.years.end === car.years.start
                 ? `${car.years.start}`
                 : `${car.years.start}–${car.years.end || 'Present'}`;
+            const fullTitle = `${car.make} ${car.model}`;
             const powerSpec = car.specs?.power;
             const isVerified = car.level === 'verified';
+            const basicPhoto = car.photos?.[0] || null;
+            const hasDims = Boolean(car.specs?.lengthMm?.value);
             const powertrainLabel =
               car.powertrainType === 'EV'
                 ? 'Electric (No ICE)'
                 : car.engineCode || 'Not verified';
 
-            if (!isVerified) {
-              const basicPhoto = car.photos?.[0] || null;
-              const hasDims = Boolean(car.specs?.lengthMm?.value);
-              return (
-                <article
-                  key={car.slug}
-                  className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-3">
-                    {basicPhoto && (
-                      <LicensedPhoto
-                        photo={basicPhoto}
-                        imageHref={detailPath}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      />
-                    )}
-
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-mono-telemetry text-[#B7CCE3]">
-                          {yearLabel} · {car.bodyType}
-                        </p>
-                        <h2 className="text-2xl font-bold uppercase text-[#F4F8FC] mt-0.5 truncate">
-                          <Link to={detailPath} className="hover:text-[#FFD23F] transition-colors">
-                            {car.make} {car.model}
-                          </Link>
-                        </h2>
-                        <p className="text-xs text-[#B7CCE3] mt-0.5">{car.variant || car.generation}</p>
-                      </div>
-
-                      <span className="shrink-0 px-2 py-0.5 rounded-sm border border-[#3D6A99] bg-[#0B2F55] font-mono-telemetry text-[11px] text-[#B7CCE3]">
-                        {car.generation}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#3D6A99] text-xs">
-                      <div>
-                        <span className="text-[#B7CCE3] block">{hasDims ? 'Length' : 'Specs'}</span>
-                        <span className="font-mono-telemetry text-[#F4F8FC]">
-                          {hasDims
-                            ? `${car.specs.lengthMm.value.toLocaleString('en-US')} mm`
-                            : 'Not verified'}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-[#B7CCE3] block">Catalog Source</span>
-                        <span className="font-mono-telemetry text-[#F4F8FC]">
-                          {basicPhoto ? 'NHTSA + Wikidata' : formatProviderName(car.importSource?.provider)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-[#3D6A99]">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-[#FFD23F]">
-                      <Database className="w-3.5 h-3.5" aria-hidden="true" />
-                      {basicPhoto ? 'Basic · Enriched' : 'Basic'}
-                    </span>
-
-                    <Link
-                      to={detailPath}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-[#F4F8FC] hover:text-[#FFD23F] min-h-[44px] px-2 transition-colors"
-                    >
-                      <span>Inspect record</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#B7CCE3]" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            }
-
             return (
               <article
                 key={car.slug}
-                className="bg-[#0F3A66] border border-[#3D6A99] rounded-sm p-4 flex flex-col justify-between gap-4"
+                className="bg-bp-panel border border-bp-line hover:border-bp-line-control hover:bg-bp-panel-elevated/30 transition-colors rounded-sm p-4 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-4">
+                  {/* Unified Header */}
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-mono-telemetry text-[#B7CCE3]">
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono-telemetry text-bp-muted">
                         {yearLabel} · {car.bodyType}
                       </p>
-                      <h2 className="text-2xl font-bold uppercase text-[#F4F8FC] mt-0.5 leading-tight">
-                        <Link to={detailPath} className="hover:text-[#FFD23F] transition-colors">
-                          {car.make} {car.model}
+                      <h2
+                        title={fullTitle}
+                        className="text-2xl font-bold uppercase text-bp-ink mt-0.5 leading-tight break-words"
+                      >
+                        <Link
+                          to={detailPath}
+                          className={`hover:text-bp-gold transition-colors rounded-sm ${FOCUS_RING}`}
+                        >
+                          {fullTitle}
                         </Link>
                       </h2>
-                      <p className="text-xs text-[#B7CCE3] mt-0.5">{car.variant || car.generation}</p>
+                      <p className="text-xs text-bp-muted mt-0.5">{car.variant || car.generation}</p>
                     </div>
 
-                    {car.primaryChassisCode && (
+                    {isVerified && car.primaryChassisCode ? (
                       <Link
                         to={`/c/${car.primaryChassisCode.toLowerCase()}`}
-                        className="shrink-0 px-2.5 py-1 bg-[#0B2F55] border border-[#3D6A99] border-l-2 border-l-[#FFD23F] hover:border-[#FFD23F] rounded-sm font-mono-telemetry text-xs font-semibold text-[#F4F8FC]"
+                        className={`shrink-0 min-h-[44px] px-2.5 inline-flex items-center bg-bp-ground border border-bp-line-control border-l-2 border-l-bp-gold hover:border-bp-gold rounded-sm font-mono-telemetry text-xs font-semibold text-bp-ink transition-colors ${FOCUS_RING}`}
                         title={`Short link /c/${car.primaryChassisCode.toLowerCase()}`}
                       >
                         {car.primaryChassisCode}
                       </Link>
+                    ) : (
+                      <span className="shrink-0 px-2 py-1 rounded-sm border border-bp-line bg-bp-ground font-mono-telemetry text-[11px] text-bp-muted">
+                        {car.generation}
+                      </span>
                     )}
                   </div>
 
+                  {/* Unified 16:10 Media */}
                   <LicensedPhoto
-                    photo={car.photos?.[0]}
+                    photo={basicPhoto}
                     imageHref={detailPath}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     record={{
-                      title: `${car.make} ${car.model}`,
+                      title: fullTitle,
                       subtitle: car.variant || car.generation,
                       code: car.primaryChassisCode || car.generation,
                       yearLabel,
@@ -524,41 +534,72 @@ export default function HomePage() {
                     }}
                   />
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#3D6A99] text-xs">
-                    <div>
-                      <span className="text-[#B7CCE3] block">Output</span>
-                      <span className="font-mono-telemetry text-sm text-[#F4F8FC]">
-                        {powerSpec?.value !== null && powerSpec?.value !== undefined
-                          ? `${powerSpec.value} ${powerSpec.unit || ''}`.trim()
-                          : 'Not verified'}
-                      </span>
+                  {/* Unified Key Specs */}
+                  {isVerified ? (
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-bp-line text-xs">
+                      <div>
+                        <span className="text-bp-muted block">Output</span>
+                        <span className="font-mono-telemetry text-sm text-bp-ink">
+                          {powerSpec?.value !== null && powerSpec?.value !== undefined
+                            ? `${powerSpec.value} ${powerSpec.unit || ''}`.trim()
+                            : 'Not verified'}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-bp-muted block">Powertrain</span>
+                        <span className="font-mono-telemetry text-sm text-bp-ink inline-flex items-center gap-1">
+                          {car.powertrainType === 'EV' ? (
+                            <Zap className="w-3.5 h-3.5 text-bp-mint shrink-0" aria-hidden="true" />
+                          ) : (
+                            <Fuel className="w-3.5 h-3.5 text-bp-muted shrink-0" aria-hidden="true" />
+                          )}
+                          <span>{powertrainLabel}</span>
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[#B7CCE3] block">Powertrain</span>
-                      <span className="font-mono-telemetry text-sm text-[#F4F8FC] inline-flex items-center gap-1">
-                        {car.powertrainType === 'EV' ? (
-                          <Zap className="w-3.5 h-3.5 text-[#7EE2B8]" aria-hidden="true" />
-                        ) : (
-                          <Fuel className="w-3.5 h-3.5 text-[#B7CCE3]" aria-hidden="true" />
-                        )}
-                        {powertrainLabel}
-                      </span>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-bp-line text-xs">
+                      <div>
+                        <span className="text-bp-muted block">{hasDims ? 'Length' : 'Specs'}</span>
+                        <span className="font-mono-telemetry text-sm text-bp-ink">
+                          {hasDims
+                            ? `${car.specs.lengthMm.value.toLocaleString('en-US')} mm`
+                            : 'Not verified'}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-bp-muted block">Catalog Source</span>
+                        <span className="font-mono-telemetry text-sm text-bp-ink">
+                          {basicPhoto ? 'NHTSA + Wikidata' : formatProviderName(car.importSource?.provider)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#3D6A99]">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-[#7EE2B8]">
-                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    Verified
-                  </span>
+                {/* Unified Footer */}
+                <div className="flex items-center justify-between pt-3 border-t border-bp-line">
+                  {isVerified ? (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-bp-mint">
+                      <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      Verified
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono-telemetry text-bp-gold">
+                      <Database className="w-3.5 h-3.5" aria-hidden="true" />
+                      {basicPhoto ? 'Basic · Enriched' : 'Basic'}
+                    </span>
+                  )}
 
                   <Link
                     to={detailPath}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#F4F8FC] hover:text-[#FFD23F] min-h-[44px] px-2 transition-colors"
+                    className={`inline-flex items-center gap-1 text-sm font-medium text-bp-ink hover:text-bp-gold min-h-[44px] px-2 rounded-sm transition-colors ${FOCUS_RING}`}
                   >
-                    <span>Inspect dossier</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#FFD23F]" aria-hidden="true" />
+                    <span>{isVerified ? 'Inspect dossier' : 'Inspect record'}</span>
+                    <ArrowUpRight
+                      className={`w-4 h-4 ${isVerified ? 'text-bp-gold' : 'text-bp-muted'}`}
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </article>
@@ -571,13 +612,13 @@ export default function HomePage() {
       {!loading && !error && pagination.totalPages > 1 && (
         <nav
           aria-label="Pagination"
-          className="pt-4 border-t border-[#3D6A99] flex flex-wrap items-center justify-between gap-3"
+          className="pt-4 border-t border-bp-line flex flex-wrap items-center justify-between gap-3"
         >
           <button
             type="button"
             disabled={pagination.page <= 1}
             onClick={() => goToPage(pagination.page - 1)}
-            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] text-sm text-[#F4F8FC] hover:border-[#FFD23F] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className={`min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-sm bg-bp-panel border border-bp-line-control text-sm text-bp-ink hover:border-bp-gold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer ${FOCUS_RING}`}
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Previous</span>
@@ -588,7 +629,7 @@ export default function HomePage() {
               item === 'ellipsis' ? (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-2 text-xs font-mono-telemetry text-[#B7CCE3]"
+                  className="px-2 text-xs font-mono-telemetry text-bp-muted"
                   aria-hidden="true"
                 >
                   ...
@@ -599,10 +640,10 @@ export default function HomePage() {
                   type="button"
                   onClick={() => goToPage(item)}
                   aria-current={item === pagination.page ? 'page' : undefined}
-                  className={`min-h-[44px] min-w-[44px] px-2.5 rounded-sm border text-xs font-mono-telemetry cursor-pointer ${
+                  className={`min-h-[44px] min-w-[44px] px-2.5 rounded-sm border text-xs font-mono-telemetry transition-colors cursor-pointer ${FOCUS_RING} ${
                     item === pagination.page
-                      ? 'bg-[#14477A] border-[#FFD23F] text-[#F4F8FC] font-semibold'
-                      : 'bg-[#0F3A66] border-[#3D6A99] text-[#B7CCE3] hover:text-[#F4F8FC] hover:border-[#F4F8FC]'
+                      ? 'bg-bp-panel-elevated border-bp-gold text-bp-ink font-semibold'
+                      : 'bg-bp-panel border-bp-line-control text-bp-muted hover:text-bp-ink hover:border-bp-ink'
                   }`}
                 >
                   {item}
@@ -615,7 +656,7 @@ export default function HomePage() {
             type="button"
             disabled={pagination.page >= pagination.totalPages}
             onClick={() => goToPage(pagination.page + 1)}
-            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-sm bg-[#0F3A66] border border-[#3D6A99] text-sm text-[#F4F8FC] hover:border-[#FFD23F] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className={`min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-sm bg-bp-panel border border-bp-line-control text-sm text-bp-ink hover:border-bp-gold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer ${FOCUS_RING}`}
           >
             <span>Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />

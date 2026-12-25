@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei';
@@ -22,7 +22,13 @@ const _chainMat = new THREE.Matrix4();
 const _chainQuat = new THREE.Quaternion();
 const _chainScale = new THREE.Vector3(1, 1, 1);
 
-function CameraRig({ cameraPreset, controlsRef }) {
+const SCENE_BG_HEX = '#06182D';
+const SELECT_GLOW_COLOR = new THREE.Color('#FFD23F');
+const HOVER_GLOW_COLOR = new THREE.Color('#7EE2B8');
+const ZERO_GLOW_COLOR = new THREE.Color('#000000');
+const EXHAUST_HEAT_COLOR = new THREE.Color('#FF5200');
+
+function CameraRig({ cameraPreset, controlsRef, prefersReducedMotion }) {
   const { camera } = useThree();
 
   useEffect(() => {
@@ -30,11 +36,25 @@ function CameraRig({ cameraPreset, controlsRef }) {
     const [px, py, pz] = cameraPreset.position;
     const [tx, ty, tz] = cameraPreset.target;
 
+    gsap.killTweensOf(camera.position);
+    if (controlsRef.current) {
+      gsap.killTweensOf(controlsRef.current.target);
+    }
+
+    if (prefersReducedMotion) {
+      camera.position.set(px, py, pz);
+      if (controlsRef.current) {
+        controlsRef.current.target.set(tx, ty, tz);
+        controlsRef.current.update();
+      }
+      return;
+    }
+
     gsap.to(camera.position, {
       x: px,
       y: py,
       z: pz,
-      duration: 0.8,
+      duration: 0.75,
       ease: 'power2.out',
       overwrite: 'auto',
     });
@@ -44,13 +64,13 @@ function CameraRig({ cameraPreset, controlsRef }) {
         x: tx,
         y: ty,
         z: tz,
-        duration: 0.8,
+        duration: 0.75,
         ease: 'power2.out',
         overwrite: 'auto',
         onUpdate: () => controlsRef.current?.update(),
       });
     }
-  }, [cameraPreset, camera, controlsRef]);
+  }, [cameraPreset, camera, controlsRef, prefersReducedMotion]);
 
   return null;
 }
@@ -69,10 +89,35 @@ export default function InlineFourScene({
   visibility,
   cameraPreset,
   onTelemetryTick,
+  prefersReducedMotion = false,
 }) {
+  const { camera, gl } = useThree();
   const controlsRef = useRef(null);
-  const explodeProgress = useRef({ value: 0 });
+  const explodeProgress = useRef({ value: exploded ? 1 : 0 });
   const lastTelemetryTime = useRef(0);
+  const [hoveredPart, setHoveredPart] = useState(null);
+
+  // Refs synced for 60fps useFrame access without triggering material recreation
+  const selectedPartRef = useRef(selectedPart);
+  const hoveredPartRef = useRef(hoveredPart);
+  selectedPartRef.current = selectedPart;
+  hoveredPartRef.current = hoveredPart;
+
+  // Reset cursor cleanly on unmount
+  useEffect(() => {
+    const dom = gl.domElement;
+    dom.style.cursor = 'grab';
+    return () => {
+      dom.style.cursor = 'auto';
+    };
+  }, [gl]);
+
+  const handleOrbitStart = useCallback(() => {
+    gsap.killTweensOf(camera.position);
+    if (controlsRef.current) {
+      gsap.killTweensOf(controlsRef.current.target);
+    }
+  }, [camera]);
 
   const config = useMemo(() => getEngineConfig(cylindersCount), [cylindersCount]);
   const isV8 = config.layout === 'v8';
@@ -172,22 +217,42 @@ export default function InlineFourScene({
     };
   }, [fireMaterials]);
 
-  // Sleek Dark-Chrome / Billet-Steel PBR Materials (Zero Cartoonish Colors)
-  const materials = useMemo(() => {
-    const selGlow = (id) => (selectedPart === id ? '#FFD23F' : '#000000');
-    const selInt = (id) => (selectedPart === id ? 0.24 : 0);
+  // Subtle blueprint CAD datum floor grid
+  const datumGrid = useMemo(() => {
+    const grid = new THREE.GridHelper(18, 36, '#3D6A99', '#163B63');
+    const mats = Array.isArray(grid.material) ? grid.material : [grid.material];
+    mats.forEach((m) => {
+      m.transparent = true;
+      m.opacity = 0.26;
+      m.depthWrite = false;
+    });
+    return grid;
+  }, []);
 
-    return {
+  useEffect(() => {
+    return () => {
+      datumGrid.geometry.dispose();
+      if (Array.isArray(datumGrid.material)) {
+        datumGrid.material.forEach((m) => m.dispose());
+      } else {
+        datumGrid.material.dispose();
+      }
+    };
+  }, [datumGrid]);
+
+  // Sleek Dark-Chrome / Billet-Steel PBR Materials — allocated ONCE and mutated in place
+  const materials = useMemo(
+    () => ({
       blockGlass: new THREE.MeshPhysicalMaterial({
         color: '#0D2138',
         metalness: 0.2,
         roughness: 0.15,
-        transmission: xrayBlock ? 0.62 : 0.1,
+        transmission: 0.62,
         transparent: true,
-        opacity: xrayBlock ? 0.14 : 0.68,
-        emissive: selGlow('block'),
-        emissiveIntensity: selInt('block'),
-        depthWrite: !xrayBlock,
+        opacity: 0.14,
+        emissive: '#000000',
+        emissiveIntensity: 0,
+        depthWrite: false,
       }),
       linerGlass: new THREE.MeshPhysicalMaterial({
         color: '#9CB8D4',
@@ -207,8 +272,8 @@ export default function InlineFourScene({
         color: '#A9B4C0',
         metalness: 0.94,
         roughness: 0.18,
-        emissive: selGlow('piston'),
-        emissiveIntensity: selInt('piston'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       pistonGroove: new THREE.MeshStandardMaterial({
         color: '#252C34',
@@ -219,50 +284,50 @@ export default function InlineFourScene({
         color: '#7B8794',
         metalness: 0.95,
         roughness: 0.2,
-        emissive: selGlow('rod'),
-        emissiveIntensity: selInt('rod'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       darkSteel: new THREE.MeshStandardMaterial({
         color: '#3A434E',
         metalness: 0.94,
         roughness: 0.24,
-        emissive: selGlow('crankshaft'),
-        emissiveIntensity: selInt('crankshaft'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       chromeJournal: new THREE.MeshStandardMaterial({
         color: '#D8E0E8',
         metalness: 0.98,
         roughness: 0.1,
-        emissive: selGlow('crankshaft'),
-        emissiveIntensity: selInt('crankshaft'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       billetCam: new THREE.MeshStandardMaterial({
         color: '#B6C1CC',
         metalness: 0.96,
         roughness: 0.13,
-        emissive: selGlow('valvetrain'),
-        emissiveIntensity: selInt('valvetrain'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       camCap: new THREE.MeshStandardMaterial({
         color: '#47525E',
         metalness: 0.92,
         roughness: 0.24,
-        emissive: selGlow('valvetrain'),
-        emissiveIntensity: selInt('valvetrain'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       springSteel: new THREE.MeshStandardMaterial({
         color: '#C8D2DC',
         metalness: 0.95,
         roughness: 0.16,
-        emissive: selGlow('valvetrain'),
-        emissiveIntensity: selInt('valvetrain'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       chainSteel: new THREE.MeshStandardMaterial({
         color: '#5B6673',
         metalness: 0.94,
         roughness: 0.22,
-        emissive: selGlow('valvetrain'),
-        emissiveIntensity: selInt('valvetrain'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       ceramic: new THREE.MeshStandardMaterial({
         color: '#E8EEF5',
@@ -275,24 +340,58 @@ export default function InlineFourScene({
         roughness: 0.26,
         transparent: true,
         opacity: 0.88,
-        emissive: selGlow('manifolds'),
-        emissiveIntensity: selInt('manifolds'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
       exhaustAlloy: new THREE.MeshStandardMaterial({
         color: '#5A4A3F',
         metalness: 0.88,
         roughness: 0.28,
-        emissive: selGlow('manifolds'),
-        emissiveIntensity: selInt('manifolds'),
+        emissive: '#000000',
+        emissiveIntensity: 0,
       }),
-    };
-  }, [selectedPart, xrayBlock]);
+    }),
+    []
+  );
 
   useEffect(() => {
     return () => {
       Object.values(materials).forEach((m) => m.dispose());
     };
   }, [materials]);
+
+  // Update material highlights & X-Ray properties in place (zero shader recompilation / stutter)
+  useEffect(() => {
+    const applyHighlight = (mat, partId) => {
+      if (selectedPart === partId) {
+        mat.emissive.copy(SELECT_GLOW_COLOR);
+        mat.emissiveIntensity = 0.24;
+      } else if (hoveredPart === partId) {
+        mat.emissive.copy(HOVER_GLOW_COLOR);
+        mat.emissiveIntensity = 0.1;
+      } else {
+        mat.emissive.copy(ZERO_GLOW_COLOR);
+        mat.emissiveIntensity = 0;
+      }
+    };
+
+    materials.blockGlass.transmission = xrayBlock ? 0.62 : 0.1;
+    materials.blockGlass.opacity = xrayBlock ? 0.14 : 0.68;
+    materials.blockGlass.depthWrite = !xrayBlock;
+    applyHighlight(materials.blockGlass, 'block');
+    materials.blockGlass.needsUpdate = true;
+
+    applyHighlight(materials.piston, 'piston');
+    applyHighlight(materials.rod, 'rod');
+    applyHighlight(materials.darkSteel, 'crankshaft');
+    applyHighlight(materials.chromeJournal, 'crankshaft');
+    applyHighlight(materials.billetCam, 'valvetrain');
+    applyHighlight(materials.camCap, 'valvetrain');
+    applyHighlight(materials.springSteel, 'valvetrain');
+    applyHighlight(materials.chainSteel, 'valvetrain');
+    applyHighlight(materials.intakeAlloy, 'manifolds');
+    applyHighlight(materials.exhaustAlloy, 'manifolds');
+  }, [materials, selectedPart, hoveredPart, xrayBlock]);
 
   // Refs for animated sub-assemblies
   const crankGroupRef = useRef(null);
@@ -317,15 +416,21 @@ export default function InlineFourScene({
   const intakePulseRefs = useRef([]);
   const exhaustRunnerMatRefs = useRef([]);
 
-  // Smooth GSAP exploded-view animation
+  // Smooth GSAP exploded-view animation (snaps immediately when prefersReducedMotion is on)
   useEffect(() => {
+    gsap.killTweensOf(explodeProgress.current);
+    const target = exploded ? 1 : 0;
+    if (prefersReducedMotion) {
+      explodeProgress.current.value = target;
+      return;
+    }
     gsap.to(explodeProgress.current, {
-      value: exploded ? 1 : 0,
+      value: target,
       duration: 0.75,
       ease: 'power2.inOut',
       overwrite: 'auto',
     });
-  }, [exploded]);
+  }, [exploded, prefersReducedMotion]);
 
   const bankList = useMemo(
     () =>
@@ -397,6 +502,8 @@ export default function InlineFourScene({
     let hottestIntensity = 0;
     let hottestWorldPos = null;
     const valveAngleRad = (18 * Math.PI) / 180;
+    const isManifoldsSelected = selectedPartRef.current === 'manifolds';
+    const isManifoldsHovered = hoveredPartRef.current === 'manifolds';
 
     // Per-cylinder kinematics, canted valve actuation, GLSL turbulent fire & exhaust flow
     config.cylinders.forEach((cyl, idx) => {
@@ -535,11 +642,23 @@ export default function InlineFourScene({
         }
       }
 
-      // Warm thermal glow on exhaust header primary during exhaust pulse
+      // Warm thermal glow + selection/hover highlight on exhaust header primaries
       const exRunnerMat = exhaustRunnerMatRefs.current[idx];
       if (exRunnerMat) {
-        exRunnerMat.emissiveIntensity =
+        const heatIntensity =
           kin.stroke.id === 'exhaust' ? kin.exhaustValveLift * 1.15 : kin.powerIntensity * 0.35;
+        if (isManifoldsSelected && heatIntensity < 0.24) {
+          exRunnerMat.emissive.copy(SELECT_GLOW_COLOR);
+          exRunnerMat.emissiveIntensity = 0.26;
+        } else if (isManifoldsHovered && heatIntensity < 0.12) {
+          exRunnerMat.emissive.copy(HOVER_GLOW_COLOR);
+          exRunnerMat.emissiveIntensity = 0.12;
+        } else {
+          exRunnerMat.emissive.copy(EXHAUST_HEAT_COLOR);
+          exRunnerMat.emissiveIntensity = isManifoldsSelected
+            ? Math.max(heatIntensity, 0.28)
+            : heatIntensity;
+        }
       }
     });
 
@@ -564,10 +683,22 @@ export default function InlineFourScene({
     }
   });
 
-  function handlePartClick(partId) {
-    return (e) => {
-      e.stopPropagation();
-      onSelectPart(partId);
+  function partPointerProps(partId) {
+    return {
+      onClick: (e) => {
+        e.stopPropagation();
+        onSelectPart(partId);
+      },
+      onPointerOver: (e) => {
+        e.stopPropagation();
+        setHoveredPart(partId);
+        gl.domElement.style.cursor = 'pointer';
+      },
+      onPointerOut: (e) => {
+        e.stopPropagation();
+        setHoveredPart((prev) => (prev === partId ? null : prev));
+        gl.domElement.style.cursor = 'grab';
+      },
     };
   }
 
@@ -578,8 +709,8 @@ export default function InlineFourScene({
 
   return (
     <>
-      <color attach="background" args={['#030812']} />
-      <fog attach="fog" args={['#030812', 14, 30]} />
+      <color attach="background" args={[SCENE_BG_HEX]} />
+      <fog attach="fog" args={[SCENE_BG_HEX, 15, 32]} />
 
       {/* High-Contrast Dark-Chrome Studio Softbox Reflections */}
       <Environment resolution={256} frames={1}>
@@ -591,28 +722,40 @@ export default function InlineFourScene({
       </Environment>
 
       {/* Sculpted Studio Key + Rim Lighting */}
-      <ambientLight intensity={0.22} color="#B8D0EB" />
+      <ambientLight intensity={0.25} color="#B8D0EB" />
       <directionalLight position={[5, 9, 6]} intensity={1.8} color="#FFFFFF" />
       <directionalLight position={[-6, 3, -5]} intensity={0.85} color="#7DA8D8" />
 
       {/* Dynamic Fire Reflection Point Light */}
       <pointLight ref={combustionLightRef} color="#FF6A00" intensity={0} distance={5.2} decay={1.8} />
 
-      <CameraRig cameraPreset={cameraPreset} controlsRef={controlsRef} />
+      <CameraRig
+        cameraPreset={cameraPreset}
+        controlsRef={controlsRef}
+        prefersReducedMotion={prefersReducedMotion}
+      />
       <OrbitControls
         ref={controlsRef}
         enableDamping
         dampingFactor={0.07}
         minDistance={2.5}
         maxDistance={16}
+        maxPolarAngle={Math.PI * 0.5}
         target={[0, 0.3, 0]}
+        onStart={handleOrbitStart}
       />
 
-      <ContactShadows position={[0, -2.14, 0]} opacity={0.65} scale={14} blur={2.0} far={6} color="#000000" />
+      {/* Subtle Blueprint CAD Datum Grid + Contact Shadow Plane */}
+      <primitive object={datumGrid} position={[0, -2.13, 0]} />
+      <ContactShadows position={[0, -2.14, 0]} opacity={0.55} scale={14} blur={2.0} far={6} color="#020B18" />
 
       {/* 05: Billet Counterweighted Crankshaft, Toothed Crank Sprocket & Flywheel */}
       {visibility.crankshaft && (
-        <group ref={crankAssemblyRef} position={[0, dims.crankCenterY, 0]} onClick={handlePartClick('crankshaft')}>
+        <group
+          ref={crankAssemblyRef}
+          position={[0, dims.crankCenterY, 0]}
+          {...partPointerProps('crankshaft')}
+        >
           <group ref={crankGroupRef}>
             {/* Polished Main Shaft */}
             <mesh rotation={[0, 0, Math.PI / 2]} material={materials.chromeJournal}>
@@ -668,7 +811,7 @@ export default function InlineFourScene({
             args={[undefined, undefined, CHAIN_LINKS_PER_BANK]}
             position={[frontX, dims.crankCenterY, 0]}
             material={materials.chainSteel}
-            onClick={handlePartClick('valvetrain')}
+            {...partPointerProps('valvetrain')}
           >
             <boxGeometry args={[0.075, 0.055, 0.06]} />
           </instancedMesh>
@@ -691,7 +834,7 @@ export default function InlineFourScene({
               <mesh
                 position={[0, blockMidY, 0]}
                 material={materials.blockGlass}
-                onClick={handlePartClick('block')}
+                {...partPointerProps('block')}
               >
                 <boxGeometry args={[dims.blockLen, blockHeight, dims.boreR * 2.62]} />
               </mesh>
@@ -701,7 +844,11 @@ export default function InlineFourScene({
             {bankCylinders.map((cyl) => {
               const cylX = dims.throwX[cyl.throwIndex] + (isV8 ? cyl.bank * 0.085 : 0);
               return (
-                <group key={`sleeve-${cyl.number}`} position={[cylX, blockMidY, 0]} onClick={handlePartClick('block')}>
+                <group
+                  key={`sleeve-${cyl.number}`}
+                  position={[cylX, blockMidY, 0]}
+                  {...partPointerProps('block')}
+                >
                   <mesh material={materials.linerGlass}>
                     <cylinderGeometry args={[dims.boreR + 0.014, dims.boreR + 0.014, blockHeight, 32, 1, true]} />
                   </mesh>
@@ -792,7 +939,7 @@ export default function InlineFourScene({
                         pistonRefs.current[idx] = el;
                       }}
                       position={[cylX, dims.tdcLocalY, 0]}
-                      onClick={handlePartClick('piston')}
+                      {...partPointerProps('piston')}
                     >
                       <mesh position={[0, 0.11, 0]} material={materials.piston}>
                         <cylinderGeometry args={[dims.boreR * 0.955, dims.boreR * 0.955, 0.22, 32]} />
@@ -820,7 +967,7 @@ export default function InlineFourScene({
                         rodRefs.current[idx] = el;
                       }}
                       position={[cylX, dims.rodLen / 2, 0]}
-                      onClick={handlePartClick('rod')}
+                      {...partPointerProps('rod')}
                     >
                       <mesh material={materials.rod}>
                         <boxGeometry args={[0.085, dims.rodLen * 0.88, 0.125]} />
@@ -851,7 +998,7 @@ export default function InlineFourScene({
                 ref={(el) => {
                   bankHeadRefs.current[bIdx] = el;
                 }}
-                onClick={handlePartClick('valvetrain')}
+                {...partPointerProps('valvetrain')}
               >
                 {/* Intake Camshaft (+Z) with Toothed Cam Gear & Egg Lobes */}
                 <group
@@ -1026,7 +1173,7 @@ export default function InlineFourScene({
                   ref={(el) => {
                     bankIntakeManifoldRefs.current[bIdx] = el;
                   }}
-                  onClick={handlePartClick('manifolds')}
+                  {...partPointerProps('manifolds')}
                 >
                   <mesh
                     position={[0, dims.deckLocalY + 0.22, dims.boreR + 0.64]}
@@ -1052,7 +1199,7 @@ export default function InlineFourScene({
                   ref={(el) => {
                     bankExhaustManifoldRefs.current[bIdx] = el;
                   }}
-                  onClick={handlePartClick('manifolds')}
+                  {...partPointerProps('manifolds')}
                 >
                   <mesh
                     position={[0, dims.deckLocalY - 0.2, -(dims.boreR + 0.74)]}

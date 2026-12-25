@@ -1,10 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ExternalLink, FileCheck2, X } from 'lucide-react';
 
 const TYPE_STYLES = {
-  official: 'border-[#7EE2B8]/50 text-[#7EE2B8] bg-[#7EE2B8]/10',
-  published: 'border-[#FFD23F]/50 text-[#FFD23F] bg-[#FFD23F]/10',
-  community: 'border-[#B7CCE3]/50 text-[#F4F8FC] bg-[#14477A]',
+  official: 'border-bp-mint/50 text-bp-mint bg-bp-mint/10',
+  published: 'border-bp-gold/50 text-bp-gold bg-bp-gold/10',
+  community: 'border-bp-muted/50 text-bp-ink bg-bp-panel-elevated',
 };
 
 const TYPE_LABELS = {
@@ -13,21 +13,40 @@ const TYPE_LABELS = {
   community: 'Community',
 };
 
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
+
 export default function SourceBadge({ field, source, fieldLabel }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const containerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  const closePanel = useCallback((restoreFocus = false) => {
+    setOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => {
+        triggerRef.current?.focus();
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
 
+    closeButtonRef.current?.focus();
+
     function handleKeyDown(e) {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePanel(true);
+      }
     }
 
     function handleClickOutside(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setOpen(false);
+        closePanel(false);
       }
     }
 
@@ -37,7 +56,7 @@ export default function SourceBadge({ field, source, fieldLabel }) {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [open]);
+  }, [open, closePanel]);
 
   if (!field || field.value === null || field.value === undefined) {
     return null;
@@ -50,71 +69,90 @@ export default function SourceBadge({ field, source, fieldLabel }) {
   return (
     <div ref={containerRef} className="relative inline-block">
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => (open ? closePanel(true) : setOpen(true))}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={`View ${badgeLabel} source for ${fieldLabel}`}
-        className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-sm border text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer transition-colors hover:border-[#F4F8FC] ${badgeStyle}`}
+        className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-sm border text-xs font-mono-telemetry uppercase tracking-wider cursor-pointer transition-colors hover:border-bp-ink ${badgeStyle} ${FOCUS_RING}`}
       >
         <FileCheck2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{badgeLabel}</span>
       </button>
 
       {open && (
-        <div
-          id={panelId}
-          role="dialog"
-          aria-label={`Source details for ${fieldLabel}`}
-          className="mt-2 sm:absolute sm:right-0 sm:top-full sm:w-80 z-20 p-4 rounded-sm bg-[#14477A] border border-[#3D6A99] shadow-xl text-left"
-        >
-          <div className="flex items-start justify-between gap-3 mb-2">
-            <p className="text-xs font-mono-telemetry uppercase tracking-wider text-[#B7CCE3]">
-              Source Provenance
-            </p>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close source details"
-              className="p-1 text-[#B7CCE3] hover:text-[#F4F8FC] cursor-pointer"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          {source ? (
-            <div className="space-y-2 text-xs">
-              <p className="text-sm font-medium text-[#F4F8FC] leading-snug">{source.title}</p>
-              <p className="text-[#B7CCE3]">{source.publisher}</p>
-
-              <div className="flex flex-wrap gap-2 pt-1 font-mono-telemetry">
-                <span className={`px-2 py-0.5 rounded-sm border ${badgeStyle}`}>{badgeLabel}</span>
-                {field.market && (
-                  <span className="px-2 py-0.5 rounded-sm border border-[#3D6A99] bg-[#0F3A66] text-[#F4F8FC]">
-                    Market: {field.market}
-                  </span>
-                )}
-                <span className="px-2 py-0.5 rounded-sm border border-[#3D6A99] bg-[#0F3A66] text-[#B7CCE3]">
-                  Accessed {source.dateAccessed}
-                </span>
-              </div>
-
-              {field.notes && <p className="text-[#B7CCE3] pt-1 border-t border-[#3D6A99]">{field.notes}</p>}
-
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 text-[#F4F8FC] underline decoration-[#FFD23F] underline-offset-4 hover:text-white break-all"
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-bp-ground/70 backdrop-blur-[1px] sm:hidden"
+            aria-hidden="true"
+            onClick={() => closePanel(true)}
+          />
+          <div
+            id={panelId}
+            role="dialog"
+            aria-label={`Source details for ${fieldLabel}`}
+            className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 p-4 rounded-sm bg-bp-panel-elevated border border-bp-line-control shadow-xl text-left transition-all duration-150"
+          >
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <p className="text-xs font-mono-telemetry uppercase tracking-wider text-bp-muted">
+                Source Provenance
+              </p>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => closePanel(true)}
+                aria-label="Close source details"
+                className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 -my-2 rounded-sm text-bp-muted hover:text-bp-ink cursor-pointer transition-colors ${FOCUS_RING}`}
               >
-                <span>Open original source</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </a>
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
-          ) : (
-            <p className="text-xs text-[#B7CCE3]">Source metadata unavailable for ID: {field.sourceId}</p>
-          )}
-        </div>
+
+            {source ? (
+              <div className="space-y-2 text-xs">
+                <p className="text-sm font-medium text-bp-ink leading-snug">{source.title}</p>
+                {source.publisher && <p className="text-bp-muted">{source.publisher}</p>}
+
+                <div className="flex flex-wrap gap-2 pt-1 font-mono-telemetry">
+                  <span className={`px-2 py-0.5 rounded-sm border ${badgeStyle}`}>{badgeLabel}</span>
+                  {field.market && (
+                    <span className="px-2 py-0.5 rounded-sm border border-bp-line bg-bp-panel text-bp-ink">
+                      Market: {field.market}
+                    </span>
+                  )}
+                  {source.dateAccessed && (
+                    <span className="px-2 py-0.5 rounded-sm border border-bp-line bg-bp-panel text-bp-muted">
+                      Accessed {source.dateAccessed}
+                    </span>
+                  )}
+                </div>
+
+                {field.notes && (
+                  <p className="text-bp-muted pt-2 border-t border-bp-line leading-relaxed">
+                    {field.notes}
+                  </p>
+                )}
+
+                {source.url && (
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-2 inline-flex items-center gap-1.5 py-1 text-bp-ink underline decoration-bp-gold underline-offset-4 hover:text-white break-all rounded-sm ${FOCUS_RING}`}
+                  >
+                    <span>Open original source</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-bp-muted">
+                Source metadata unavailable{field.sourceId ? ` for ID: ${field.sourceId}` : ''}.
+              </p>
+            )}
+          </div>
+        </>
       )}
     </div>
   );

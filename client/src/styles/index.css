@@ -1,10 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bp-ground: #0B2F55;
+  --color-bp-panel: #0F3A66;
+  --color-bp-panel-elevated: #14477A;
+  --color-bp-line: #3D6A99;
+  --color-bp-line-control: #5B8BBF;
+  --color-bp-ink: #F4F8FC;
+  --color-bp-muted: #B7CCE3;
+  --color-bp-gold: #FFD23F;
+  --color-bp-mint: #7EE2B8;
+}
+
 :root {
+  color-scheme: dark;
   --bp-ground: #0B2F55;
   --bp-panel: #0F3A66;
   --bp-elevated: #14477A;
   --bp-line: #3D6A99;
+  --bp-line-control: #5B8BBF;
   --bp-ink: #F4F8FC;
   --bp-ink-secondary: #B7CCE3;
   --bp-yellow: #FFD23F;
@@ -19,7 +33,7 @@
     color: var(--bp-ink);
     font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 

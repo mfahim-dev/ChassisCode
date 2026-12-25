@@ -2,7 +2,7 @@
 
 **Document purpose:** This is the expanded project source of truth for product direction, design, data integrity, architecture, feature scope, implementation order, and working rules. It expands the original `agent.md` blueprint while retaining its core principles.
 
-**Project status:** Active implementation (Phases 0–6 complete; see **Section 21 — Live Implementation Status & New-Chat Handoff** at the bottom of this file for exact repo state, catalog counts, and next planned phase). Audit the actual source code before changing implementation.
+**Project status:** Active implementation (Phases 0–7 complete; see **Section 21 — Live Implementation Status & New-Chat Handoff** at the bottom of this file for exact repo state, catalog counts, and next planned phase). Audit the actual source code before changing implementation.
 
 ---
 
@@ -828,7 +828,7 @@ Heavy 3D bundles must stay code-split (`React.lazy`) to `/lab` (and optional her
 
 *Keep this section updated at the end of every completed phase so any new chat opened in this repository immediately knows the exact state.*
 
-- **Last updated:** 2026-12-25 (synced on `origin/main` through commit `5d97412`).
+- **Last updated:** 2026-12-26 (Phase 7 Accounts & My Garage implemented).
 - **Catalog & Data State:**
   - **996 vehicles** across **49+ automakers** (`60` hand-verified dossiers in `phase1Data.js`, `phase2VerifiedData.js`, `phase3IconsData.js` + `936` multi-year `2000–2026` NHTSA vPIC basic entries across 47 brands in `server/src/importers/snapshots/nhtsaBasicSnapshot.json`).
   - **381 Basic entries enriched** via Wikidata SPARQL (`CC0`, `server/src/importers/snapshots/wikidataEnrichmentSnapshot.json`) with licensed Wikimedia Commons photos (`441` total photographed vehicles), `189` verified millimeter dimension sets, and `75` curb weights (`src_wikidata_cc0`).
@@ -838,12 +838,13 @@ Heavy 3D bundles must stay code-split (`React.lazy`) to `/lab` (and optional her
   - **Phase 4:** `/compare` with unit-safe diffs, aligned Blueprint comparison table, shareable URLs, and **Verified Dimension Overlay** (`DimensionOverlay.jsx`, `dimensionOverlay.js` — Side `L × H` & Top Plan `L × W` proportional envelopes on `/compare` and `/cars/...`).
   - **Phase 5:** `/lab` lazy-loaded 3D **Engine Bench** (Three.js + R3F + Drei dark-chrome studio cutaway, `I1`/`I2`/`I3`/`I4`/`I6`/`90° V8`, `60–115 mm` bore & `55–115 mm` stroke up to `9.56 L`, GLSL turbulent combustion shader, toothed cam gears, animated roller timing chain, exploded view, component inspector, 2D CAD fallback).
   - **Phase 6:** `/family-tree` (3-column hierarchical Blueprint engineering tree: Root Brand → Chronological Generations → Converging Shared Engines, backed by `GET /api/family-tree`) and `/hub` (**Spot It** chassis/vehicle challenge + **Submit Sourced Spec** & transparent pending Moderation Queue backed by `GET/POST /api/corrections`).
+  - **UI/UX Overhaul (Effectiveness, Satisfaction & Efficiency):** Tailwind v4 `@theme` design tokens + WCAG-compliant control borders (`#5B8BBF`), `color-scheme: dark`, Skip-to-Main-Content, `/` quick chassis jump, 404 screen, CLS-free blueprint skeletons + Retry states across all pages, unified catalog cards, `SourceBadge` mobile sheet + focus management, grouped `CarPage` specs + click-to-copy + `mm/in` `DimensionOverlay`, shared WAI-ARIA `VehiclePicker`, `ComparePage` winner polarity + sticky matrix + inline swap, `FamilyTreePage` accessible SVG + non-overlapping lanes + URL deep-linking, `CommunityHubPage` picker + inline validation + Spot It shortcuts, and viewport-first tabbed `EngineBench3D` with in-place material mutation, WebGL context-loss recovery, lifted 2D/3D state, and keyboard shortcuts.
+  - **Phase 7:** `/garage` & `/garage/u/:username` (**Accounts & My Garage**): `User` + `GarageItem` models, zero-dep `node:crypto` `scrypt` password hashing + HMAC-SHA256 Bearer tokens (`server/src/utils/authToken.js`, `server/src/middleware/auth.js`), `POST /api/auth/register|login`, `GET /api/auth/me`, `PATCH /api/auth/me/privacy`, private-by-default `/api/garage` CRUD (`GET|POST|PATCH|DELETE`) with strict per-user ownership isolation, explicit opt-in `GET /api/garage/public/:username`, `AuthContext`, `GaragePage.jsx`, `PublicGaragePage.jsx`, and **Save to Garage** action on `CarPage.jsx`.
 - **Next Planned Phases:**
-  1. **Phase 7 — Accounts & My Garage (`/garage`):** `User` + `GarageItem` models, `node:crypto` `scrypt` auth + HMAC tokens (`0` new deps), `POST /api/auth/register|login`, `GET /api/auth/me`, private-by-default `/api/garage` CRUD + explicit opt-in `/garage/u/:username` public sharing, and Save-to-Garage button on `CarPage.jsx`.
-  2. **Animation Stack Phase B:** Ask before adding `motion` (React UI transitions) + `lenis` (smooth scrolling synced with GSAP `ScrollTrigger`).
-  3. **Phase 8 — Quality, SEO & Launch:** Meta tags/prerendering for public car & engine dossiers, full a11y/performance audit, deployment config.
+  1. **Animation Stack Phase B:** Ask before adding `motion` (React UI transitions) + `lenis` (smooth scrolling synced with GSAP `ScrollTrigger`).
+  2. **Phase 8 — Quality, SEO & Launch:** Meta tags/prerendering for public car & engine dossiers, full a11y/performance audit, deployment config.
 - **Verification Commands:**
-  - Server: `cd server && npm run lint && npm test` (18/18 Vitest tests passing)
+  - Server: `cd server && npm run lint && npm test` (24/24 Vitest tests passing)
   - Client: `cd client && node --test src/utils/*.test.js && npm run lint && npm run build` (8/8 unit tests passing)
   - Local dev: `cd server && USE_IN_MEMORY_DB=true npm run dev` (`:5000`) and `cd client && npm run dev` (`:5173`)
 

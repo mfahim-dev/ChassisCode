@@ -9,8 +9,8 @@
 const CANVAS = {
   width: 760,
   height: 320,
-  padLeft: 76,
-  padRight: 76,
+  padLeft: 92,
+  padRight: 92,
   padTop: 48,
   padBottom: 68,
 };

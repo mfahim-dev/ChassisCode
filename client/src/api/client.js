@@ -1,9 +1,15 @@
-async function fetchJson(url) {
-  const res = await fetch(url);
+async function fetchJson(url, options = {}) {
+  const { token, headers = {}, ...rest } = options;
+  const mergedHeaders = { ...headers };
+  if (token) {
+    mergedHeaders.Authorization = `Bearer ${token}`;
+  }
+  const res = await fetch(url, { ...rest, headers: mergedHeaders });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);
     err.status = res.status;
+    err.details = data.details;
     throw err;
   }
   return data;
@@ -47,16 +53,71 @@ export function getCorrections(limit = 20) {
 }
 
 export async function submitCorrection(payload) {
-  const res = await fetch('/api/corrections', {
+  return fetchJson('/api/corrections', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(data.error || `Submission failed (${res.status})`);
-    err.status = res.status;
-    throw err;
-  }
-  return data;
+}
+
+export function registerAccount(payload) {
+  return fetchJson('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function loginAccount(payload) {
+  return fetchJson('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function getCurrentUser(token) {
+  return fetchJson('/api/auth/me', { token });
+}
+
+export function updateGaragePrivacy(token, garagePublic) {
+  return fetchJson('/api/auth/me/privacy', {
+    method: 'PATCH',
+    token,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ garagePublic }),
+  });
+}
+
+export function getMyGarage(token) {
+  return fetchJson('/api/garage', { token });
+}
+
+export function addGarageItem(token, payload) {
+  return fetchJson('/api/garage', {
+    method: 'POST',
+    token,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateGarageItem(token, itemId, payload) {
+  return fetchJson(`/api/garage/${encodeURIComponent(itemId)}`, {
+    method: 'PATCH',
+    token,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteGarageItem(token, itemId) {
+  return fetchJson(`/api/garage/${encodeURIComponent(itemId)}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export function getPublicGarage(username) {
+  return fetchJson(`/api/garage/public/${encodeURIComponent(username)}`);
 }
