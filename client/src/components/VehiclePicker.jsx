@@ -180,7 +180,7 @@ export default function VehiclePicker({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className={`w-full min-h-[44px] pl-9 pr-12 bg-bp-ground border rounded-sm text-sm text-bp-ink placeholder:text-bp-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground ${
+          className={`w-full min-h-[44px] pl-9 pr-12 bg-bp-ground border rounded-md text-sm text-bp-ink placeholder:text-bp-muted/70 focus-visible:outline-none focus-visible:border-bp-gold focus-visible:shadow-[0_0_0_3px_rgba(255,59,48,0.18)] ${
             error ? 'border-[#FF8A80]' : 'border-bp-line-control'
           }`}
         />
@@ -209,7 +209,7 @@ export default function VehiclePicker({
           id={listboxId}
           role="listbox"
           aria-label={`${label} options`}
-          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-bp-panel-elevated border border-bp-line-control rounded-sm shadow-2xl max-h-72 overflow-y-auto divide-y divide-bp-line"
+          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-bp-panel border border-bp-line-control rounded-md shadow-2xl shadow-black/80 backdrop-blur-md max-h-72 overflow-y-auto divide-y divide-bp-line"
         >
           {searching && (
             <p className="px-3.5 py-3 text-xs font-mono-telemetry text-bp-muted" role="status">

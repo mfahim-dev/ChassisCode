@@ -24,6 +24,7 @@ import SourceBadge from '../components/SourceBadge.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import DimensionOverlay from '../components/DimensionOverlay.jsx';
 import { useGsapReveal } from '../hooks/useGsapReveal.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -125,17 +126,40 @@ export default function CarPage() {
     };
   }, [make, model, generation, retryCount]);
 
-  useEffect(() => {
-    const car = payload?.car;
-    if (car) {
-      document.title = `${car.make} ${car.model} ${car.generation} — ChassisCode`;
-    } else if (!loading) {
-      document.title = 'Vehicle Not Found — ChassisCode';
-    }
-    return () => {
-      document.title = 'ChassisCode';
-    };
-  }, [payload, loading]);
+  const metaCar = payload?.car;
+  const metaPhoto = (metaCar?.photos || []).find(
+    (p) => p && (!p.verificationStatus || p.verificationStatus === 'verified')
+  );
+  const metaJsonLd = metaCar
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Car',
+        name: `${metaCar.make} ${metaCar.model} ${metaCar.generation}`,
+        manufacturer: { '@type': 'Organization', name: metaCar.make },
+        model: metaCar.model,
+        bodyType: metaCar.bodyType,
+        ...(metaCar.years?.start ? { modelDate: String(metaCar.years.start) } : {}),
+        ...(metaPhoto?.url ? { image: metaPhoto.url } : {}),
+        ...(metaCar.drivetrain?.value ? { driveWheelConfiguration: metaCar.drivetrain.value } : {}),
+      }
+    : null;
+
+  usePageMeta({
+    title: metaCar
+      ? `${metaCar.make} ${metaCar.model} ${metaCar.generation}${metaCar.primaryChassisCode ? ` (${metaCar.primaryChassisCode})` : ''} — ChassisCode`
+      : loading
+        ? 'Loading Vehicle Dossier — ChassisCode'
+        : 'Vehicle Not Found — ChassisCode',
+    description: metaCar
+      ? `Source-verified specifications, chassis code${metaCar.primaryChassisCode ? ` (${metaCar.primaryChassisCode})` : ''}, dimensions, and engine links for the ${metaCar.make} ${metaCar.model} ${metaCar.generation}.`
+      : 'Inspect source-verified vehicle specifications and chassis codes on ChassisCode.',
+    canonicalPath: metaCar
+      ? `/cars/${metaCar.makeSlug}/${metaCar.modelSlug}/${metaCar.generationSlug}`
+      : '',
+    image: metaPhoto?.url || '',
+    type: 'article',
+    jsonLd: metaJsonLd,
+  });
 
   useEffect(() => {
     return () => {

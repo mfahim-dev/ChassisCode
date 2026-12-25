@@ -17,6 +17,7 @@ import {
   getInline4State,
 } from '../utils/engineKinematics.js';
 import { matchEnginePreset } from '../features/engine-bench/enginePartsData.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const EngineBench3D = lazy(() => import('../features/engine-bench/EngineBench3D.jsx'));
 
@@ -95,7 +96,7 @@ function EngineBench3DSkeleton() {
       <div className="xl:col-span-8 space-y-4">
         <div className="bg-bp-panel border border-bp-line rounded-sm p-3.5 space-y-3">
           <div className="h-5 w-64 rounded-sm bg-bp-panel-elevated" />
-          <div className="h-[430px] sm:h-[500px] rounded-sm bg-[#06182D] border border-bp-line flex items-center justify-center">
+          <div className="h-[430px] sm:h-[500px] rounded-sm bg-[#08090C] border border-bp-line flex items-center justify-center">
             <span className="text-xs font-mono-telemetry text-bp-muted">
               Loading 3D Engine Bench...
             </span>
@@ -140,6 +141,12 @@ function EngineBench3DSkeleton() {
 }
 
 export default function LabPage() {
+  usePageMeta({
+    title: '3D Engine Bench — ChassisCode',
+    description:
+      'Interactive educational 3D and 2D CAD engine bench with four-stroke cycle kinematics, bore and stroke controls, and live displacement calculation.',
+    canonicalPath: '/lab',
+  });
   const [searchParams] = useSearchParams();
   const initialPreset = useMemo(
     () => matchEnginePreset(searchParams.get('engine')),
@@ -255,8 +262,8 @@ export default function LabPage() {
     setSelectedPart('piston');
   }
 
-  function partStroke(partId, defaultColor = '#F4F8FC') {
-    return selectedPart === partId ? '#FFD23F' : defaultColor;
+  function partStroke(partId, defaultColor = '#F5F7FA') {
+    return selectedPart === partId ? '#FF3B30' : defaultColor;
   }
 
   function svgCalloutProps(partId, label) {
@@ -446,27 +453,27 @@ export default function LabPage() {
                   <defs>
                     {/* Technical viewport drafting grid (contained inside blueprint viewport only) */}
                     <pattern id="bp-cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#3D6A99" strokeOpacity="0.22" strokeWidth="0.7" />
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2E3444" strokeOpacity="0.22" strokeWidth="0.7" />
                     </pattern>
                     {/* Cast metal section hatching */}
                     <pattern id="bp-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="8" stroke="#3D6A99" strokeOpacity="0.55" strokeWidth="1.2" />
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="#2E3444" strokeOpacity="0.55" strokeWidth="1.2" />
                     </pattern>
                     {/* Combustion expansion radial gradient */}
                     <radialGradient id="bp-combustion" cx="50%" cy="20%" r="75%">
-                      <stop offset="0%" stopColor="#FFD23F" stopOpacity={0.9 * kin.powerIntensity} />
+                      <stop offset="0%" stopColor="#FF3B30" stopOpacity={0.9 * kin.powerIntensity} />
                       <stop offset="60%" stopColor="#F59E0B" stopOpacity={0.45 * kin.powerIntensity} />
-                      <stop offset="100%" stopColor="#0B2F55" stopOpacity="0" />
+                      <stop offset="100%" stopColor="#0A0B0E" stopOpacity="0" />
                     </radialGradient>
                   </defs>
 
                   <rect x="0" y="-12" width="460" height="522" fill="url(#bp-cad-grid)" />
 
                   {/* Corner registration ticks */}
-                  <path d="M12 12 V0 H24 M448 12 V0 H436 M12 486 V498 H24 M448 486 V498 H436" fill="none" stroke="#3D6A99" strokeWidth="1.2" />
+                  <path d="M12 12 V0 H24 M448 12 V0 H436 M12 486 V498 H24 M448 486 V498 H436" fill="none" stroke="#2E3444" strokeWidth="1.2" />
 
                   {/* Centerline datum */}
-                  <line x1={cx} y1="24" x2={cx} y2="486" stroke="#3D6A99" strokeWidth="1" strokeDasharray="6 4" strokeOpacity="0.65" />
+                  <line x1={cx} y1="24" x2={cx} y2="486" stroke="#2E3444" strokeWidth="1" strokeDasharray="6 4" strokeOpacity="0.65" />
 
                   {/* 02: Cylinder Block & Coolant Jackets */}
                   <g {...svgCalloutProps('block', 'Cylinder Block and Liner')}>
@@ -477,7 +484,7 @@ export default function LabPage() {
                       width="38"
                       height={linerBottomY - (deckY + blockShift)}
                       fill="url(#bp-hatch)"
-                      stroke={partStroke('block', '#3D6A99')}
+                      stroke={partStroke('block', '#2E3444')}
                       strokeWidth={selectedPart === 'block' ? 2.2 : 1.4}
                     />
                     <rect
@@ -486,7 +493,7 @@ export default function LabPage() {
                       width="38"
                       height={linerBottomY - (deckY + blockShift)}
                       fill="url(#bp-hatch)"
-                      stroke={partStroke('block', '#3D6A99')}
+                      stroke={partStroke('block', '#2E3444')}
                       strokeWidth={selectedPart === 'block' ? 2.2 : 1.4}
                     />
                     {/* Coolant jacket cavities */}
@@ -496,8 +503,8 @@ export default function LabPage() {
                       width="14"
                       height={Math.max(24, linerBottomY - (deckY + blockShift) - 36)}
                       rx="2"
-                      fill="#0B2F55"
-                      stroke="#3D6A99"
+                      fill="#0A0B0E"
+                      stroke="#2E3444"
                       strokeWidth="1"
                     />
                     <rect
@@ -506,13 +513,13 @@ export default function LabPage() {
                       width="14"
                       height={Math.max(24, linerBottomY - (deckY + blockShift) - 36)}
                       rx="2"
-                      fill="#0B2F55"
-                      stroke="#3D6A99"
+                      fill="#0A0B0E"
+                      stroke="#2E3444"
                       strokeWidth="1"
                     />
                     {/* Cylinder bore liner walls */}
-                    <line x1={cx - halfBore} y1={deckY + blockShift} x2={cx - halfBore} y2={linerBottomY} stroke={partStroke('block', '#F4F8FC')} strokeWidth="2.4" />
-                    <line x1={cx + halfBore} y1={deckY + blockShift} x2={cx + halfBore} y2={linerBottomY} stroke={partStroke('block', '#F4F8FC')} strokeWidth="2.4" />
+                    <line x1={cx - halfBore} y1={deckY + blockShift} x2={cx - halfBore} y2={linerBottomY} stroke={partStroke('block', '#F5F7FA')} strokeWidth="2.4" />
+                    <line x1={cx + halfBore} y1={deckY + blockShift} x2={cx + halfBore} y2={linerBottomY} stroke={partStroke('block', '#F5F7FA')} strokeWidth="2.4" />
                   </g>
 
                   {/* Combustion / Intake / Exhaust chamber gas visual */}
@@ -524,7 +531,7 @@ export default function LabPage() {
                           y={deckY + 1}
                           width={borePx - 3}
                           height={Math.max(0, pistonTopY - deckY - 1)}
-                          fill="#7EE2B8"
+                          fill="#22D3EE"
                           fillOpacity={0.14 + 0.16 * kin.intakeValveLift}
                         />
                       )}
@@ -534,7 +541,7 @@ export default function LabPage() {
                           y={deckY + 1}
                           width={borePx - 3}
                           height={Math.max(0, pistonTopY - deckY - 1)}
-                          fill="#7EE2B8"
+                          fill="#22D3EE"
                           fillOpacity={0.14 + 0.24 * (1 - kin.travelFraction)}
                         />
                       )}
@@ -553,7 +560,7 @@ export default function LabPage() {
                           y={deckY + 1}
                           width={borePx - 3}
                           height={Math.max(0, pistonTopY - deckY - 1)}
-                          fill="#B7CCE3"
+                          fill="#9CA6BA"
                           fillOpacity={0.12 + 0.14 * kin.exhaustValveLift}
                         />
                       )}
@@ -568,9 +575,9 @@ export default function LabPage() {
                       y={camY - 30}
                       width={borePx + 92}
                       height={valveSeatY - (camY - 30)}
-                      fill="#0F3A66"
+                      fill="#12141A"
                       fillOpacity="0.88"
-                      stroke={partStroke('valvetrain', '#3D6A99')}
+                      stroke={partStroke('valvetrain', '#2E3444')}
                       strokeWidth={selectedPart === 'valvetrain' ? 2.2 : 1.4}
                     />
 
@@ -578,7 +585,7 @@ export default function LabPage() {
                     <path
                       d={`M ${cx - halfBore - 46} ${valveSeatY - 30} H ${intakeValveX - 8} Q ${intakeValveX} ${valveSeatY - 30} ${intakeValveX} ${valveSeatY}`}
                       fill="none"
-                      stroke={kin.intakeValveLift > 0.05 ? '#7EE2B8' : '#3D6A99'}
+                      stroke={kin.intakeValveLift > 0.05 ? '#22D3EE' : '#2E3444'}
                       strokeWidth="12"
                       strokeOpacity="0.45"
                     />
@@ -586,7 +593,7 @@ export default function LabPage() {
                     <path
                       d={`M ${cx + halfBore + 46} ${valveSeatY - 30} H ${exhaustValveX + 8} Q ${exhaustValveX} ${valveSeatY - 30} ${exhaustValveX} ${valveSeatY}`}
                       fill="none"
-                      stroke={kin.exhaustValveLift > 0.05 ? '#FFD23F' : '#3D6A99'}
+                      stroke={kin.exhaustValveLift > 0.05 ? '#FF3B30' : '#2E3444'}
                       strokeWidth="12"
                       strokeOpacity="0.45"
                     />
@@ -595,13 +602,13 @@ export default function LabPage() {
                     <path
                       d={buildCoilSpringPath(intakeValveX, camY + 14 + intakeLiftPx, valveSeatY - 12, 11, 5)}
                       fill="none"
-                      stroke={partStroke('valvetrain', '#B7CCE3')}
+                      stroke={partStroke('valvetrain', '#9CA6BA')}
                       strokeWidth="1.5"
                     />
                     <path
                       d={buildCoilSpringPath(exhaustValveX, camY + 14 + exhaustLiftPx, valveSeatY - 12, 11, 5)}
                       fill="none"
-                      stroke={partStroke('valvetrain', '#B7CCE3')}
+                      stroke={partStroke('valvetrain', '#9CA6BA')}
                       strokeWidth="1.5"
                     />
 
@@ -611,13 +618,13 @@ export default function LabPage() {
                       y1={camY + 14 + intakeLiftPx}
                       x2={intakeValveX}
                       y2={valveSeatY + intakeLiftPx}
-                      stroke={partStroke('valvetrain', '#F4F8FC')}
+                      stroke={partStroke('valvetrain', '#F5F7FA')}
                       strokeWidth="3"
                     />
                     <path
                       d={`M ${intakeValveX - 13} ${valveSeatY + 2 + intakeLiftPx} L ${intakeValveX + 13} ${valveSeatY + 2 + intakeLiftPx} L ${intakeValveX + 4} ${valveSeatY - 3 + intakeLiftPx} L ${intakeValveX - 4} ${valveSeatY - 3 + intakeLiftPx} Z`}
-                      fill={kin.intakeValveLift > 0.05 ? '#7EE2B8' : '#F4F8FC'}
-                      stroke="#0B2F55"
+                      fill={kin.intakeValveLift > 0.05 ? '#22D3EE' : '#F5F7FA'}
+                      stroke="#0A0B0E"
                       strokeWidth="0.8"
                     />
 
@@ -627,13 +634,13 @@ export default function LabPage() {
                       y1={camY + 14 + exhaustLiftPx}
                       x2={exhaustValveX}
                       y2={valveSeatY + exhaustLiftPx}
-                      stroke={partStroke('valvetrain', '#F4F8FC')}
+                      stroke={partStroke('valvetrain', '#F5F7FA')}
                       strokeWidth="3"
                     />
                     <path
                       d={`M ${exhaustValveX - 13} ${valveSeatY + 2 + exhaustLiftPx} L ${exhaustValveX + 13} ${valveSeatY + 2 + exhaustLiftPx} L ${exhaustValveX + 4} ${valveSeatY - 3 + exhaustLiftPx} L ${exhaustValveX - 4} ${valveSeatY - 3 + exhaustLiftPx} Z`}
-                      fill={kin.exhaustValveLift > 0.05 ? '#FFD23F' : '#F4F8FC'}
-                      stroke="#0B2F55"
+                      fill={kin.exhaustValveLift > 0.05 ? '#FF3B30' : '#F5F7FA'}
+                      stroke="#0A0B0E"
                       strokeWidth="0.8"
                     />
 
@@ -641,34 +648,34 @@ export default function LabPage() {
                     <g transform={`translate(${intakeValveX}, ${camY}) rotate(${intakeCamDeg})`}>
                       <path
                         d="M -11 0 A 11 11 0 1 1 11 0 L 5 18 A 5 5 0 0 1 -5 18 Z"
-                        fill="#14477A"
-                        stroke={partStroke('valvetrain', '#F4F8FC')}
+                        fill="#1A1E28"
+                        stroke={partStroke('valvetrain', '#F5F7FA')}
                         strokeWidth="1.6"
                       />
-                      <circle cx="0" cy="0" r="4" fill="#FFD23F" />
+                      <circle cx="0" cy="0" r="4" fill="#FF3B30" />
                     </g>
 
                     {/* Exhaust camshaft + rotating cam lobe */}
                     <g transform={`translate(${exhaustValveX}, ${camY}) rotate(${exhaustCamDeg})`}>
                       <path
                         d="M -11 0 A 11 11 0 1 1 11 0 L 5 18 A 5 5 0 0 1 -5 18 Z"
-                        fill="#14477A"
-                        stroke={partStroke('valvetrain', '#F4F8FC')}
+                        fill="#1A1E28"
+                        stroke={partStroke('valvetrain', '#F5F7FA')}
                         strokeWidth="1.6"
                       />
-                      <circle cx="0" cy="0" r="4" fill="#FFD23F" />
+                      <circle cx="0" cy="0" r="4" fill="#FF3B30" />
                     </g>
 
                     {/* Central Spark Plug */}
-                    <rect x={cx - 5} y={camY - 22} width="10" height={valveSeatY - (camY - 22) - 4} fill="#F4F8FC" stroke="#0B2F55" strokeWidth="1" />
-                    <rect x={cx - 7} y={camY - 8} width="14" height="6" fill="#3D6A99" />
-                    <line x1={cx} y1={valveSeatY - 4} x2={cx} y2={valveSeatY + 4} stroke="#FFD23F" strokeWidth="2" />
+                    <rect x={cx - 5} y={camY - 22} width="10" height={valveSeatY - (camY - 22) - 4} fill="#F5F7FA" stroke="#0A0B0E" strokeWidth="1" />
+                    <rect x={cx - 7} y={camY - 8} width="14" height="6" fill="#2E3444" />
+                    <line x1={cx} y1={valveSeatY - 4} x2={cx} y2={valveSeatY + 4} stroke="#FF3B30" strokeWidth="2" />
                     {kin.sparkActive && !exploded && (
                       <g>
-                        <circle cx={cx} cy={valveSeatY + 7} r="9" fill="#FFD23F" fillOpacity="0.45" />
+                        <circle cx={cx} cy={valveSeatY + 7} r="9" fill="#FF3B30" fillOpacity="0.45" />
                         <path
                           d={`M ${cx - 6} ${valveSeatY + 5} L ${cx} ${valveSeatY + 12} L ${cx + 6} ${valveSeatY + 5} M ${cx - 4} ${valveSeatY + 11} L ${cx + 5} ${valveSeatY + 8}`}
-                          stroke="#FFD23F"
+                          stroke="#FF3B30"
                           strokeWidth="1.8"
                           fill="none"
                         />
@@ -676,10 +683,10 @@ export default function LabPage() {
                     )}
 
                     {/* Port labels */}
-                    <text x={cx - halfBore - 42} y={valveSeatY - 40} fill="#7EE2B8" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+                    <text x={cx - halfBore - 42} y={valveSeatY - 40} fill="#22D3EE" fontSize="9" fontFamily="IBM Plex Mono, monospace">
                       IN
                     </text>
-                    <text x={cx + halfBore + 26} y={valveSeatY - 40} fill="#FFD23F" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+                    <text x={cx + halfBore + 26} y={valveSeatY - 40} fill="#FF3B30" fontSize="9" fontFamily="IBM Plex Mono, monospace">
                       EX
                     </text>
                   </g>
@@ -692,7 +699,7 @@ export default function LabPage() {
                       cy={crankCenterY}
                       r={crankRadiusPx}
                       fill="none"
-                      stroke="#3D6A99"
+                      stroke="#2E3444"
                       strokeWidth="1.1"
                       strokeDasharray="4 4"
                     />
@@ -700,8 +707,8 @@ export default function LabPage() {
                     <g transform={`translate(${cx}, ${crankCenterY}) rotate(${kin.crankAngleDeg})`}>
                       <path
                         d={`M -18 0 A 18 18 0 0 1 18 0 L 28 ${Math.min(48, crankRadiusPx + 10)} A 34 34 0 0 1 -28 ${Math.min(48, crankRadiusPx + 10)} Z`}
-                        fill="#14477A"
-                        stroke={partStroke('crankshaft', '#3D6A99')}
+                        fill="#1A1E28"
+                        stroke={partStroke('crankshaft', '#2E3444')}
                         strokeWidth={selectedPart === 'crankshaft' ? 2.2 : 1.5}
                       />
                       <line
@@ -709,7 +716,7 @@ export default function LabPage() {
                         y1="0"
                         x2="0"
                         y2={-crankRadiusPx}
-                        stroke={partStroke('crankshaft', '#F4F8FC')}
+                        stroke={partStroke('crankshaft', '#F5F7FA')}
                         strokeWidth="10"
                         strokeLinecap="round"
                       />
@@ -719,11 +726,11 @@ export default function LabPage() {
                       cx={cx}
                       cy={crankCenterY}
                       r="11"
-                      fill="#0B2F55"
-                      stroke={partStroke('crankshaft', '#F4F8FC')}
+                      fill="#0A0B0E"
+                      stroke={partStroke('crankshaft', '#F5F7FA')}
                       strokeWidth="2.2"
                     />
-                    <circle cx={cx} cy={crankCenterY} r="3" fill="#FFD23F" />
+                    <circle cx={cx} cy={crankCenterY} r="3" fill="#FF3B30" />
                   </g>
 
                   {/* 04: Connecting Rod (H-Beam) */}
@@ -733,7 +740,7 @@ export default function LabPage() {
                       y1={basePistonPinY}
                       x2={crankPinX}
                       y2={crankPinY}
-                      stroke={partStroke('rod', '#F4F8FC')}
+                      stroke={partStroke('rod', '#F5F7FA')}
                       strokeWidth="12"
                       strokeLinecap="round"
                     />
@@ -742,7 +749,7 @@ export default function LabPage() {
                       y1={basePistonPinY}
                       x2={crankPinX}
                       y2={crankPinY}
-                      stroke="#0F3A66"
+                      stroke="#12141A"
                       strokeWidth="4.5"
                       strokeLinecap="round"
                     />
@@ -751,11 +758,11 @@ export default function LabPage() {
                       cx={crankPinX}
                       cy={crankPinY}
                       r="9.5"
-                      fill="#0F3A66"
-                      stroke={partStroke('rod', '#FFD23F')}
+                      fill="#12141A"
+                      stroke={partStroke('rod', '#FF3B30')}
                       strokeWidth="2"
                     />
-                    <circle cx={crankPinX} cy={crankPinY} r="3.5" fill="#F4F8FC" />
+                    <circle cx={crankPinX} cy={crankPinY} r="3.5" fill="#F5F7FA" />
                   </g>
 
                   {/* 03: Piston, Compression Rings & Wrist Pin */}
@@ -766,45 +773,45 @@ export default function LabPage() {
                       width={borePx - 6}
                       height={pistonCrownHeight + pistonSkirtHeight}
                       rx="2"
-                      fill="#14477A"
-                      stroke={partStroke('piston', '#F4F8FC')}
+                      fill="#1A1E28"
+                      stroke={partStroke('piston', '#F5F7FA')}
                       strokeWidth={selectedPart === 'piston' ? 2.4 : 1.8}
                     />
                     {/* 3 Piston Ring Grooves */}
-                    <line x1={cx - halfBore + 3} y1={pistonTopY + 6} x2={cx + halfBore - 3} y2={pistonTopY + 6} stroke="#FFD23F" strokeWidth="1.8" />
-                    <line x1={cx - halfBore + 3} y1={pistonTopY + 11} x2={cx + halfBore - 3} y2={pistonTopY + 11} stroke="#FFD23F" strokeWidth="1.5" />
-                    <line x1={cx - halfBore + 3} y1={pistonTopY + 16} x2={cx + halfBore - 3} y2={pistonTopY + 16} stroke="#B7CCE3" strokeWidth="1.4" />
+                    <line x1={cx - halfBore + 3} y1={pistonTopY + 6} x2={cx + halfBore - 3} y2={pistonTopY + 6} stroke="#FF3B30" strokeWidth="1.8" />
+                    <line x1={cx - halfBore + 3} y1={pistonTopY + 11} x2={cx + halfBore - 3} y2={pistonTopY + 11} stroke="#FF3B30" strokeWidth="1.5" />
+                    <line x1={cx - halfBore + 3} y1={pistonTopY + 16} x2={cx + halfBore - 3} y2={pistonTopY + 16} stroke="#9CA6BA" strokeWidth="1.4" />
                     {/* Wrist pin (gudgeon pin) */}
                     <circle
                       cx={cx}
                       cy={basePistonPinY}
                       r="8"
-                      fill="#0B2F55"
-                      stroke={partStroke('piston', '#FFD23F')}
+                      fill="#0A0B0E"
+                      stroke={partStroke('piston', '#FF3B30')}
                       strokeWidth="2"
                     />
                   </g>
 
                   {/* Precision CAD Dimension Callouts: Bore (B) & Stroke (S) */}
-                  <g fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#FFD23F">
+                  <g fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#FF3B30">
                     {/* Bore dimension bar across top */}
-                    <line x1={cx - halfBore} y1="10" x2={cx + halfBore} y2="10" stroke="#FFD23F" strokeWidth="1.1" />
-                    <line x1={cx - halfBore} y1="5" x2={cx - halfBore} y2="15" stroke="#FFD23F" strokeWidth="1.1" />
-                    <line x1={cx + halfBore} y1="5" x2={cx + halfBore} y2="15" stroke="#FFD23F" strokeWidth="1.1" />
+                    <line x1={cx - halfBore} y1="10" x2={cx + halfBore} y2="10" stroke="#FF3B30" strokeWidth="1.1" />
+                    <line x1={cx - halfBore} y1="5" x2={cx - halfBore} y2="15" stroke="#FF3B30" strokeWidth="1.1" />
+                    <line x1={cx + halfBore} y1="5" x2={cx + halfBore} y2="15" stroke="#FF3B30" strokeWidth="1.1" />
                     <text x={cx} y="2" textAnchor="middle">
                       BORE {boreMm.toFixed(1)} mm
                     </text>
 
                     {/* Stroke TDC -> BDC datum bar on right */}
-                    <line x1="382" y1={tdcPinY} x2="382" y2={bdcPinY} stroke="#7EE2B8" strokeWidth="1.2" />
-                    <line x1="376" y1={tdcPinY} x2="388" y2={tdcPinY} stroke="#7EE2B8" strokeWidth="1.2" />
-                    <line x1="376" y1={bdcPinY} x2="388" y2={bdcPinY} stroke="#7EE2B8" strokeWidth="1.2" />
-                    <text x="392" y={tdcPinY + 3} fill="#7EE2B8" fontSize="9">TDC</text>
-                    <text x="392" y={bdcPinY + 3} fill="#7EE2B8" fontSize="9">BDC</text>
+                    <line x1="382" y1={tdcPinY} x2="382" y2={bdcPinY} stroke="#22D3EE" strokeWidth="1.2" />
+                    <line x1="376" y1={tdcPinY} x2="388" y2={tdcPinY} stroke="#22D3EE" strokeWidth="1.2" />
+                    <line x1="376" y1={bdcPinY} x2="388" y2={bdcPinY} stroke="#22D3EE" strokeWidth="1.2" />
+                    <text x="392" y={tdcPinY + 3} fill="#22D3EE" fontSize="9">TDC</text>
+                    <text x="392" y={bdcPinY + 3} fill="#22D3EE" fontSize="9">BDC</text>
                     <text
                       x="390"
                       y={(tdcPinY + bdcPinY) / 2 + 3}
-                      fill="#F4F8FC"
+                      fill="#F5F7FA"
                       fontSize="9"
                     >
                       S={strokeMm.toFixed(1)}mm
@@ -828,7 +835,7 @@ export default function LabPage() {
                             y1={m.y}
                             x2={cx - halfBore - 48}
                             y2={m.y}
-                            stroke={active ? '#FFD23F' : '#3D6A99'}
+                            stroke={active ? '#FF3B30' : '#2E3444'}
                             strokeWidth="1"
                             strokeDasharray="3 3"
                           />
@@ -838,14 +845,14 @@ export default function LabPage() {
                             width="26"
                             height="20"
                             rx="2"
-                            fill={active ? '#FFD23F' : '#0F3A66'}
-                            stroke={active ? '#FFD23F' : '#3D6A99'}
+                            fill={active ? '#FF3B30' : '#12141A'}
+                            stroke={active ? '#FF3B30' : '#2E3444'}
                           />
                           <text
                             x="29"
                             y={m.y + 3.5}
                             textAnchor="middle"
-                            fill={active ? '#0B2F55' : '#F4F8FC'}
+                            fill={active ? '#0A0B0E' : '#F5F7FA'}
                             fontWeight="600"
                           >
                             {m.code}
@@ -905,14 +912,14 @@ export default function LabPage() {
                       </div>
 
                       <svg viewBox="0 0 80 76" className="w-full h-16 my-1.5" aria-hidden="true">
-                        <rect x="22" y="6" width="36" height="62" fill="#0B2F55" stroke="#3D6A99" strokeWidth="1.2" />
+                        <rect x="22" y="6" width="36" height="62" fill="#0A0B0E" stroke="#2E3444" strokeWidth="1.2" />
                         {ck.stroke.id === 'power' && (
                           <rect
                             x="23"
                             y="7"
                             width="34"
                             height={Math.max(2, pistonBarTop - 7)}
-                            fill="#FFD23F"
+                            fill="#FF3B30"
                             fillOpacity={0.25 + 0.55 * ck.powerIntensity}
                           />
                         )}
@@ -922,7 +929,7 @@ export default function LabPage() {
                             y="7"
                             width="34"
                             height={Math.max(2, pistonBarTop - 7)}
-                            fill="#7EE2B8"
+                            fill="#22D3EE"
                             fillOpacity="0.25"
                           />
                         )}
@@ -931,8 +938,8 @@ export default function LabPage() {
                           y={pistonBarTop}
                           width="32"
                           height="16"
-                          fill="#14477A"
-                          stroke={isSelected ? '#FFD23F' : '#F4F8FC'}
+                          fill="#1A1E28"
+                          stroke={isSelected ? '#FF3B30' : '#F5F7FA'}
                           strokeWidth="1.5"
                         />
                       </svg>
@@ -995,7 +1002,7 @@ export default function LabPage() {
                   step="0.5"
                   value={svgBoreMm}
                   onChange={(e) => setBoreMm(Number(e.target.value))}
-                  className="w-full accent-[#FFD23F] cursor-pointer"
+                  className="w-full accent-[#FF3B30] cursor-pointer"
                 />
               </div>
 
@@ -1015,7 +1022,7 @@ export default function LabPage() {
                   step="0.5"
                   value={svgStrokeMm}
                   onChange={(e) => setStrokeMm(Number(e.target.value))}
-                  className="w-full accent-[#FFD23F] cursor-pointer"
+                  className="w-full accent-[#FF3B30] cursor-pointer"
                 />
               </div>
 
@@ -1035,7 +1042,7 @@ export default function LabPage() {
                   step="5"
                   value={Math.min(120, Math.max(10, rpmVis))}
                   onChange={(e) => setRpmVis(Number(e.target.value))}
-                  className="w-full accent-[#FFD23F] cursor-pointer"
+                  className="w-full accent-[#FF3B30] cursor-pointer"
                 />
               </div>
 

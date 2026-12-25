@@ -23,8 +23,10 @@ import {
   updateGarageItem,
 } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import SelectMenu from '../components/SelectMenu.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import VehiclePicker from '../components/VehiclePicker.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -303,10 +305,14 @@ export default function GaragePage() {
   const [copiedShare, setCopiedShare] = useState(false);
   const copyTimerRef = useRef(null);
 
+  usePageMeta({
+    title: 'My Garage — ChassisCode',
+    description: 'Manage your private-by-default vehicle collection, ownership history, and build notes on ChassisCode.',
+    canonicalPath: '/garage',
+  });
+
   useEffect(() => {
-    document.title = 'My Garage — ChassisCode';
     return () => {
-      document.title = 'ChassisCode';
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, []);
@@ -590,18 +596,12 @@ export default function GaragePage() {
               >
                 Status
               </label>
-              <select
+              <SelectMenu
                 id="add-status"
                 value={addStatus}
-                onChange={(e) => setAddStatus(e.target.value)}
-                className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
-              >
-                {STATUS_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setAddStatus(val)}
+                options={STATUS_OPTIONS}
+              />
             </div>
 
             <div className="md:col-span-3">
@@ -836,20 +836,14 @@ export default function GaragePage() {
                             >
                               Status
                             </label>
-                            <select
+                            <SelectMenu
                               id={`edit-status-${item.id}`}
                               value={editDraft.status}
-                              onChange={(e) =>
-                                setEditDraft((prev) => ({ ...prev, status: e.target.value }))
+                              onChange={(val) =>
+                                setEditDraft((prev) => ({ ...prev, status: val }))
                               }
-                              className={`w-full min-h-[44px] px-2.5 bg-bp-panel border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
-                            >
-                              {STATUS_OPTIONS.map((opt) => (
-                                <option key={opt.value} value={opt.value}>
-                                  {opt.label}
-                                </option>
-                              ))}
-                            </select>
+                              options={STATUS_OPTIONS}
+                            />
                           </div>
 
                           <div>

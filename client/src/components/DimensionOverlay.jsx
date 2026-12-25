@@ -10,8 +10,8 @@ const FOCUS_RING =
 const PALETTES = [
   {
     slot: 'A',
-    stroke: '#FFD23F',
-    fill: 'rgba(255, 210, 63, 0.10)',
+    stroke: '#FF3B30',
+    fill: 'rgba(255, 59, 48, 0.12)',
     dash: undefined,
     badgeBorder: 'border-bp-gold/60',
     badgeText: 'text-bp-gold',
@@ -19,8 +19,8 @@ const PALETTES = [
   },
   {
     slot: 'B',
-    stroke: '#7EE2B8',
-    fill: 'rgba(126, 226, 184, 0.10)',
+    stroke: '#22D3EE',
+    fill: 'rgba(34, 211, 238, 0.12)',
     dash: '6 4',
     badgeBorder: 'border-bp-mint/60',
     badgeText: 'text-bp-mint',
@@ -234,7 +234,7 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                 <path
                   d="M 20 0 L 0 0 0 20"
                   fill="none"
-                  stroke="#3D6A99"
+                  stroke="#2E3444"
                   strokeOpacity="0.18"
                   strokeWidth="0.75"
                 />
@@ -244,7 +244,7 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                 <path
                   d="M 100 0 L 0 0 0 100"
                   fill="none"
-                  stroke="#3D6A99"
+                  stroke="#2E3444"
                   strokeOpacity="0.32"
                   strokeWidth="1"
                 />
@@ -262,13 +262,13 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                   y1={groundY}
                   x2={canvas.width - 28}
                   y2={groundY}
-                  stroke="#3D6A99"
+                  stroke="#2E3444"
                   strokeWidth="1.5"
                 />
                 <text
                   x="32"
                   y="22"
-                  fill="#B7CCE3"
+                  fill="#9CA6BA"
                   fontSize="11"
                   fontFamily="IBM Plex Mono, monospace"
                 >
@@ -282,7 +282,7 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                   y1={centerY}
                   x2={canvas.width - 28}
                   y2={centerY}
-                  stroke="#3D6A99"
+                  stroke="#2E3444"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
@@ -291,14 +291,14 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                   y1="24"
                   x2={centerX}
                   y2={canvas.height - 24}
-                  stroke="#3D6A99"
+                  stroke="#2E3444"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
                 <text
                   x="32"
                   y="22"
-                  fill="#B7CCE3"
+                  fill="#9CA6BA"
                   fontSize="11"
                   fontFamily="IBM Plex Mono, monospace"
                 >
@@ -356,7 +356,7 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                             cx={shape.wheelbase.x1}
                             cy={groundY}
                             r="5"
-                            fill="#0B2F55"
+                            fill="#0A0B0E"
                             stroke={palette.stroke}
                             strokeWidth="2"
                           />
@@ -364,7 +364,7 @@ export default function DimensionOverlay({ cars = [], title = 'Verified Dimensio
                             cx={shape.wheelbase.x2}
                             cy={groundY}
                             r="5"
-                            fill="#0B2F55"
+                            fill="#0A0B0E"
                             stroke={palette.stroke}
                             strokeWidth="2"
                           />

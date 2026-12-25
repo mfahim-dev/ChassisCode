@@ -47,7 +47,7 @@ class WebGLErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-[430px] sm:h-[500px] flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#06182D] text-bp-muted">
+        <div className="h-[430px] sm:h-[500px] flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#08090C] text-bp-muted">
           <p className="text-sm font-mono-telemetry text-bp-gold">
             3D WebGL context unavailable on this device
           </p>
@@ -394,14 +394,14 @@ export default function EngineBench3D({
 
             {/* 3D WebGL Canvas */}
             <div
-              className="relative h-[430px] sm:h-[500px] w-full rounded-sm overflow-hidden border border-bp-line bg-[#06182D]"
+              className="relative h-[430px] sm:h-[500px] w-full rounded-sm overflow-hidden border border-bp-line bg-[#08090C]"
               onPointerDown={dismissOrbitHint}
               onWheel={dismissOrbitHint}
             >
               {contextLost ? (
                 <div
                   role="alert"
-                  className="h-full flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#06182D] text-bp-muted"
+                  className="h-full flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#08090C] text-bp-muted"
                 >
                   <AlertTriangle className="w-7 h-7 text-bp-gold" aria-hidden="true" />
                   <p className="text-sm font-mono-telemetry text-bp-gold">
@@ -469,13 +469,13 @@ export default function EngineBench3D({
 
               {/* Stroke Legend matching 2D mode */}
               <div className="pointer-events-none absolute bottom-2.5 left-2.5 flex flex-wrap items-center gap-2 text-[10px] font-mono-telemetry">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#06182D]/90 border border-bp-mint/50 text-bp-mint">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#08090C]/90 border border-bp-mint/50 text-bp-mint">
                   Intake Charge
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#06182D]/90 border border-bp-line-control text-bp-muted">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#08090C]/90 border border-bp-line-control text-bp-muted">
                   Compression
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#06182D]/90 border border-[#FF7A14]/60 text-bp-gold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#08090C]/90 border border-[#FF7A14]/60 text-bp-gold">
                   <Flame className="w-3 h-3 text-[#FF7A14]" aria-hidden="true" />
                   Combustion &amp; Exhaust Heat
                 </span>
@@ -672,7 +672,7 @@ export default function EngineBench3D({
                 step="5"
                 value={rpmVis}
                 onChange={(e) => setRpmVis(Number(e.target.value))}
-                className="w-full accent-[#FFD23F] cursor-pointer"
+                className="w-full accent-[#FF3B30] cursor-pointer"
               />
             </div>
 
@@ -848,7 +848,7 @@ export default function EngineBench3D({
                       step="0.5"
                       value={boreMm}
                       onChange={(e) => setBoreMm(Number(e.target.value))}
-                      className="w-full accent-[#FFD23F] cursor-pointer"
+                      className="w-full accent-[#FF3B30] cursor-pointer"
                     />
                   </div>
 
@@ -867,7 +867,7 @@ export default function EngineBench3D({
                       step="0.5"
                       value={strokeMm}
                       onChange={(e) => setStrokeMm(Number(e.target.value))}
-                      className="w-full accent-[#FFD23F] cursor-pointer"
+                      className="w-full accent-[#FF3B30] cursor-pointer"
                     />
                   </div>
 

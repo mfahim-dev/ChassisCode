@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { getFamilyTree } from '../api/client.js';
+import SelectMenu from '../components/SelectMenu.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -21,19 +23,19 @@ const EDGE_META = {
   lineage_next: {
     label: 'Generation Lineage',
     shortLabel: 'Lineage',
-    stroke: '#FFD23F',
+    stroke: '#FF3B30',
     badgeClass: 'border-bp-gold/60 bg-bp-gold/10 text-bp-gold',
   },
   shared_platform: {
     label: 'Shared Platform',
     shortLabel: 'Platform',
-    stroke: '#7EE2B8',
+    stroke: '#22D3EE',
     badgeClass: 'border-bp-mint/60 bg-bp-mint/10 text-bp-mint',
   },
   uses_engine: {
     label: 'Verified Engine',
     shortLabel: 'Engine',
-    stroke: '#8AB4E1',
+    stroke: '#64748B',
     badgeClass: 'border-bp-line-control bg-bp-panel-elevated text-bp-ink',
   },
 };
@@ -106,6 +108,12 @@ function FamilyTreeSkeleton() {
 }
 
 export default function FamilyTreePage() {
+  usePageMeta({
+    title: 'Engineering Family Tree — ChassisCode',
+    description:
+      'Explore verified lineage between automakers, chronological vehicle generations, shared platforms, and engine codes.',
+    canonicalPath: '/family-tree',
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const hasMakeParam = searchParams.has('make');
   const selectedMake = hasMakeParam ? searchParams.get('make') || '' : 'Toyota';
@@ -517,19 +525,17 @@ export default function FamilyTreePage() {
           >
             All Makes
           </label>
-          <select
+          <SelectMenu
             id="family-tree-make"
             value={selectedMake}
-            onChange={(e) => handleSelectMake(e.target.value)}
-            className={`h-11 px-3 rounded-sm bg-bp-ground border border-bp-line-control text-sm text-bp-ink ${FOCUS_RING}`}
-          >
-            <option value="">All Connected Lineages</option>
-            {(data?.makes || []).map((make) => (
-              <option key={make} value={make}>
-                {make}
-              </option>
-            ))}
-          </select>
+            onChange={(val) => handleSelectMake(val)}
+            menuAlign="right"
+            className="min-w-[190px]"
+            options={[
+              { value: '', label: 'All Connected Lineages' },
+              ...(data?.makes || []).map((make) => ({ value: make, label: make })),
+            ]}
+          />
         </div>
       </section>
 
@@ -666,7 +672,7 @@ export default function FamilyTreePage() {
                     <path
                       d="M 24 0 L 0 0 0 24"
                       fill="none"
-                      stroke="#3D6A99"
+                      stroke="#2E3444"
                       strokeOpacity="0.16"
                       strokeWidth="0.75"
                     />
@@ -680,7 +686,7 @@ export default function FamilyTreePage() {
                     markerHeight="5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFD23F" />
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF3B30" />
                   </marker>
                 </defs>
 
@@ -693,16 +699,16 @@ export default function FamilyTreePage() {
                 />
 
                 {/* Column Blueprint Headers */}
-                <text x="24" y="26" fill="#B7CCE3" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
+                <text x="24" y="26" fill="#9CA6BA" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   01 · ROOT FAMILY
                 </text>
-                <text x={treeLayout.carX} y="26" fill="#FFD23F" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
+                <text x={treeLayout.carX} y="26" fill="#FF3B30" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   02 · VERIFIED GENERATIONS (CHRONOLOGICAL)
                 </text>
-                <text x={treeLayout.engX} y="26" fill="#7EE2B8" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
+                <text x={treeLayout.engX} y="26" fill="#22D3EE" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.08em">
                   03 · VERIFIED ENGINES
                 </text>
-                <line x1="24" y1="36" x2={treeLayout.width - 24} y2="36" stroke="#3D6A99" strokeOpacity="0.45" strokeWidth="1" />
+                <line x1="24" y1="36" x2={treeLayout.width - 24} y2="36" stroke="#2E3444" strokeOpacity="0.45" strokeWidth="1" />
 
                 {/* Root -> Vehicle Bezier Tree Branches */}
                 {treeLayout.carItems.map((car) => {
@@ -718,7 +724,7 @@ export default function FamilyTreePage() {
                         car.cy
                       )}
                       fill="none"
-                      stroke={active ? '#FFD23F' : '#3D6A99'}
+                      stroke={active ? '#FF3B30' : '#2E3444'}
                       strokeWidth={active ? 2.2 : 1.3}
                       strokeOpacity={dimmed ? 0.2 : active ? 1 : 0.7}
                     />
@@ -761,7 +767,7 @@ export default function FamilyTreePage() {
                       key={edge.id}
                       d={path}
                       fill="none"
-                      stroke={active ? '#7EE2B8' : '#8AB4E1'}
+                      stroke={active ? '#22D3EE' : '#64748B'}
                       strokeWidth={active ? 2.2 : 1.3}
                       strokeOpacity={dimmed ? 0.2 : active ? 1 : 0.65}
                     />
@@ -776,14 +782,14 @@ export default function FamilyTreePage() {
                     width={treeLayout.root.w}
                     height={treeLayout.root.h}
                     rx="3"
-                    fill="#14477A"
-                    stroke="#FFD23F"
+                    fill="#1A1E28"
+                    stroke="#FF3B30"
                     strokeWidth="2"
                   />
                   <text
                     x={treeLayout.root.x + 12}
                     y={treeLayout.root.y + 26}
-                    fill="#F4F8FC"
+                    fill="#F5F7FA"
                     fontSize="13"
                     fontWeight="700"
                     fontFamily="Barlow Condensed, sans-serif"
@@ -794,7 +800,7 @@ export default function FamilyTreePage() {
                   <text
                     x={treeLayout.root.x + 12}
                     y={treeLayout.root.y + 45}
-                    fill="#FFD23F"
+                    fill="#FF3B30"
                     fontSize="10"
                     fontFamily="IBM Plex Mono, monospace"
                   >
@@ -804,7 +810,7 @@ export default function FamilyTreePage() {
                     cx={treeLayout.root.x + treeLayout.root.w}
                     cy={treeLayout.root.cy}
                     r="4"
-                    fill="#FFD23F"
+                    fill="#FF3B30"
                   />
                 </g>
 
@@ -846,7 +852,7 @@ export default function FamilyTreePage() {
                           height={item.h + 8}
                           rx="4"
                           fill="none"
-                          stroke="#FFD23F"
+                          stroke="#FF3B30"
                           strokeWidth="2.5"
                           strokeDasharray="4 2"
                         />
@@ -857,15 +863,15 @@ export default function FamilyTreePage() {
                         width={item.w}
                         height={item.h}
                         rx="2"
-                        fill={isSelected ? '#14477A' : '#0F3A66'}
-                        stroke={isSelected || isMatch ? '#FFD23F' : '#5B8BBF'}
+                        fill={isSelected ? '#1A1E28' : '#12141A'}
+                        stroke={isSelected || isMatch ? '#FF3B30' : '#525C70'}
                         strokeWidth={isSelected || isMatch ? 2.2 : 1.2}
                       />
-                      <circle cx={item.x} cy={item.cy} r="3" fill={isSelected ? '#FFD23F' : '#5B8BBF'} />
+                      <circle cx={item.x} cy={item.cy} r="3" fill={isSelected ? '#FF3B30' : '#525C70'} />
                       <text
                         x={item.x + 12}
                         y={item.y + 22}
-                        fill="#F4F8FC"
+                        fill="#F5F7FA"
                         fontSize="11.5"
                         fontWeight="600"
                         fontFamily="IBM Plex Sans, sans-serif"
@@ -875,7 +881,7 @@ export default function FamilyTreePage() {
                       <text
                         x={item.x + 12}
                         y={item.y + 40}
-                        fill="#FFD23F"
+                        fill="#FF3B30"
                         fontSize="10"
                         fontFamily="IBM Plex Mono, monospace"
                       >
@@ -923,7 +929,7 @@ export default function FamilyTreePage() {
                           height={item.h + 8}
                           rx="4"
                           fill="none"
-                          stroke="#FFD23F"
+                          stroke="#FF3B30"
                           strokeWidth="2.5"
                           strokeDasharray="4 2"
                         />
@@ -934,15 +940,15 @@ export default function FamilyTreePage() {
                         width={item.w}
                         height={item.h}
                         rx="2"
-                        fill={isSelected ? '#14477A' : '#0F3A66'}
-                        stroke={isSelected || isMatch ? '#FFD23F' : isShared ? '#7EE2B8' : '#5B8BBF'}
+                        fill={isSelected ? '#1A1E28' : '#12141A'}
+                        stroke={isSelected || isMatch ? '#FF3B30' : isShared ? '#22D3EE' : '#525C70'}
                         strokeWidth={isSelected || isMatch ? 2.2 : isShared ? 1.8 : 1.2}
                       />
-                      <circle cx={item.x} cy={item.cy} r="3" fill={isShared ? '#7EE2B8' : '#8AB4E1'} />
+                      <circle cx={item.x} cy={item.cy} r="3" fill={isShared ? '#22D3EE' : '#64748B'} />
                       <text
                         x={item.x + 12}
                         y={item.y + 20}
-                        fill="#7EE2B8"
+                        fill="#22D3EE"
                         fontSize="11.5"
                         fontWeight="600"
                         fontFamily="IBM Plex Mono, monospace"
@@ -953,7 +959,7 @@ export default function FamilyTreePage() {
                       <text
                         x={item.x + 12}
                         y={item.y + 37}
-                        fill="#B7CCE3"
+                        fill="#9CA6BA"
                         fontSize="9.5"
                         fontFamily="IBM Plex Mono, monospace"
                       >

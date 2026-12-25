@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowLeftRight, Globe, Lock } from 'lucide-react';
 import { getPublicGarage } from '../api/client.js';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -46,16 +47,17 @@ export default function PublicGaragePage() {
     };
   }, [username]);
 
-  useEffect(() => {
-    if (data?.owner) {
-      document.title = `${data.owner.displayName}'s Garage — ChassisCode`;
-    } else if (!loading) {
-      document.title = 'Garage Unavailable — ChassisCode';
-    }
-    return () => {
-      document.title = 'ChassisCode';
-    };
-  }, [data, loading]);
+  usePageMeta({
+    title: data?.owner
+      ? `${data.owner.displayName}'s Garage (@${data.owner.username}) — ChassisCode`
+      : loading
+        ? 'Shared Garage — ChassisCode'
+        : 'Garage Unavailable — ChassisCode',
+    description: data?.owner
+      ? `Public automotive collection shared by @${data.owner.username} on ChassisCode.`
+      : 'View a shared enthusiast garage on ChassisCode.',
+    canonicalPath: `/garage/u/${username}`,
+  });
 
   const items = useMemo(() => data?.items || [], [data]);
   const filtered = useMemo(() => {

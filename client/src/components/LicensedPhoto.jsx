@@ -26,7 +26,7 @@ function CornerTicks() {
       <path
         d="M4 11 V4 H11 M156 11 V4 H149 M4 89 V96 H11 M156 89 V96 H149"
         fill="none"
-        stroke="#F4F8FC"
+        stroke="#F5F7FA"
         strokeOpacity="0.35"
         strokeWidth="0.9"
         vectorEffect="non-scaling-stroke"
@@ -156,7 +156,7 @@ export default function LicensedPhoto({
   const imageBox = (
     <div
       className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-bp-line"
-      style={{ backgroundColor: photo.dominantColor || '#0B2F55' }}
+      style={{ backgroundColor: photo.dominantColor || '#0A0B0E' }}
     >
       <CornerTicks />
 

@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import { getCars, getCorrections, submitCorrection } from '../api/client.js';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import SelectMenu from '../components/SelectMenu.jsx';
 import VehiclePicker from '../components/VehiclePicker.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -160,6 +162,12 @@ function QueueSkeleton() {
 }
 
 export default function CommunityHubPage() {
+  usePageMeta({
+    title: 'Community Hub & Spot It — ChassisCode',
+    description:
+      'Test your chassis-code recognition with Spot It and submit sourced vehicle corrections to the transparent moderation queue.',
+    canonicalPath: '/hub',
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab');
   const activeTab = rawTab === 'submissions' ? 'submissions' : 'spot-it';
@@ -748,18 +756,12 @@ export default function CommunityHubPage() {
               <label htmlFor="corr-field" className="block text-xs font-mono-telemetry uppercase text-bp-muted">
                 Field to Update / Verify
               </label>
-              <select
+              <SelectMenu
                 id="corr-field"
                 value={field}
-                onChange={(e) => setField(e.target.value)}
-                className={`w-full min-h-[44px] px-3 rounded-sm bg-bp-ground border border-bp-line-control text-sm text-bp-ink ${FOCUS_RING}`}
-              >
-                {SUBMISSION_FIELDS.map((f) => (
-                  <option key={f.value} value={f.value}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setField(val)}
+                options={SUBMISSION_FIELDS}
+              />
             </div>
 
             {field !== 'new_vehicle' ? (

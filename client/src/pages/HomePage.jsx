@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import { getCars } from '../api/client.js';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
+import SelectMenu from '../components/SelectMenu.jsx';
 import { useGsapReveal } from '../hooks/useGsapReveal.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const PAGE_LIMIT = 24;
 const SKELETON_CARDS = Array.from({ length: 6 }, (_, i) => i);
@@ -53,6 +55,13 @@ function buildPageNumbers(currentPage, totalPages) {
 }
 
 export default function HomePage() {
+  usePageMeta({
+    title: 'ChassisCode — Source-Verified Automotive Engineering Archive',
+    description:
+      'Find any car, see how it connects, and inspect source-verified chassis codes, dimensions, engine specifications, family trees, and a 3D engine bench.',
+    canonicalPath: '/',
+  });
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const q = searchParams.get('q') || '';
@@ -287,19 +296,15 @@ export default function HomePage() {
             >
               Make
             </label>
-            <select
+            <SelectMenu
               id="filter-make"
               value={make}
-              onChange={(e) => updateFilter('make', e.target.value)}
-              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
-            >
-              <option value="">All makes</option>
-              {facets.makes.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateFilter('make', val)}
+              options={[
+                { value: '', label: 'All makes' },
+                ...facets.makes.map((m) => ({ value: m, label: m })),
+              ]}
+            />
           </div>
 
           <div>
@@ -309,19 +314,15 @@ export default function HomePage() {
             >
               Body Type
             </label>
-            <select
+            <SelectMenu
               id="filter-body-type"
               value={bodyType}
-              onChange={(e) => updateFilter('bodyType', e.target.value)}
-              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
-            >
-              <option value="">All body types</option>
-              {facets.bodyTypes.map((bt) => (
-                <option key={bt} value={bt}>
-                  {bt}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateFilter('bodyType', val)}
+              options={[
+                { value: '', label: 'All body types' },
+                ...facets.bodyTypes.map((bt) => ({ value: bt, label: bt })),
+              ]}
+            />
           </div>
 
           <div>
@@ -331,19 +332,18 @@ export default function HomePage() {
             >
               Powertrain
             </label>
-            <select
+            <SelectMenu
               id="filter-powertrain"
               value={powertrainType}
-              onChange={(e) => updateFilter('powertrainType', e.target.value)}
-              className={`w-full min-h-[44px] px-3 bg-bp-ground border border-bp-line-control rounded-sm text-sm text-bp-ink ${FOCUS_RING}`}
-            >
-              <option value="">All powertrains</option>
-              {facets.powertrainTypes.map((pt) => (
-                <option key={pt} value={pt}>
-                  {formatPowertrainOption(pt)}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateFilter('powertrainType', val)}
+              options={[
+                { value: '', label: 'All powertrains' },
+                ...facets.powertrainTypes.map((pt) => ({
+                  value: pt,
+                  label: formatPowertrainOption(pt),
+                })),
+              ]}
+            />
           </div>
 
           {hasActiveFilters && (

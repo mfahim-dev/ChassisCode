@@ -12,6 +12,7 @@ import {
 import { getEngineByCode } from '../api/client.js';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import SpecRow from '../components/SpecRow.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -99,17 +100,23 @@ export default function EnginePage() {
     };
   }, [code, retryCount]);
 
-  useEffect(() => {
-    const engine = payload?.engine;
-    if (engine) {
-      document.title = `${engine.code} Engine — ChassisCode`;
-    } else if (!loading) {
-      document.title = 'Engine Not Found — ChassisCode';
-    }
-    return () => {
-      document.title = 'ChassisCode';
-    };
-  }, [payload, loading]);
+  const metaEngine = payload?.engine;
+  const metaEnginePhoto = (metaEngine?.photos || []).find(
+    (p) => p && (!p.verificationStatus || p.verificationStatus === 'verified')
+  );
+  usePageMeta({
+    title: metaEngine
+      ? `${metaEngine.code} (${metaEngine.manufacturer}) Engine — ChassisCode`
+      : loading
+        ? 'Loading Engine Specifications — ChassisCode'
+        : 'Engine Not Found — ChassisCode',
+    description: metaEngine
+      ? `Sourced specifications, displacement, bore, stroke, and vehicle applications for the ${metaEngine.manufacturer} ${metaEngine.code} engine.`
+      : 'Explore sourced automotive engine specifications and vehicle applications on ChassisCode.',
+    canonicalPath: metaEngine ? `/engines/${encodeURIComponent(metaEngine.code)}` : '',
+    image: metaEnginePhoto?.url || '',
+    type: 'article',
+  });
 
   useEffect(() => {
     return () => {

@@ -80,7 +80,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b border-bp-line bg-bp-ground sticky top-0 z-30">
+    <header className="border-b border-bp-line bg-bp-ground/90 backdrop-blur-md sticky top-0 z-30">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-4">
         <div className="flex items-center gap-8 min-w-0">
           <Link

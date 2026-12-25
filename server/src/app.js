@@ -11,6 +11,8 @@ import familyTreeRoutes from './routes/familyTreeRoutes.js';
 import correctionRoutes from './routes/correctionRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import garageRoutes from './routes/garageRoutes.js';
+import seoRoutes from './routes/seoRoutes.js';
+import { mountSeoSpa } from './middleware/seoSpa.js';
 import { resolveChassisCode } from './controllers/carController.js';
 import { validate } from './middleware/validate.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
@@ -44,6 +46,8 @@ export function createApp() {
   app.use('/api/corrections', correctionRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/garage', garageRoutes);
+  app.use('/', seoRoutes);
+  mountSeoSpa(app);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

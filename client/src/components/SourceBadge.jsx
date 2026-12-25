@@ -104,7 +104,7 @@ export default function SourceBadge({ field, source, fieldLabel }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 p-4 rounded-sm bg-bp-panel-elevated border border-bp-line-control shadow-xl text-left"
+              className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 p-4 rounded-md bg-bp-panel border border-bp-line-control shadow-2xl shadow-black/80 backdrop-blur-md text-left"
             >
             <div className="flex items-center justify-between gap-3 mb-2">
               <p className="text-xs font-mono-telemetry uppercase tracking-wider text-bp-muted">

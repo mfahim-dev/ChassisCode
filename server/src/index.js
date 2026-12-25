@@ -1,8 +1,9 @@
-import { env } from './config/env.js';
+import { env, assertProductionEnv } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
 import { createApp } from './app.js';
 
 async function start() {
+  assertProductionEnv();
   const { mode } = await connectDB({ autoSeed: true });
   const app = createApp();
 

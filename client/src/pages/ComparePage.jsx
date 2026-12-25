@@ -18,6 +18,7 @@ import DimensionOverlay from '../components/DimensionOverlay.jsx';
 import LicensedPhoto from '../components/LicensedPhoto.jsx';
 import SourceBadge from '../components/SourceBadge.jsx';
 import VehiclePicker from '../components/VehiclePicker.jsx';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bp-ground';
@@ -317,6 +318,12 @@ function CompareSkeleton() {
 }
 
 export default function ComparePage() {
+  usePageMeta({
+    title: 'Compare Vehicles — ChassisCode',
+    description:
+      'Side-by-side comparison of source-verified vehicle specifications, unit-safe diffs, and proportional millimeter dimension overlays.',
+    canonicalPath: '/compare',
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const rawCars = searchParams.get('cars') || '';
   const parsedSlugs = rawCars
@@ -547,6 +554,9 @@ export default function ComparePage() {
     return specRows.filter((row) => {
       if (row.categorical === 'same') return false;
       if (row.diff?.direction === 'equal') return false;
+      const aMissing = row.fieldA?.value === null || row.fieldA?.value === undefined;
+      const bMissing = row.fieldB?.value === null || row.fieldB?.value === undefined;
+      if (aMissing && bMissing) return false;
       return true;
     });
   }, [specRows, differencesOnly]);

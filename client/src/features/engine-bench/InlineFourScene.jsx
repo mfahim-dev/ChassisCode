@@ -22,9 +22,9 @@ const _chainMat = new THREE.Matrix4();
 const _chainQuat = new THREE.Quaternion();
 const _chainScale = new THREE.Vector3(1, 1, 1);
 
-const SCENE_BG_HEX = '#06182D';
-const SELECT_GLOW_COLOR = new THREE.Color('#FFD23F');
-const HOVER_GLOW_COLOR = new THREE.Color('#7EE2B8');
+const SCENE_BG_HEX = '#08090C';
+const SELECT_GLOW_COLOR = new THREE.Color('#FF3B30');
+const HOVER_GLOW_COLOR = new THREE.Color('#22D3EE');
 const ZERO_GLOW_COLOR = new THREE.Color('#000000');
 const EXHAUST_HEAT_COLOR = new THREE.Color('#FF5200');
 
@@ -219,7 +219,7 @@ export default function InlineFourScene({
 
   // Subtle blueprint CAD datum floor grid
   const datumGrid = useMemo(() => {
-    const grid = new THREE.GridHelper(18, 36, '#3D6A99', '#163B63');
+    const grid = new THREE.GridHelper(18, 36, '#2E3444', '#1E222D');
     const mats = Array.isArray(grid.material) ? grid.material : [grid.material];
     mats.forEach((m) => {
       m.transparent = true;
@@ -907,7 +907,7 @@ export default function InlineFourScene({
                   >
                     <sphereGeometry args={[0.09, 14, 14]} />
                     <meshBasicMaterial
-                      color="#7EE2B8"
+                      color="#22D3EE"
                       transparent
                       opacity={0.35}
                       blending={THREE.AdditiveBlending}

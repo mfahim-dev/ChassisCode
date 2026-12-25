@@ -7,13 +7,13 @@ import HomePage from './pages/HomePage.jsx';
 import CarPage from './pages/CarPage.jsx';
 import CodeRedirectPage from './pages/CodeRedirectPage.jsx';
 import EnginePage from './pages/EnginePage.jsx';
-import ComparePage from './pages/ComparePage.jsx';
-import FamilyTreePage from './pages/FamilyTreePage.jsx';
-import CommunityHubPage from './pages/CommunityHubPage.jsx';
-import GaragePage from './pages/GaragePage.jsx';
-import PublicGaragePage from './pages/PublicGaragePage.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 
+const ComparePage = lazy(() => import('./pages/ComparePage.jsx'));
+const FamilyTreePage = lazy(() => import('./pages/FamilyTreePage.jsx'));
+const CommunityHubPage = lazy(() => import('./pages/CommunityHubPage.jsx'));
+const GaragePage = lazy(() => import('./pages/GaragePage.jsx'));
+const PublicGaragePage = lazy(() => import('./pages/PublicGaragePage.jsx'));
 const LabPage = lazy(() => import('./pages/LabPage.jsx'));
 
 const FOOTER_LINKS = [
@@ -32,6 +32,19 @@ function SmoothScrollManager() {
   const { pathname } = useLocation();
   useSmoothScroll(pathname);
   return null;
+}
+
+function RouteSkeleton() {
+  return (
+    <div className="space-y-6 animate-pulse motion-reduce:animate-none" role="status">
+      <div className="border-b border-bp-line pb-5 space-y-2">
+        <div className="h-3.5 w-40 rounded-sm bg-bp-panel-elevated" />
+        <div className="h-9 w-64 rounded-sm bg-bp-panel-elevated" />
+      </div>
+      <div className="h-64 w-full rounded-sm bg-bp-panel border border-bp-line" />
+      <span className="sr-only">Loading page...</span>
+    </div>
+  );
 }
 
 function LabSkeleton() {
@@ -97,7 +110,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AuthProvider>
-        <div className="min-h-screen bg-bp-ground text-bp-ink flex flex-col">
+        <div className="min-h-screen bg-transparent text-bp-ink flex flex-col">
           <SmoothScrollManager />
         <a
           href="#main-content"
@@ -116,11 +129,46 @@ export default function App() {
             <Route path="/cars/:make/:model/:generation" element={<CarPage />} />
             <Route path="/c/:code" element={<CodeRedirectPage />} />
             <Route path="/engines/:code" element={<EnginePage />} />
-            <Route path="/compare" element={<ComparePage />} />
-            <Route path="/family-tree" element={<FamilyTreePage />} />
-            <Route path="/hub" element={<CommunityHubPage />} />
-            <Route path="/garage" element={<GaragePage />} />
-            <Route path="/garage/u/:username" element={<PublicGaragePage />} />
+            <Route
+              path="/compare"
+              element={
+                <Suspense fallback={<RouteSkeleton />}>
+                  <ComparePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/family-tree"
+              element={
+                <Suspense fallback={<RouteSkeleton />}>
+                  <FamilyTreePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/hub"
+              element={
+                <Suspense fallback={<RouteSkeleton />}>
+                  <CommunityHubPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/garage"
+              element={
+                <Suspense fallback={<RouteSkeleton />}>
+                  <GaragePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/garage/u/:username"
+              element={
+                <Suspense fallback={<RouteSkeleton />}>
+                  <PublicGaragePage />
+                </Suspense>
+              }
+            />
             <Route
               path="/lab"
               element={
