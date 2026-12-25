@@ -6,6 +6,8 @@ import CarPage from './pages/CarPage.jsx';
 import CodeRedirectPage from './pages/CodeRedirectPage.jsx';
 import EnginePage from './pages/EnginePage.jsx';
 import ComparePage from './pages/ComparePage.jsx';
+import FamilyTreePage from './pages/FamilyTreePage.jsx';
+import CommunityHubPage from './pages/CommunityHubPage.jsx';
 
 const LabPage = lazy(() => import('./pages/LabPage.jsx'));
 
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="/c/:code" element={<CodeRedirectPage />} />
           <Route path="/engines/:code" element={<EnginePage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/family-tree" element={<FamilyTreePage />} />
+          <Route path="/hub" element={<CommunityHubPage />} />
           <Route
             path="/lab"
             element={

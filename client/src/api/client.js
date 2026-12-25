@@ -36,3 +36,27 @@ export function compareCars(slugA, slugB) {
   const pair = `${encodeURIComponent(slugA)},${encodeURIComponent(slugB)}`;
   return fetchJson(`/api/compare?cars=${pair}`);
 }
+
+export function getFamilyTree(make = '') {
+  const qs = make ? `?make=${encodeURIComponent(make)}` : '';
+  return fetchJson(`/api/family-tree${qs}`);
+}
+
+export function getCorrections(limit = 20) {
+  return fetchJson(`/api/corrections?limit=${encodeURIComponent(limit)}`);
+}
+
+export async function submitCorrection(payload) {
+  const res = await fetch('/api/corrections', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || `Submission failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}

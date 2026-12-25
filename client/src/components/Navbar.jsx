@@ -6,6 +6,8 @@ const NAV_ITEMS = [
   { to: '/', label: 'Explore' },
   { to: '/compare', label: 'Compare' },
   { to: '/lab', label: 'Engine Bench' },
+  { to: '/family-tree', label: 'Family Tree' },
+  { to: '/hub', label: 'Community' },
 ];
 
 export default function Navbar() {

@@ -359,3 +359,62 @@ describe('ChassisCode v2 API — Phase 3 (Comparison)', () => {
     expect(missing.status).toBe(404);
   });
 });
+
+describe('ChassisCode v2 API — Phase 6 (Family Tree & Sourced Corrections)', () => {
+  it('returns evidence-based vehicle lineages, shared platforms, and shared engine clusters', async () => {
+    const res = await request(app).get('/api/family-tree');
+    expect(res.status).toBe(200);
+    expect(res.body.summary.vehicleCount).toBe(60);
+    expect(res.body.summary.engineCount).toBeGreaterThanOrEqual(45);
+    expect(res.body.edges.length).toBeGreaterThan(50);
+
+    // RB26DETT shared between BNR32 and BNR34
+    const rb26Cluster = res.body.sharedEngineClusters.find((c) => c.engineCode === 'RB26DETT');
+    expect(rb26Cluster).toBeDefined();
+    expect(rb26Cluster.vehicles.map((v) => v.slug)).toEqual(
+      expect.arrayContaining(['nissan-skyline-gt-r-bnr32', 'nissan-skyline-r34'])
+    );
+
+    // Make filter narrows nodes cleanly
+    const bmwRes = await request(app).get('/api/family-tree?make=BMW');
+    expect(bmwRes.status).toBe(200);
+    const bmwVehicleNodes = bmwRes.body.nodes.filter((n) => n.nodeType === 'vehicle');
+    expect(bmwVehicleNodes.length).toBeGreaterThanOrEqual(3);
+    expect(bmwVehicleNodes.every((n) => n.make === 'BMW')).toBe(true);
+  });
+
+  it('accepts sourced correction submissions into pending moderation queue and rejects invalid inputs', async () => {
+    const badUrl = await request(app).post('/api/corrections').send({
+      carSlug: 'toyota-corolla-e210',
+      field: 'specs.power',
+      proposedValue: '169 hp',
+      sourceUrl: 'not-a-url',
+    });
+    expect(badUrl.status).toBe(400);
+
+    const unknownCar = await request(app).post('/api/corrections').send({
+      carSlug: 'non-existent-vehicle-slug',
+      field: 'primaryChassisCode',
+      proposedValue: 'XYZ',
+      sourceUrl: 'https://example.com/spec-sheet',
+    });
+    expect(unknownCar.status).toBe(404);
+
+    const created = await request(app).post('/api/corrections').send({
+      carSlug: 'toyota-corolla-e210',
+      field: 'specs.topSpeedKmh',
+      proposedValue: '180 km/h (electronically limited)',
+      sourceUrl: 'https://pressroom.toyota.com/vehicle/2024-toyota-corolla/',
+      sourceTitle: '2024 Toyota Corolla Official Pressroom',
+      notes: 'US-market 2.0L CVT',
+    });
+    expect(created.status).toBe(201);
+    expect(created.body.correction.status).toBe('pending');
+    expect(created.body.correction.carSlug).toBe('toyota-corolla-e210');
+
+    const list = await request(app).get('/api/corrections');
+    expect(list.status).toBe(200);
+    expect(list.body.counts.pending).toBeGreaterThanOrEqual(1);
+    expect(list.body.items[0].field).toBe('specs.topSpeedKmh');
+  });
+});

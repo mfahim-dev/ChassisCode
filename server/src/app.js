@@ -7,6 +7,8 @@ import { getDbMode } from './config/db.js';
 import carRoutes from './routes/carRoutes.js';
 import engineRoutes from './routes/engineRoutes.js';
 import compareRoutes from './routes/compareRoutes.js';
+import familyTreeRoutes from './routes/familyTreeRoutes.js';
+import correctionRoutes from './routes/correctionRoutes.js';
 import { resolveChassisCode } from './controllers/carController.js';
 import { validate } from './middleware/validate.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
@@ -36,6 +38,8 @@ export function createApp() {
   app.get('/api/c/:code', validate({ params: z.object({ code: z.string().min(1) }) }), resolveChassisCode);
   app.use('/api/engines', engineRoutes);
   app.use('/api/compare', compareRoutes);
+  app.use('/api/family-tree', familyTreeRoutes);
+  app.use('/api/corrections', correctionRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
